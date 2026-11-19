@@ -2,70 +2,61 @@
 
 namespace App\Models;
 
-use App\Models\CarModel;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+// Vehículo de la flota de DriveGo. Pertenece a una sucursal (no a un usuario).
+// published_at indica que el vehículo está visible en el catálogo público (null = fuera de catálogo).
 class Car extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected function casts(): array
-    {
-        return [
-            'is_rentable' => 'boolean',
-            'daily_rental_price' => 'decimal:2',
-        ];
-    }
-
     protected $fillable = [
+        'branch_id',
         'maker_id',
         'model_id',
-        'year',
-        'price',
-        'is_rentable',
-        'daily_rental_price',
-        'vin',
-        'mileage',
         'car_type_id',
         'fuel_type_id',
-        'user_id',
-        'city_id',
-        'address',
-        'phone',
+        'year',
+        'plate',
+        'vin',
+        'mileage',
+        'daily_rate',
+        'deposit',
         'description',
         'published_at',
     ];
 
-    public function primaryImage(): HasOne
+    protected function casts(): array
     {
-        return $this->hasOne(CarImages::class)
-            ->oldestOfMany('position');
-    }
-    
-    public function images(): HasMany
-    {
-        return $this->hasMany(CarImages::class);
+        return [
+            'daily_rate'   => 'decimal:2',
+            'deposit'      => 'decimal:2',
+            'published_at' => 'datetime',
+        ];
     }
 
-    public function carType(): BelongsTo
+    // =====================
+    // Relaciones
+    // =====================
+
+    public function branch(): BelongsTo
     {
-        return $this->belongsTo(CarType::class);
+        return $this->belongsTo(Branch::class);
     }
 
-    public function favouredUsers(): BelongsToMany
+    // Ciudad de la sucursal (cars.branch_id → branches.city_id → cities.id).
+    // Mantiene $car->city y with('city') funcionando en vistas, PDFs y API.
+    public function city(): HasOneThrough
     {
-        return $this->belongsToMany(User::class, 'favourite_cars', 'car_id', 'user_id');
-    }
-
-    public function fuelType(): BelongsTo
-    {
-        return $this->belongsTo(FuelType::class);
+        return $this->hasOneThrough(City::class, Branch::class, 'id', 'id', 'branch_id', 'city_id');
     }
 
     public function maker(): BelongsTo
@@ -78,9 +69,36 @@ class Car extends Model
         return $this->belongsTo(CarModel::class);
     }
 
-    public function owner(): BelongsTo
+    public function carType(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');;
+        return $this->belongsTo(CarType::class);
+    }
+
+    public function fuelType(): BelongsTo
+    {
+        return $this->belongsTo(FuelType::class);
+    }
+
+    // Equipamiento de serie (n:n con features)
+    public function features(): BelongsToMany
+    {
+        return $this->belongsToMany(Feature::class);
+    }
+
+    public function primaryImage(): HasOne
+    {
+        return $this->hasOne(CarImages::class)->oldestOfMany('position');
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(CarImages::class);
+    }
+
+    // Clientes que han guardado el vehículo en su lista (pivote con notes y added_at)
+    public function favouredUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favourite_cars', 'car_id', 'user_id');
     }
 
     public function rentals(): HasMany
@@ -93,36 +111,41 @@ class Car extends Model
         return $this->hasMany(WorkOrder::class);
     }
 
-    public function city(): BelongsTo
+    // =====================
+    // Scopes
+    // =====================
+
+    // Visibles en el catálogo público
+    public function scopePublished(Builder $query): Builder
     {
-        return $this->belongsTo(City::class);
+        return $query->whereNotNull('published_at');
     }
 
-    // 1. Scope para filtrar por tipo de combustible
-    public function scopeOfFuelType($query, $fuelTypeId)
+    public function scopeAtBranch(Builder $query, Branch|int $branch): Builder
+    {
+        return $query->where('branch_id', $branch instanceof Branch ? $branch->id : $branch);
+    }
+
+    public function scopeOfFuelType(Builder $query, $fuelTypeId): Builder
     {
         return $query->where('fuel_type_id', $fuelTypeId);
     }
 
-    // 2. Scope filtrar por Marca (Relación 1:N)
-    public function scopeByMaker($query, $makerName)
+    // Filtra por nombre de marca (relación 1:N)
+    public function scopeByMaker(Builder $query, string $makerName): Builder
     {
-        return $query->whereHas('maker', function ($q) use ($makerName) {
-            $q->where('name', 'like', '%' . $makerName . '%');
-        });
+        return $query->whereHas('maker', fn ($q) => $q->where('name', 'like', '%' . $makerName . '%'));
     }
 
-    // 3. Scope de búsqueda por ubicación
-    public function scopeInState($query, $stateId)
+    // Vehículos de sucursales situadas en una provincia/estado
+    public function scopeInState(Builder $query, $stateId): Builder
     {
-        return $query->whereHas('city', function ($q) use ($stateId) {
-            $q->where('state_id', $stateId);
-        });
+        return $query->whereHas('branch.city', fn ($q) => $q->where('state_id', $stateId));
     }
 
-    // Scope para filtrar por rango de precio
-    public function scopePriceBetween($query, $minPrice, $maxPrice)
+    // Rango de tarifa diaria
+    public function scopePriceBetween(Builder $query, $minPrice, $maxPrice): Builder
     {
-        return $query->whereBetween('price', [$minPrice, $maxPrice]);
+        return $query->whereBetween('daily_rate', [$minPrice, $maxPrice]);
     }
 }

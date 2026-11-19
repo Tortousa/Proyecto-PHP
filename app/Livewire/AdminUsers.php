@@ -3,7 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\User;
-use App\Models\City;
+use App\Models\Branch;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -19,7 +19,7 @@ class AdminUsers extends Component
     public string $editName = '';
     public string $editEmail = '';
     public string $editRol = 'user';
-    public ?int $editBranchCityId = null;
+    public ?int $editBranchId = null;
 
     public function updatingSearch(): void
     {
@@ -33,7 +33,7 @@ class AdminUsers extends Component
         $this->editName   = $user->name;
         $this->editEmail  = $user->email;
         $this->editRol    = $user->rol;
-        $this->editBranchCityId = $user->branch_city_id;
+        $this->editBranchId = $user->branch_id;
     }
 
     public function save(): void
@@ -42,14 +42,14 @@ class AdminUsers extends Component
             'editName'  => 'required|string|max:255',
             'editEmail' => 'required|email|max:255|unique:users,email,' . $this->editingId,
             'editRol'   => ['required', 'in:' . implode(',', array_keys(User::ROLES))],
-            'editBranchCityId' => ['required_if:editRol,gerente_sucursal,agente_entrega,mecanico_taller', 'nullable', 'integer', 'exists:cities,id'],
+            'editBranchId' => ['required_if:editRol,' . implode(',', User::BRANCH_ROLES), 'nullable', 'integer', 'exists:branches,id'],
         ]);
 
         User::findOrFail($this->editingId)->update([
             'name' => $this->editName,
             'email' => $this->editEmail,
             'rol' => $this->editRol,
-            'branch_city_id' => $this->editBranchCityId,
+            'branch_id' => in_array($this->editRol, User::BRANCH_ROLES, true) ? $this->editBranchId : null,
         ]);
 
         $this->editingId = null;
@@ -68,13 +68,13 @@ class AdminUsers extends Component
 
     public function render()
     {
-        $users = User::when($this->search, fn($q) =>
+        $users = User::with('branch')->withCount('rentals')->when($this->search, fn($q) =>
             $q->where('name', 'like', "%{$this->search}%")
               ->orWhere('email', 'like', "%{$this->search}%")
         )->paginate(10);
 
-        $cities = City::orderBy('name')->get();
+        $branches = Branch::orderBy('name')->get();
 
-        return view('livewire.admin-users', compact('users', 'cities'));
+        return view('livewire.admin-users', compact('users', 'branches'));
     }
 }

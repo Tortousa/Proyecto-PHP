@@ -34,12 +34,11 @@ beforeEach(function () {
     $this->admin = User::factory()->create(['rol' => 'admin']);
 
     $this->car = Car::factory()->create([
-        'user_id'      => $this->user->id,
         'maker_id'     => $maker->id,
         'model_id'     => $carModel->id,
         'car_type_id'  => $carType->id,
         'fuel_type_id' => $fuelType->id,
-        'city_id'      => $city->id,
+        'branch_id'      => \App\Models\Branch::factory()->create(['city_id' => $city->id])->id,
         'published_at' => now(),
     ]);
 

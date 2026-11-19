@@ -38,13 +38,13 @@ test('un usuario autenticado puede ver su perfil en /user/me', function () {
              ->assertJsonFragment(['email' => $this->user->email]);
 });
 
-test('/user/me incluye las estadísticas de coches y favoritos', function () {
+test('/user/me incluye las estadísticas de reservas y favoritos', function () {
     $response = $this->actingAs($this->user)
                      ->getJson('/api/user/me');
 
     // El UserResource agrupa las estadísticas bajo la clave 'estadisticas'
     $response->assertStatus(200)
-             ->assertJsonStructure(['data' => ['estadisticas' => ['total_coches', 'total_favoritos']]]);
+             ->assertJsonStructure(['data' => ['estadisticas' => ['total_reservas', 'total_favoritos']]]);
 });
 
 test('no se puede acceder a /user/me sin autenticación', function () {
@@ -56,12 +56,11 @@ test('no se puede acceder a /user/me sin autenticación', function () {
 test('un usuario autenticado puede ver sus favoritos', function () {
     // Creamos un coche y lo añadimos a favoritos del usuario
     $car = Car::factory()->create([
-        'user_id'      => $this->user->id,
         'maker_id'     => $this->ref['maker']->id,
         'model_id'     => $this->ref['carModel']->id,
         'car_type_id'  => $this->ref['carType']->id,
         'fuel_type_id' => $this->ref['fuelType']->id,
-        'city_id'      => $this->ref['city']->id,
+        'branch_id'      => \App\Models\Branch::factory()->create(['city_id' => $this->ref['city']->id])->id,
         'published_at' => now(),
     ]);
 

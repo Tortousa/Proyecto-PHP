@@ -63,12 +63,13 @@
         <tr><td>VIN</td><td>{{ $car->vin }}</td></tr>
     </table>
 
-    <h2>{{ __('Price and contact') }}</h2>
+    <h2>{{ __('Rate and branch') }}</h2>
     <table>
-        <tr><td>Precio</td><td>{{ number_format($car->price, 0, ',', '.') }} €</td></tr>
-        <tr><td>Ciudad</td><td>{{ $car->city->name }}</td></tr>
-        <tr><td>Dirección</td><td>{{ $car->address }}</td></tr>
-        <tr><td>Teléfono</td><td>{{ $car->phone }}</td></tr>
+        <tr><td>Tarifa diaria</td><td>{{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}</td></tr>
+        <tr><td>Fianza</td><td>{{ number_format($car->deposit, 0, ',', '.') }} €</td></tr>
+        <tr><td>Sucursal</td><td>{{ $car->branch->name }}</td></tr>
+        <tr><td>Dirección</td><td>{{ $car->branch->address }} ({{ $car->city->name }})</td></tr>
+        <tr><td>Teléfono</td><td>{{ $car->branch->phone }}</td></tr>
     </table>
 
     @if($car->description)

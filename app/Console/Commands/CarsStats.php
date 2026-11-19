@@ -11,24 +11,24 @@ use Illuminate\Support\Facades\Mail;
 class CarsStats extends Command
 {
     protected $signature = 'app:cars-stats';
-    protected $description = 'Muestra estadísticas generales de coches y usuarios, y envía un informe por email al administrador';
+    protected $description = 'Muestra estadísticas generales de la flota y los clientes, y envía un informe por email al administrador';
 
     public function handle(): void
     {
         $total     = Car::count();
         $published = Car::whereNotNull('published_at')->count();
         $drafts    = Car::whereNull('published_at')->count();
-        $avgPrice  = Car::whereNotNull('published_at')->avg('price') ?? 0;
-        $users     = User::count();
+        $avgPrice  = Car::whereNotNull('published_at')->avg('daily_rate') ?? 0;
+        $users     = User::customers()->count();
 
         $this->table(
             ['Métrica', 'Valor'],
             [
                 ['Total coches',         $total],
                 ['Publicados',           $published],
-                ['Borradores',           $drafts],
-                ['Precio medio (€)',     number_format($avgPrice, 2)],
-                ['Usuarios registrados', $users],
+                ['Fuera de catálogo',           $drafts],
+                ['Tarifa diaria media (€)',     number_format($avgPrice, 2)],
+                ['Clientes registrados', $users],
             ]
         );
 

@@ -13,7 +13,7 @@
                     <th class="px-4 py-3 text-left font-semibold text-gray-600">Nombre</th>
                     <th class="px-4 py-3 text-left font-semibold text-gray-600">Email</th>
                     <th class="px-4 py-3 text-left font-semibold text-gray-600">Rol</th>
-                    <th class="px-4 py-3 text-left font-semibold text-gray-600">Coches</th>
+                    <th class="px-4 py-3 text-left font-semibold text-gray-600">Reservas</th>
                     <th class="px-4 py-3"></th>
                 </tr>
             </thead>
@@ -35,14 +35,14 @@
                                         <option value="{{ $role }}">{{ $label }}</option>
                                     @endforeach
                                 </select>
-                                                            <select wire:model="editBranchCityId" class="mt-1 border rounded px-2 py-1 text-sm">
-                                                                <option value="">Sin oficina</option>
-                                                                @foreach($cities as $city)
-                                                                    <option value="{{ $city->id }}">{{ $city->name }}</option>
+                                                            <select wire:model="editBranchId" class="mt-1 border rounded px-2 py-1 text-sm">
+                                                                <option value="">Sin sucursal</option>
+                                                                @foreach($branches as $branch)
+                                                                    <option value="{{ $branch->id }}">{{ $branch->name }}</option>
                                                                 @endforeach
                                                             </select>
                             </td>
-                            <td class="px-4 py-2 text-gray-500">{{ $user->cars_count ?? $user->cars->count() }}</td>
+                            <td class="px-4 py-2 text-gray-500">{{ $user->rentals_count }}</td>
                             <td class="px-4 py-2 flex gap-2">
                                 <button wire:click="save" class="px-3 py-1 bg-green-600 text-white rounded-lg text-xs font-semibold hover:bg-green-700">{{ __('Save') }}</button>
                                 <button wire:click="cancel" class="px-3 py-1 bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold hover:bg-gray-300">Cancelar</button>
@@ -54,10 +54,10 @@
                             <td class="px-4 py-3 text-gray-500">{{ $user->email }}</td>
                             <td class="px-4 py-3">
                                 <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $user->rol === 'admin' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
-                                    {{ \App\Models\User::ROLES[$user->rol] ?? $user->rol }}
+                                    {{ $user->roleLabel() }}@if($user->branch) <span class="text-gray-400 font-normal">· {{ $user->branch->code }}</span>@endif
                                 </span>
                             </td>
-                            <td class="px-4 py-3 text-gray-500">{{ $user->cars->count() }}</td>
+                            <td class="px-4 py-3 text-gray-500">{{ $user->rentals_count }}</td>
                             <td class="px-4 py-3 flex gap-2">
                                 <button wire:click="edit({{ $user->id }})" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-semibold hover:bg-indigo-100">Editar</button>
                                 <button wire:click="delete({{ $user->id }})" wire:confirm="¿Eliminar este usuario?"

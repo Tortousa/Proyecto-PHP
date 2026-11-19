@@ -5,18 +5,16 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-// Versión compacta de CarResource para listados paginados.
-// Solo expone los campos necesarios para mostrar una tarjeta de coche en el índice.
-// CarResource (detalle) incluye además owner, descripción, todas las imágenes, etc.
+// Versión compacta de CarResource para listados paginados del catálogo.
 class CarSummaryResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
         return [
-            'id'      => $this->id,
-            'precio'  => $this->price,
-            'anyo'    => $this->year,
-            'km'      => $this->mileage,
+            'id'          => $this->id,
+            'tarifa_dia'  => (float) $this->daily_rate,
+            'anyo'        => $this->year,
+            'km'          => $this->mileage,
 
             'vehiculo' => [
                 'maker'    => $this->maker->name,
@@ -24,7 +22,8 @@ class CarSummaryResource extends JsonResource
                 'car_type' => $this->carType->name,
             ],
 
-            'ubicacion'        => $this->city->name,
+            'sucursal'         => $this->branch?->name,
+            'ubicacion'        => $this->branch?->city?->name,
             'imagen_principal' => $this->primaryImage?->url,
         ];
     }

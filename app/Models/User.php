@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -14,20 +15,30 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasApiTokens;
 
+    // Claves de rol guardadas en users.rol
+    public const CUSTOMER = 'user';
+    public const ADMIN    = 'admin';
+    public const MANAGER  = 'gerente_sucursal';
+    public const AGENT    = 'agente_entrega';
+    public const MECHANIC = 'mecanico_taller';
+
     public const ROLES = [
-        'user' => 'Usuario',
-        'admin' => 'Administrador',
-        'gerente_sucursal' => 'Gerente de Sucursal',
-        'agente_entrega' => 'Agente de Entrega',
-        'mecanico_taller' => 'Mecánico / Taller',
+        self::CUSTOMER => 'Cliente',
+        self::ADMIN    => 'Administrador',
+        self::MANAGER  => 'Gerente de sucursal',
+        self::AGENT    => 'Agente de entrega',
+        self::MECHANIC => 'Mecánico / Taller',
     ];
+
+    // Roles que trabajan en una sucursal concreta (branch_id obligatorio)
+    public const BRANCH_ROLES = [self::MANAGER, self::AGENT, self::MECHANIC];
 
     protected $fillable = [
         'name',
         'email',
         'phone',
         'rol',
-        'branch_city_id',
+        'branch_id',
         'google_id',
         'facebook_id',
         'password',
@@ -50,6 +61,7 @@ class User extends Authenticatable
     // =====================
     // Roles
     // =====================
+
     public function hasRole(string $rol): bool
     {
         return $this->rol === $rol;
@@ -60,20 +72,61 @@ class User extends Authenticatable
         return in_array($this->rol, $roles, true);
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(self::ADMIN);
+    }
+
+    // Empleado de una sucursal (gerente, agente o mecánico)
+    public function isStaff(): bool
+    {
+        return $this->hasAnyRole(...self::BRANCH_ROLES);
+    }
+
+    // ¿Trabaja en la sucursal indicada? (acepta modelo o id; null = sin sucursal)
+    public function worksAt(Branch|int|null $branch): bool
+    {
+        $branchId = $branch instanceof Branch ? $branch->id : $branch;
+
+        return $this->branch_id !== null && $branchId !== null && $this->branch_id === $branchId;
+    }
+
+    public function roleLabel(): string
+    {
+        return __(self::ROLES[$this->rol] ?? $this->rol);
+    }
+
+    // =====================
+    // Scopes
+    // =====================
+
+    public function scopeStaff(Builder $query): Builder
+    {
+        return $query->whereIn('rol', self::BRANCH_ROLES);
+    }
+
+    public function scopeCustomers(Builder $query): Builder
+    {
+        return $query->where('rol', self::CUSTOMER);
+    }
+
+    public function scopeOfBranch(Builder $query, Branch|int $branch): Builder
+    {
+        return $query->where('branch_id', $branch instanceof Branch ? $branch->id : $branch);
+    }
 
     // =====================
     // Relaciones
     // =====================
 
-    public function cars(): HasMany
+    public function branch(): BelongsTo
     {
-        return $this->hasMany(Car::class);
+        return $this->belongsTo(Branch::class);
     }
 
+    // Vehículos guardados por el cliente (pivote favourite_cars con notes y added_at)
     public function favouriteCars(): BelongsToMany
     {
-        // withPivot() le dice a Laravel que exponga las columnas especiales de la tabla pivote.
-        // Sin esto, solo tendríamos car_id y user_id — no podríamos leer notes ni added_at.
         return $this->belongsToMany(Car::class, 'favourite_cars')
             ->withPivot('notes', 'added_at')
             ->orderByPivot('added_at', 'desc');
@@ -84,13 +137,13 @@ class User extends Authenticatable
         return $this->hasMany(Rental::class, 'customer_id');
     }
 
-    public function branchCity(): BelongsTo
-    {
-        return $this->belongsTo(City::class, 'branch_city_id');
-    }
-
     public function workOrders(): HasMany
     {
         return $this->hasMany(WorkOrder::class, 'reported_by_id');
+    }
+
+    public function assignedWorkOrders(): HasMany
+    {
+        return $this->hasMany(WorkOrder::class, 'assigned_to_id');
     }
 }

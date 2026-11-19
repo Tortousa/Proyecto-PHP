@@ -30,7 +30,7 @@
 </head>
 <body>
 
-    <h1>Informe de anuncios</h1>
+    <h1>Informe de la flota</h1>
     <p class="subtitle">Generado el {{ now()->format('d/m/Y H:i') }}</p>
 
     {{-- Estadísticas generales --}}
@@ -39,19 +39,19 @@
         <tr>
             <td>
                 <div class="num">{{ $totalCoches }}</div>
-                <div class="label">Anuncios publicados</div>
+                <div class="label">Vehículos en catálogo</div>
             </td>
             <td>
                 <div class="num">{{ number_format($precioMedio, 0, ',', '.') }} €</div>
-                <div class="label">Precio medio</div>
+                <div class="label">Tarifa media</div>
             </td>
             <td>
                 <div class="num">{{ number_format($precioMin, 0, ',', '.') }} €</div>
-                <div class="label">Precio mínimo</div>
+                <div class="label">Tarifa mínima</div>
             </td>
             <td>
                 <div class="num">{{ number_format($precioMax, 0, ',', '.') }} €</div>
-                <div class="label">Precio máximo</div>
+                <div class="label">Tarifa máxima</div>
             </td>
         </tr>
     </table>
@@ -62,8 +62,8 @@
         <thead>
             <tr>
                 <th>Marca</th>
-                <th>Anuncios</th>
-                <th>Precio medio</th>
+                <th>Vehículos</th>
+                <th>Tarifa media</th>
             </tr>
         </thead>
         <tbody>
@@ -78,7 +78,7 @@
     </table>
 
     {{-- Listado completo --}}
-    <h2>Listado de anuncios</h2>
+    <h2>Listado de vehículos</h2>
     <table class="cars-table">
         <thead>
             <tr>
@@ -87,9 +87,9 @@
                 <th>Año</th>
                 <th>Km</th>
                 <th>Combustible</th>
-                <th>Ciudad</th>
-                <th>Precio</th>
-                <th>Vendedor</th>
+                <th>Sucursal</th>
+                <th>Tarifa</th>
+                <th>Matrícula</th>
             </tr>
         </thead>
         <tbody>
@@ -100,9 +100,9 @@
                 <td>{{ $car->year }}</td>
                 <td>{{ number_format($car->mileage, 0, ',', '.') }}</td>
                 <td>{{ $car->fuelType->name }}</td>
-                <td>{{ $car->city->name }}</td>
-                <td>{{ number_format($car->price, 0, ',', '.') }} €</td>
-                <td>{{ $car->owner->name }}</td>
+                <td>{{ $car->branch->name }}</td>
+                <td>{{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}</td>
+                <td>{{ $car->plate }}</td>
             </tr>
             @endforeach
         </tbody>

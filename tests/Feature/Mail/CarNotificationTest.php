@@ -28,12 +28,11 @@ function makeCar(): Car
     $city     = City::factory()->create(['state_id' => $state->id]);
 
     return Car::factory()->create([
-        'user_id'      => User::factory()->create()->id,
         'maker_id'     => $maker->id,
         'model_id'     => $carModel->id,
         'car_type_id'  => CarType::factory()->create()->id,
         'fuel_type_id' => FuelType::factory()->create()->id,
-        'city_id'      => $city->id,
+        'branch_id'      => \App\Models\Branch::factory()->create(['city_id' => $city->id])->id,
         'published_at' => now(),
     ]);
 }
@@ -45,7 +44,7 @@ test('CarPublishedMail tiene el asunto con marca y modelo y usa su vista', funct
 
     $mail = new CarPublishedMail($car);
 
-    $mail->assertHasSubject('Tu anuncio ya está publicado — ' . $car->maker->name . ' ' . $car->model->name);
+    $mail->assertHasSubject('Nuevo vehículo en el catálogo — ' . $car->maker->name . ' ' . $car->model->name);
     expect($mail->content()->view)->toBe('emails.car-published');
 });
 
@@ -64,15 +63,31 @@ test('StatsReportMail expone las estadísticas y usa su vista', function () {
 
 // ── SendCarPublishedEmailJob ──────────────────────────────────────────────────
 
-test('el job envía el CarPublishedMail al dueño del coche', function () {
+test('el job envía el CarPublishedMail a los gerentes de la sucursal del vehículo', function () {
     Mail::fake();
-    $car = makeCar();
+    $car     = makeCar();
+    $manager = User::factory()->manager()->create(['branch_id' => $car->branch_id]);
+    $foreign = User::factory()->manager()->create();
 
     (new SendCarPublishedEmailJob($car))->handle();
 
-    Mail::assertSent(CarPublishedMail::class, function ($mail) use ($car) {
-        return $mail->hasTo($car->owner->email);
-    });
+    Mail::assertSent(CarPublishedMail::class, fn ($mail) => $mail->hasTo($manager->email) && !$mail->hasTo($foreign->email));
+});
+
+test('el job no envía nada si la sucursal no tiene gerente', function () {
+    Mail::fake();
+
+    (new SendCarPublishedEmailJob(makeCar()))->handle();
+
+    Mail::assertNothingSent();
+});
+
+test('la plantilla del email muestra la sucursal y la tarifa diaria', function () {
+    $car = makeCar();
+
+    (new CarPublishedMail($car))
+        ->assertSeeInHtml($car->branch->name)
+        ->assertSeeInHtml(number_format($car->daily_rate, 0, ',', '.'));
 });
 
 // ── NotifyCarPublished (listener) ─────────────────────────────────────────────

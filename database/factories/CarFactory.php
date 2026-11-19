@@ -2,52 +2,64 @@
 
 namespace Database\Factories;
 
-use App\Models\CarType;
+use App\Models\Branch;
 use App\Models\Car;
-use App\Models\City;
+use App\Models\CarModel;
+use App\Models\CarType;
+use App\Models\Feature;
 use App\Models\FuelType;
 use App\Models\Maker;
-use App\Models\User;
 use App\Services\CarImageService;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\CarModel;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Car>
+ * Vehículo de la flota. Reutiliza catálogos existentes (marca, tipo, sucursal...) y,
+ * si no hay ninguno, los crea, para que la factory funcione sin seeders previos.
+ *
+ * @extends Factory<Car>
  */
 class CarFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'maker_id' => Maker::inRandomOrder()->first()->id,
-            'model_id' => function(array $attributes) {
-                return CarModel::where('maker_id', $attributes['maker_id'])
-                    ->inRandomOrder()->first()->id;
-            },
-            'year' => $this->faker->year(),
-            'price' => ((int)$this->faker->randomFloat(2, 5, 100)) * 1000,
-            'vin' => strtoupper(Str::random(17)),
-            'mileage' => ((int)$this->faker->randomFloat(2, 5, 500)) * 1000,
-            'car_type_id' => CarType::inRandomOrder()->first()->id,
-            'fuel_type_id' => FuelType::inRandomOrder()->first()->id,
-            'user_id' => User::inRandomOrder()->first()->id,
-            'city_id' => City::inRandomOrder()->first()->id,
-            'address' => $this->faker->address(),
-            'phone' => $this->faker->phoneNumber(),
-            'description' => $this->faker->text(2000),
-            'published_at' => $this->faker->optional(0.9)
-                ->dateTimeBetween('-1 month', '+1 day')
+            'branch_id'    => fn () => Branch::inRandomOrder()->value('id') ?? Branch::factory(),
+            'maker_id'     => fn () => Maker::inRandomOrder()->value('id') ?? Maker::factory(),
+            'model_id'     => fn (array $attributes) => CarModel::where('maker_id', $attributes['maker_id'])->inRandomOrder()->value('id')
+                ?? CarModel::factory()->create(['maker_id' => $attributes['maker_id']])->id,
+            'car_type_id'  => fn () => CarType::inRandomOrder()->value('id') ?? CarType::factory(),
+            'fuel_type_id' => fn () => FuelType::inRandomOrder()->value('id') ?? FuelType::factory(),
+            'year'         => $this->faker->numberBetween(2018, (int) date('Y')),
+            'plate'        => $this->faker->unique()->numerify('####') . strtoupper($this->faker->lexify('???')),
+            'vin'          => strtoupper(Str::random(17)),
+            'mileage'      => $this->faker->numberBetween(5, 150) * 1000,
+            'daily_rate'   => $this->faker->randomElement([29, 35, 45, 55, 69, 89]),
+            'deposit'      => $this->faker->randomElement([200, 300, 500]),
+            'description'  => $this->faker->paragraph(4),
+            'published_at' => $this->faker->optional(0.9)->dateTimeBetween('-1 month', '+1 day'),
         ];
     }
 
-    public function configure()
+    public function published(): static
+    {
+        return $this->state(fn () => ['published_at' => now()->subDay()]);
+    }
+
+    public function unpublished(): static
+    {
+        return $this->state(fn () => ['published_at' => null]);
+    }
+
+    // Asigna entre 3 y 6 características de equipamiento existentes
+    public function withFeatures(): static
+    {
+        return $this->afterCreating(function (Car $car) {
+            $car->features()->sync(Feature::inRandomOrder()->limit(random_int(3, 6))->pluck('id'));
+        });
+    }
+
+    public function configure(): static
     {
         return $this->afterCreating(function (Car $car) {
             // Cargamos el maker para que el servicio genere una URL con la marca real

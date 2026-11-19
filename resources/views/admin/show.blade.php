@@ -31,8 +31,8 @@
     {{-- Estadísticas --}}
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-center">
-            <p class="text-3xl font-black text-gray-900">{{ $user->cars->count() }}</p>
-            <p class="text-sm text-gray-400 mt-1">Coches publicados</p>
+            <p class="text-3xl font-black text-gray-900">{{ $user->rentals->count() }}</p>
+            <p class="text-sm text-gray-400 mt-1">Reservas</p>
         </div>
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-center">
             <p class="text-3xl font-black text-yellow-400">{{ $user->favouriteCars->count() }}</p>
@@ -41,9 +41,9 @@
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-center">
             <span class="inline-flex px-3 py-1.5 text-sm font-bold rounded-full
                 {{ $user->hasRole('admin') ? 'bg-gray-900 text-yellow-400' : 'bg-gray-100 text-gray-600' }}">
-                {{ \App\Models\User::ROLES[$user->rol] ?? $user->rol }}
+                {{ $user->roleLabel() }}
             </span>
-            <p class="text-sm text-gray-400 mt-2">Rol</p>
+            <p class="text-sm text-gray-400 mt-2">{{ $user->branch->name ?? 'Rol' }}</p>
         </div>
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-center">
             <p class="text-lg font-bold text-gray-900">{{ $user->created_at->format('d/m/Y') }}</p>
@@ -51,15 +51,20 @@
         </div>
     </div>
 
-    {{-- Coches del usuario --}}
+    {{-- Reservas del usuario --}}
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
-        <h2 class="text-lg font-bold text-gray-900 mb-5">Coches publicados</h2>
-        @if($user->cars->isEmpty())
-            <p class="text-center text-gray-400 py-8">Este usuario no tiene coches publicados.</p>
+        <h2 class="text-lg font-bold text-gray-900 mb-5">Reservas</h2>
+        @if($user->rentals->isEmpty())
+            <p class="text-center text-gray-400 py-8">Este usuario no tiene reservas.</p>
         @else
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                @foreach($user->cars as $car)
-                    <x-car-card :car="$car" :manage="true" />
+            <div class="divide-y divide-gray-100 text-sm">
+                @foreach($user->rentals as $rental)
+                    <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+                        <span class="font-semibold text-gray-800">{{ $rental->car->maker->name ?? '' }} {{ $rental->car->model->name ?? '' }}</span>
+                        <span class="text-gray-500">{{ $rental->start_date->format('d/m/Y') }} → {{ $rental->end_date->format('d/m/Y') }}</span>
+                        <span class="text-gray-500">{{ \App\Models\Rental::STATUSES[$rental->status] ?? $rental->status }}</span>
+                        <span class="font-semibold">{{ number_format($rental->total_price, 2, ',', '.') }} €</span>
+                    </div>
                 @endforeach
             </div>
         @endif

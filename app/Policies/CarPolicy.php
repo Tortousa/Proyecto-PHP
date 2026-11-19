@@ -5,39 +5,37 @@ namespace App\Policies;
 use App\Models\Car;
 use App\Models\User;
 
-// Controla quién puede hacer qué con los anuncios de coches.
-// Regla general: el dueño gestiona sus propios anuncios; el admin lo puede todo.
+// Gestión de la flota. Los coches son de la empresa y pertenecen a una sucursal:
+// - admin: toda la flota.
+// - gerente: alta, edición y baja de los coches de su sucursal.
+// - agente: consulta y edición (disponibilidad, km, publicación) de los de su sucursal.
+// - mecánico y cliente: sin acceso a la gestión (el catálogo público no pasa por aquí).
 class CarPolicy
 {
-    // Cualquier usuario autenticado puede ver el listado de coches
-    public function viewAny(User $_user): bool
+    public function viewAny(User $user): bool
     {
-        return true;
+        return $user->isAdmin() || $user->hasAnyRole(User::MANAGER, User::AGENT);
     }
 
-    // Cualquier usuario autenticado puede publicar un anuncio nuevo
-    public function create(User $_user): bool
+    public function view(User $user, Car $car): bool
     {
-        return true;
+        return $user->isAdmin() || ($user->isStaff() && $user->worksAt($car->branch_id));
     }
 
-    // Cualquier usuario autenticado puede ver el detalle de un coche
-    public function view(User $_user, Car $_car): bool
+    public function create(User $user): bool
     {
-        return true;
+        return $user->isAdmin() || ($user->hasRole(User::MANAGER) && $user->branch_id !== null);
     }
 
-    // Solo el dueño o el admin pueden editar un anuncio
     public function update(User $user, Car $car): bool
     {
-        return $user->hasRole('admin')
-            || $car->user_id === $user->id
-            || ($user->hasRole('gerente_sucursal') && $user->branch_city_id !== null && $car->city_id === $user->branch_city_id);
+        return $user->isAdmin()
+            || ($user->hasAnyRole(User::MANAGER, User::AGENT) && $user->worksAt($car->branch_id));
     }
 
-    // Solo el dueño o el admin pueden eliminar un anuncio
     public function delete(User $user, Car $car): bool
     {
-        return $user->hasRole('admin') || $car->user_id === $user->id;
+        return $user->isAdmin()
+            || ($user->hasRole(User::MANAGER) && $user->worksAt($car->branch_id));
     }
 }

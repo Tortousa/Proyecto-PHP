@@ -48,7 +48,7 @@
             </p>
             <div class="flex items-center justify-between mt-3.5 pt-3.5 border-t border-gray-100">
                 <span class="price-tag text-xl">
-                    {{ number_format($car->price, 0, ',', '.') }} €
+                    {{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}
                 </span>
                 <span class="text-xs text-gray-400 group-hover:text-yellow-500
                              transition-colors duration-150 font-medium flex items-center gap-0.5">

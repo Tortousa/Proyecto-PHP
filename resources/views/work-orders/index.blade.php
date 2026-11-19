@@ -39,8 +39,12 @@
                 <input id="odometer" name="odometer" type="number" min="0" class="w-full rounded-lg border-gray-300 text-sm">
             </div>
             <div>
-                <label for="due_date" class="block text-sm font-semibold text-gray-700 mb-1">Fecha prevista (opcional)</label>
-                <input id="due_date" name="due_date" type="date" class="w-full rounded-lg border-gray-300 text-sm">
+                <label for="start_date" class="block text-sm font-semibold text-gray-700 mb-1">En taller desde</label>
+                <input id="start_date" name="start_date" type="date" value="{{ old('start_date', now()->toDateString()) }}" class="w-full rounded-lg border-gray-300 text-sm">
+            </div>
+            <div>
+                <label for="end_date" class="block text-sm font-semibold text-gray-700 mb-1">Hasta (previsto)</label>
+                <input id="end_date" name="end_date" type="date" value="{{ old('end_date') }}" class="w-full rounded-lg border-gray-300 text-sm">
             </div>
             <div class="md:col-span-2">
                 <button class="btn-primary px-4 py-2 text-sm font-semibold">Registrar en taller</button>
@@ -54,7 +58,7 @@
                         <div>
                             <h2 class="font-bold text-gray-900">{{ $order->car->maker->name }} {{ $order->car->model->name }} · {{ \App\Models\WorkOrder::TYPES[$order->type] }}</h2>
                             <p class="text-sm text-gray-500 mt-1">{{ $order->description }}</p>
-                            <p class="text-xs text-gray-500 mt-1">Registrado por {{ $order->reporter->name }} · {{ $order->odometer ? number_format($order->odometer) . ' km' : 'Km sin registrar' }}</p>
+                            <p class="text-xs text-gray-500 mt-1">Registrado por {{ $order->reporter->name }}@if($order->mechanic) · Mecánico: {{ $order->mechanic->name }}@endif @if($order->start_date) · {{ $order->start_date->format('d/m/Y') }}{{ $order->end_date ? ' → ' . $order->end_date->format('d/m/Y') : '' }}@endif · {{ $order->odometer ? number_format($order->odometer) . ' km' : 'Km sin registrar' }}</p>
                             @if($order->findings)
                                 <p class="text-sm text-gray-700 mt-2"><strong>Hallazgos:</strong> {{ $order->findings }}</p>
                             @endif

@@ -18,16 +18,18 @@
                               {{ request()->routeIs('dashboard') ? 'nav-link-active' : 'nav-link-idle' }}">
                         {{ __('Dashboard') }}
                     </a>
+                    @can('viewAny', \App\Models\Car::class)
                     <a href="{{ route('cars.index') }}"
                        class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
                               {{ request()->routeIs('cars.*') ? 'nav-link-active' : 'nav-link-idle' }}">
-                        {{ __('My Cars') }}
+                        {{ __('Fleet') }}
                     </a>
+                    @endcan
                     @auth
                     <a href="{{ route('rentals.index') }}"
                        class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
                               {{ request()->routeIs('rentals.*') ? 'nav-link-active' : 'nav-link-idle' }}">
-                        Mis alquileres
+                        {{ __('Rentals') }}
                     </a>
                     @if(Auth::user()->hasAnyRole('admin', 'gerente_sucursal', 'mecanico_taller'))
                         <a href="{{ route('work-orders.index') }}"
@@ -82,10 +84,12 @@
 
                 @auth
                 {{-- Publish CTA --}}
+                @can('create', \App\Models\Car::class)
                 <a href="{{ route('cars.create') }}"
                    class="btn-primary-sm text-xs font-bold px-4 py-2">
-                    {{ __('+ Publish') }}
+                    {{ __('+ Vehicle') }}
                 </a>
+                @endcan
 
                 {{-- User dropdown --}}
                 <x-dropdown align="right" width="48">
@@ -160,11 +164,13 @@
                       {{ request()->routeIs('dashboard') ? 'bg-gray-700 text-yellow-400' : 'text-gray-300 hover:text-white hover:bg-gray-700' }}">
                 {{ __('Dashboard') }}
             </a>
+            @can('viewAny', \App\Models\Car::class)
             <a href="{{ route('cars.index') }}"
                class="block px-3 py-2.5 rounded-lg text-sm font-medium
                       {{ request()->routeIs('cars.*') ? 'bg-gray-700 text-yellow-400' : 'text-gray-300 hover:text-white hover:bg-gray-700' }}">
-                {{ __('My Cars') }}
+                {{ __('Fleet') }}
             </a>
+            @endcan
             @if(Auth::user()->hasRole('admin'))
                 <a href="{{ route('admin.users.index') }}"
                    class="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">

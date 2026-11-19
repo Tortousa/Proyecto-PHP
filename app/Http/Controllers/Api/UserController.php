@@ -18,15 +18,15 @@ class UserController extends Controller
     // Solo accesible con middleware rol:admin — devuelve todos los usuarios paginados
     public function index(): JsonResponse
     {
-        $users = User::withCount(['cars', 'favouriteCars'])->paginate(15);
+        $users = User::withCount(['rentals', 'favouriteCars'])->paginate(15);
 
         return $this->success(UserResource::collection($users));
     }
 
     public function me(Request $request): JsonResponse
     {
-        // loadCount añade cars_count y favourite_cars_count al modelo sin cargar los registros
-        $user = $request->user()->loadCount(['cars', 'favouriteCars']);
+        // loadCount añade rentals_count y favourite_cars_count al modelo sin cargar los registros
+        $user = $request->user()->loadCount(['rentals', 'favouriteCars']);
 
         // data → perfil del usuario con sus estadísticas (UserResource incluye los counts)
         return $this->success(new UserResource($user));
@@ -36,7 +36,7 @@ class UserController extends Controller
     {
         $cars = $request->user()
             ->favouriteCars()
-            ->with(['maker', 'model', 'carType', 'city', 'primaryImage'])
+            ->with(['maker', 'model', 'carType', 'branch.city', 'primaryImage'])
             ->paginate(15);
 
         // Devolvemos el resource directamente para incluir {data, links, meta} en la respuesta

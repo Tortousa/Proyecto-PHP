@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Mail\CarPublishedMail;
 use App\Models\Car;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -11,7 +12,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Mail;
 
-// Job que notifica al vendedor cuando su anuncio queda publicado.
+// Job que avisa a los gerentes de la sucursal cuando un vehículo entra en el catálogo.
 // También usa ShouldQueue para ejecutarse en cola y no bloquear la petición HTTP.
 class SendCarPublishedEmailJob implements ShouldQueue
 {
@@ -21,6 +22,10 @@ class SendCarPublishedEmailJob implements ShouldQueue
 
     public function handle(): void
     {
-        Mail::to($this->car->owner)->send(new CarPublishedMail($this->car));
+        $managers = User::ofBranch($this->car->branch_id)->where('rol', User::MANAGER)->get();
+
+        if ($managers->isNotEmpty()) {
+            Mail::to($managers)->send(new CarPublishedMail($this->car));
+        }
     }
 }

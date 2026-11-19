@@ -2,6 +2,7 @@
 
 // Tests unitarios de las políticas (CarPolicy y UserPolicy).
 
+use App\Models\Branch;
 use App\Models\Car;
 use App\Models\CarType;
 use App\Models\City;
@@ -28,54 +29,76 @@ beforeEach(function () {
     $city     = City::factory()->create(['state_id' => $state->id]);
 
     $this->car = Car::factory()->create([
-        'user_id'      => $this->user->id,
         'maker_id'     => $maker->id,
         'model_id'     => $carModel->id,
         'car_type_id'  => $carType->id,
         'fuel_type_id' => $fuelType->id,
-        'city_id'      => $city->id,
+        'branch_id'    => Branch::factory()->create(['city_id' => $city->id])->id,
     ]);
 });
 
 // ── CarPolicy ─────────────────────────────────────────────────────────────────
 
-test('CarPolicy viewAny y view — cualquier usuario autenticado puede listar y ver', function () {
+test('CarPolicy viewAny — admin, gerente y agente gestionan flota; cliente y mecánico no', function () {
     $policy = new CarPolicy();
 
-    expect($policy->viewAny($this->user))->toBeTrue()
-        ->and($policy->create($this->user))->toBeTrue()
-        ->and($policy->view($this->user, $this->car))->toBeTrue();
+    expect($policy->viewAny($this->admin))->toBeTrue()
+        ->and($policy->viewAny(User::factory()->manager()->create()))->toBeTrue()
+        ->and($policy->viewAny(User::factory()->agent()->create()))->toBeTrue()
+        ->and($policy->viewAny(User::factory()->mechanic()->create()))->toBeFalse()
+        ->and($policy->viewAny($this->user))->toBeFalse();
 });
 
-test('CarPolicy update/delete — el dueño y el admin sí; un tercero no', function () {
+test('CarPolicy create — solo admin y gerente con sucursal pueden dar de alta vehículos', function () {
     $policy = new CarPolicy();
 
-    expect($policy->update($this->user, $this->car))->toBeTrue()   // dueño
-        ->and($policy->update($this->admin, $this->car))->toBeTrue()  // admin
-        ->and($policy->update($this->other, $this->car))->toBeFalse() // tercero
-        ->and($policy->delete($this->user, $this->car))->toBeTrue()
+    expect($policy->create($this->admin))->toBeTrue()
+        ->and($policy->create(User::factory()->manager()->create()))->toBeTrue()
+        ->and($policy->create(User::factory()->create(['rol' => User::MANAGER, 'branch_id' => null])))->toBeFalse()
+        ->and($policy->create(User::factory()->agent()->create()))->toBeFalse()
+        ->and($policy->create($this->user))->toBeFalse();
+});
+
+test('CarPolicy update/delete — personal de la sucursal del coche; nunca un cliente', function () {
+    $policy  = new CarPolicy();
+    $manager = User::factory()->manager()->create(['branch_id' => $this->car->branch_id]);
+    $agent   = User::factory()->agent()->create(['branch_id' => $this->car->branch_id]);
+
+    expect($policy->update($this->admin, $this->car))->toBeTrue()
+        ->and($policy->update($manager, $this->car))->toBeTrue()
+        ->and($policy->update($agent, $this->car))->toBeTrue()
+        ->and($policy->update($this->user, $this->car))->toBeFalse()
+        ->and($policy->view($agent, $this->car))->toBeTrue()
+        ->and($policy->view($this->user, $this->car))->toBeFalse()
         ->and($policy->delete($this->admin, $this->car))->toBeTrue()
-        ->and($policy->delete($this->other, $this->car))->toBeFalse();
+        ->and($policy->delete($manager, $this->car))->toBeTrue()
+        ->and($policy->delete($agent, $this->car))->toBeFalse()
+        ->and($policy->delete($this->user, $this->car))->toBeFalse();
 });
 
-test('el gerente solo puede editar coches de su oficina', function () {
-    $manager = User::factory()->create([
-        'rol' => 'gerente_sucursal',
-        'branch_city_id' => $this->car->city_id,
-    ]);
-    $otherCity = City::factory()->create(['state_id' => State::factory()->create()->id]);
-    $otherCar = Car::factory()->create([
-        'user_id' => $this->user->id,
-        'maker_id' => $this->car->maker_id,
-        'model_id' => $this->car->model_id,
-        'car_type_id' => $this->car->car_type_id,
-        'fuel_type_id' => $this->car->fuel_type_id,
-        'city_id' => $otherCity->id,
-    ]);
-    $policy = new CarPolicy();
+test('el gerente solo puede editar coches de su sucursal', function () {
+    $manager  = User::factory()->manager()->create(['branch_id' => $this->car->branch_id]);
+    $otherCar = Car::factory()->create(['branch_id' => Branch::factory()->create()->id]);
+    $policy   = new CarPolicy();
 
     expect($policy->update($manager, $this->car))->toBeTrue()
-        ->and($policy->update($manager, $otherCar))->toBeFalse();
+        ->and($policy->update($manager, $otherCar))->toBeFalse()
+        ->and($policy->delete($manager, $otherCar))->toBeFalse();
+});
+
+test('User::worksAt e isStaff reflejan la sucursal del empleado', function () {
+    $branch = Branch::factory()->create();
+    $agent  = User::factory()->agent()->create(['branch_id' => $branch->id]);
+
+    expect($agent->isStaff())->toBeTrue()
+        ->and($agent->worksAt($branch))->toBeTrue()
+        ->and($agent->worksAt($branch->id))->toBeTrue()
+        ->and($agent->worksAt(Branch::factory()->create()))->toBeFalse()
+        ->and($agent->worksAt(null))->toBeFalse()
+        ->and($this->user->isStaff())->toBeFalse()
+        ->and($this->user->worksAt($branch))->toBeFalse()
+        ->and(User::staff()->count())->toBe(1)
+        ->and(User::ofBranch($branch)->count())->toBe(1);
 });
 
 // ── UserPolicy ────────────────────────────────────────────────────────────────

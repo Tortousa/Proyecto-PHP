@@ -5,18 +5,14 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Car;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 // Panel principal del usuario autenticado.
-// Muestra los coches publicados de OTROS usuarios — el objetivo es que el usuario
-// descubra anuncios, no que vea los suyos (para eso está MyCars).
+// Muestra el catálogo de vehículos disponibles con filtros (marca, combustible, tarifa).
 class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        // Partimos de los coches publicados que no son del usuario actual
-        $query = Car::whereNotNull('published_at')
-            ->where('user_id', '!=', Auth::id());
+        $query = Car::published();
 
         // Filtros opcionales: el usuario puede acotar la búsqueda desde el formulario
         if ($request->filled('maker')) {
@@ -33,7 +29,7 @@ class DashboardController extends Controller
 
         // Cargamos las relaciones necesarias para la vista de una sola vez (eager loading)
         $featuredCars = $query
-            ->with(['maker', 'model', 'primaryImage', 'city'])
+            ->with(['maker', 'model', 'primaryImage', 'city', 'branch'])
             ->latest()
             ->paginate(6);
 

@@ -23,7 +23,7 @@
             <td style="padding: 8px; border: 1px solid #ddd;">{{ $drafts }}</td>
         </tr>
         <tr>
-            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Precio medio (€)</td>
+            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Tarifa diaria media (€)</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ number_format($avgPrice, 2, ',', '.') }} €</td>
         </tr>
         <tr>

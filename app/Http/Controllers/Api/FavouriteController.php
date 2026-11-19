@@ -26,7 +26,7 @@ class FavouriteController extends Controller
                 'id'       => $car->id,
                 'maker'    => $car->maker->name ?? null,
                 'model'    => $car->model->name ?? null,
-                'price'    => $car->price,
+                'daily_rate' => (float) $car->daily_rate,
                 'year'     => $car->year,
                 'image'    => $car->primaryImage?->url,
                 'notes'    => $car->pivot->notes,
@@ -49,7 +49,7 @@ class FavouriteController extends Controller
             'id'       => $car->id,
             'maker'    => $car->maker->name ?? null,
             'model'    => $car->model->name ?? null,
-            'price'    => $car->price,
+            'daily_rate' => (float) $car->daily_rate,
             'notes'    => $pivot->pivot->notes,
             'added_at' => $pivot->pivot->added_at,
         ]);

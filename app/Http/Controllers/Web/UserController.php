@@ -6,28 +6,28 @@ use App\Http\Controllers\Controller;
 
 use App\Http\Requests\User\UserUpdateRequest;
 use App\Models\User;
-use App\Models\City;
+use App\Models\Branch;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 // CRUD de usuarios — solo accesible para administradores (middleware rol:admin)
 class UserController extends Controller
 {
-    // Lista todos los usuarios paginados con conteo de coches
+    // Lista todos los usuarios paginados con su número de reservas
     public function index(): View
     {
-        $users = User::withCount('cars')->latest()->paginate(15);
+        $users = User::with('branch')->withCount('rentals')->latest()->paginate(15);
 
         return view('admin.index', compact('users'));
     }
 
-    // Muestra el perfil de un usuario con sus coches y favoritos
+    // Muestra el perfil de un usuario con sus reservas y vehículos guardados
     public function show(User $user): View
     {
         $this->authorize('view', $user);
 
         $user->load([
-            'cars.maker', 'cars.model', 'cars.primaryImage',
+            'branch', 'rentals.car.maker', 'rentals.car.model',
             'favouriteCars.maker', 'favouriteCars.model', 'favouriteCars.primaryImage',
         ]);
 
@@ -38,9 +38,9 @@ class UserController extends Controller
     public function edit(User $user): View
     {
         $this->authorize('update', $user);
-        $cities = City::orderBy('name')->get();
+        $branches = Branch::orderBy('name')->get();
 
-        return view('admin.edit', compact('user', 'cities'));
+        return view('admin.edit', compact('user', 'branches'));
     }
 
     // Actualiza datos y rol del usuario — validación delegada a UserUpdateRequest
@@ -48,7 +48,10 @@ class UserController extends Controller
     {
         $this->authorize('update', $user);
 
-        $user->fill($request->validated());
+        $user->fill($request->safe()->except('password'));
+        if (!in_array($user->rol, User::BRANCH_ROLES, true)) {
+            $user->branch_id = null; // clientes y admin no pertenecen a una sucursal
+        }
 
         if ($request->filled('password')) {
             $user->password = bcrypt($request->password);

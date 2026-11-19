@@ -26,13 +26,11 @@ beforeEach(function () {
     $this->ref = compact('maker', 'carModel', 'carType', 'fuelType');
 
     $this->car = Car::factory()->create([
-        'user_id'      => $this->owner->id,
         'maker_id'     => $maker->id,
         'model_id'     => $carModel->id,
         'car_type_id'  => $carType->id,
         'fuel_type_id' => $fuelType->id,
-        'city_id'      => $this->city->id,
-        'price'        => 15000,
+        'branch_id'      => \App\Models\Branch::factory()->create(['city_id' => $this->city->id])->id,
         'published_at' => now(),
     ]);
 });
@@ -44,12 +42,11 @@ test('scopeInState filtra coches por provincia', function () {
     $otherCity  = City::factory()->create(['state_id' => $otherState->id]);
 
     Car::factory()->create([
-        'user_id'      => $this->owner->id,
         'maker_id'     => $this->ref['maker']->id,
         'model_id'     => $this->ref['carModel']->id,
         'car_type_id'  => $this->ref['carType']->id,
         'fuel_type_id' => $this->ref['fuelType']->id,
-        'city_id'      => $otherCity->id,
+        'branch_id'      => \App\Models\Branch::factory()->create(['city_id' => $otherCity->id])->id,
     ]);
 
     $results = Car::inState($this->state->id)->get();
@@ -58,21 +55,20 @@ test('scopeInState filtra coches por provincia', function () {
         ->and($results->first()->id)->toBe($this->car->id);
 });
 
-test('scopePriceBetween filtra coches por rango de precio', function () {
+test('scopePriceBetween filtra coches por rango de tarifa diaria', function () {
     Car::factory()->create([
-        'user_id'      => $this->owner->id,
+        'daily_rate'   => 150,
         'maker_id'     => $this->ref['maker']->id,
         'model_id'     => $this->ref['carModel']->id,
         'car_type_id'  => $this->ref['carType']->id,
         'fuel_type_id' => $this->ref['fuelType']->id,
-        'city_id'      => $this->city->id,
-        'price'        => 50000,
+        'branch_id'      => \App\Models\Branch::factory()->create(['city_id' => $this->city->id])->id,
     ]);
 
-    $results = Car::priceBetween(10000, 20000)->get();
+    $results = Car::priceBetween(140, 160)->get();
 
     expect($results)->toHaveCount(1)
-        ->and((int) $results->first()->price)->toBe(15000);
+        ->and((float) $results->first()->daily_rate)->toBe(150.0);
 });
 
 // ── RELACIONES ────────────────────────────────────────────────────────────────

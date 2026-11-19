@@ -4,143 +4,139 @@ namespace App\Http\Controllers\Web;
 
 use App\Events\CarPublished;
 use App\Http\Controllers\Controller;
-use App\Models\Car;
-use App\Models\CarType;
-use App\Models\City;
-use App\Models\FuelType;
-use App\Models\Maker;
-use App\Models\CarModel;
 use App\Http\Requests\Car\StoreCarRequest;
 use App\Http\Requests\Car\UpdateCarRequest;
+use App\Models\Branch;
+use App\Models\Car;
+use App\Models\CarModel;
+use App\Models\CarType;
+use App\Models\Feature;
+use App\Models\FuelType;
+use App\Models\Maker;
+use App\Models\User;
 use App\Services\CarImageService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
-// CRUD web de anuncios de coches (sección MyCars).
-// Los permisos se controlan a través de CarPolicy — el dueño gestiona sus propios anuncios
-// y el admin puede gestionar todos.
+// Gestión web de la flota. Permisos en CarPolicy:
+// el admin gestiona toda la flota; gerente y agente solo la de su sucursal.
 class CarController extends Controller
 {
     public function __construct(private CarImageService $imageService) {}
-    // Lista los coches del usuario autenticado con filtros opcionales.
-    // El admin ve todos; un usuario normal solo ve los suyos.
+
     public function index(Request $request)
     {
-        $query = Car::query();
+        $this->authorize('viewAny', Car::class);
+        $user = $request->user();
 
-        if (Auth::user()->hasRole('gerente_sucursal') && Auth::user()->branch_city_id) {
-            $query->where('city_id', Auth::user()->branch_city_id);
-        } elseif (!Auth::user()->hasRole('admin')) {
-            $query->where('user_id', Auth::id());
-        }
+        $query = Car::query()
+            ->when(!$user->isAdmin(), fn ($q) => $q->atBranch($user->branch_id))
+            ->when($request->filled('maker'), fn ($q) => $q->byMaker($request->maker))
+            ->when($request->filled('fuel_type'), fn ($q) => $q->ofFuelType($request->fuel_type))
+            ->when(
+                $request->filled('min_price') && $request->filled('max_price'),
+                fn ($q) => $q->priceBetween($request->min_price, $request->max_price)
+            );
 
-        if ($request->filled('maker')) {
-            $query->byMaker($request->maker);
-        }
-
-        if ($request->filled('min_price') && $request->filled('max_price')) {
-            $query->priceBetween($request->min_price, $request->max_price);
-        }
-
-        if ($request->filled('fuel_type')) {
-            $query->ofFuelType($request->fuel_type);
-        }
-
-        $cars = $query->with(['maker', 'model', 'primaryImage'])
-                      ->latest()
-                      ->paginate(15);
+        $cars = $query->with(['maker', 'model', 'primaryImage', 'branch'])
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
 
         return view('cars.index', compact('cars'));
     }
 
-    // Formulario de creación — cargamos los selectores del formulario
-    public function create()
+    public function create(Request $request)
     {
         $this->authorize('create', Car::class);
 
-        $makers    = Maker::all();
-        $models    = CarModel::all();
-        $carTypes  = CarType::all();
-        $fuelTypes = FuelType::all();
-        $cities    = Auth::user()->hasRole('gerente_sucursal')
-            ? City::whereKey(Auth::user()->branch_city_id)->get()
-            : City::all();
-
-        return view('cars.create', compact('makers', 'models', 'carTypes', 'fuelTypes', 'cities'));
+        return view('cars.create', $this->formData($request->user()));
     }
 
-    // Detalle de un coche — accesible sin autenticación
+    // Detalle público del vehículo
     public function show(Car $car)
     {
+        $car->load(['maker', 'model', 'carType', 'fuelType', 'branch.city', 'features', 'images']);
+
         return view('cars.show', compact('car'));
     }
 
-    // Guarda el nuevo coche y procesa las imágenes si se han adjuntado
     public function store(StoreCarRequest $request)
     {
-        $attributes = $request->validated();
-        if (Auth::user()->hasRole('gerente_sucursal')) {
-            abort_unless(Auth::user()->branch_city_id, 403);
-            $attributes['city_id'] = Auth::user()->branch_city_id;
-        }
+        $this->authorize('create', Car::class);
 
-        $car = new Car($attributes);
-        $car->user_id   = Auth::id();
-        $car->published_at = now();
+        $car = new Car($request->carAttributes());
+        $car->branch_id    = $this->branchFor($request->user(), $request->input('branch_id'));
+        $car->published_at = $request->boolean('published', true) ? now() : null;
         $car->save();
+
+        $car->features()->sync($request->input('features', []));
 
         if ($request->hasFile('images')) {
             $this->imageService->save($car, (array) $request->file('images'));
         }
 
-        CarPublished::dispatch($car);
+        if ($car->published_at) {
+            CarPublished::dispatch($car);
+        }
 
-        return redirect()->route('cars.index')->with('success', __('Coche creado con éxito'));
+        return redirect()->route('cars.index')->with('success', __('Vehicle added to the fleet'));
     }
 
-    // Formulario de edición — cargamos los modelos del fabricante seleccionado
-    public function edit(Car $car)
+    public function edit(Request $request, Car $car)
     {
         $this->authorize('update', $car);
+        $car->load('features');
 
-        $makers    = Maker::all();
-        $models    = CarModel::where('maker_id', $car->maker_id)->get();
-        $carTypes  = CarType::all();
-        $fuelTypes = FuelType::all();
-        $cities    = Auth::user()->hasRole('gerente_sucursal')
-            ? City::whereKey(Auth::user()->branch_city_id)->get()
-            : City::all();
-
-        return view('cars.edit', compact('car', 'makers', 'models', 'carTypes', 'fuelTypes', 'cities'));
+        return view('cars.edit', ['car' => $car] + $this->formData($request->user(), $car->maker_id));
     }
 
-    // Actualiza los datos y añade nuevas imágenes si se han subido
     public function update(UpdateCarRequest $request, Car $car)
     {
         $this->authorize('update', $car);
 
-        $attributes = $request->validated();
-        if (Auth::user()->hasRole('gerente_sucursal')) {
-            $attributes['city_id'] = Auth::user()->branch_city_id;
+        $attributes = $request->carAttributes();
+        $attributes['branch_id'] = $request->user()->isAdmin()
+            ? $request->input('branch_id', $car->branch_id)
+            : $car->branch_id; // el personal de sucursal no puede mover coches a otra sucursal
+
+        if ($request->has('published')) {
+            $attributes['published_at'] = $request->boolean('published') ? ($car->published_at ?? now()) : null;
         }
+
         $car->update($attributes);
+        $car->features()->sync($request->input('features', []));
 
         if ($request->hasFile('images')) {
             $this->imageService->save($car, (array) $request->file('images'));
         }
 
-        return redirect()->route('cars.index')->with('success', __('Coche actualizado con éxito'));
+        return redirect()->route('cars.index')->with('success', __('Vehicle updated'));
     }
 
-    // Soft delete — el registro permanece en BD por si el admin necesita recuperarlo
+    // Baja lógica (soft delete): las reservas históricas siguen apuntando al vehículo
     public function destroy(Car $car)
     {
         $this->authorize('delete', $car);
 
         $car->delete();
 
-        return redirect()->route('cars.index')->with('success', __('Coche eliminado'));
+        return redirect()->route('cars.index')->with('success', __('Vehicle removed from the fleet'));
     }
 
+    private function branchFor(User $user, $requested): int
+    {
+        return $user->isAdmin() ? (int) $requested : $user->branch_id;
+    }
 
+    private function formData(User $user, ?int $makerId = null): array
+    {
+        return [
+            'makers'    => Maker::orderBy('name')->get(),
+            'models'    => $makerId ? CarModel::where('maker_id', $makerId)->orderBy('name')->get() : CarModel::orderBy('name')->get(),
+            'carTypes'  => CarType::orderBy('name')->get(),
+            'fuelTypes' => FuelType::orderBy('name')->get(),
+            'features'  => Feature::orderBy('category')->orderBy('name')->get(),
+            'branches'  => $user->isAdmin() ? Branch::orderBy('name')->get() : Branch::whereKey($user->branch_id)->get(),
+        ];
+    }
 }

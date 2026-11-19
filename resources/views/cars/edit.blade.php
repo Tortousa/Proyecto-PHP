@@ -5,7 +5,7 @@
 @section('header')
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-2xl font-bold text-white">{{ __('Edit listing') }}</h1>
+            <h1 class="text-2xl font-bold text-white">{{ __('Edit vehicle') }}</h1>
             <p class="text-gray-400 text-sm mt-0.5">{{ $car->maker->name }} {{ $car->model->name }} · {{ $car->year }}</p>
         </div>
         <a href="{{ route('cars.show', $car) }}"
@@ -35,7 +35,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <x-form-select name="maker_id" label="Marca" :options="$makers" :selected="old('maker_id', $car->maker_id)" />
                         <x-form-select name="model_id" label="Modelo" :options="$models" :selected="old('model_id', $car->model_id)" />
-                        <x-form-select name="car_type_id" label="Carrocería" :options="$carTypes" :selected="old('car_type_id', $car->car_type_id)" />
+                        <x-form-select name="car_type_id" label="Tipo de vehículo" :options="$carTypes" :selected="old('car_type_id', $car->car_type_id)" />
                         <x-form-select name="fuel_type_id" label="Combustible" :options="$fuelTypes" :selected="old('fuel_type_id', $car->fuel_type_id)" />
                         <x-form-input name="year" label="Año" type="number" :value="old('year', $car->year)" />
                         <x-form-input name="mileage" label="Kilometraje (km)" type="number" :value="old('mileage', $car->mileage)" />
@@ -43,26 +43,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                    <h2 class="text-base font-bold text-gray-900 mb-4">{{ __('Price and contact') }}</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <x-form-input name="price" label="Precio (€)" type="number" :value="old('price', $car->price)" />
-                        <div class="sm:col-span-2 border-t border-gray-100 pt-4">
-                            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700">
-                                <input type="hidden" name="is_rentable" value="0">
-                                <input type="checkbox" name="is_rentable" value="1" {{ old('is_rentable', $car->is_rentable) ? 'checked' : '' }} class="rounded border-gray-300 text-yellow-500 focus:ring-yellow-400">
-                                Disponible también para alquiler
-                            </label>
-                            <div class="mt-3 max-w-xs">
-                                <x-form-input name="daily_rental_price" label="Tarifa por día (€)" type="number" :value="old('daily_rental_price', $car->daily_rental_price)" placeholder="45" />
-                            </div>
-                        </div>
-                        <x-form-input name="phone" label="Teléfono" :value="old('phone', $car->phone)" />
-                        <x-form-select name="city_id" label="Ciudad" :options="$cities" :selected="old('city_id', $car->city_id)" />
-                        <x-form-input name="address" label="Dirección" :value="old('address', $car->address)" />
-                    </div>
-                </div>
-
+                @include("cars.partials.fleet-fields", ["car" => $car])
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                     <h2 class="text-base font-bold text-gray-900 mb-4">Descripción</h2>
                     <x-form-textarea name="description" label="" :value="old('description', $car->description)" :rows="4" />

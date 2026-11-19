@@ -24,12 +24,11 @@ beforeEach(function () {
     $city     = City::factory()->create(['state_id' => $state->id]);
 
     $this->car = Car::factory()->create([
-        'user_id'      => User::factory()->create()->id,
         'maker_id'     => $maker->id,
         'model_id'     => $carModel->id,
         'car_type_id'  => CarType::factory()->create()->id,
         'fuel_type_id' => FuelType::factory()->create()->id,
-        'city_id'      => $city->id,
+        'branch_id'      => \App\Models\Branch::factory()->create(['city_id' => $city->id])->id,
         'published_at' => now(),
     ]);
 });

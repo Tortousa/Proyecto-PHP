@@ -1,12 +1,12 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Publicar coche — Segunda Marcha')
+@section('title', 'Nuevo vehículo — DriveGo')
 
 @section('header')
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-2xl font-bold text-white">{{ __('Publish New Car') }}</h1>
-            <p class="text-gray-400 text-sm mt-0.5">{{ __('Fill in your listing details') }}</p>
+            <h1 class="text-2xl font-bold text-white">{{ __('New fleet vehicle') }}</h1>
+            <p class="text-gray-400 text-sm mt-0.5">{{ __('Vehicle, rate and branch details') }}</p>
         </div>
         <a href="{{ route('cars.index') }}"
            class="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold rounded-lg transition">
@@ -37,7 +37,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <x-form-select name="maker_id" label="Marca" :options="$makers" :selected="old('maker_id')" />
                         <x-form-select name="model_id" label="Modelo" :options="$models" :selected="old('model_id')" />
-                        <x-form-select name="car_type_id" label="Carrocería" :options="$carTypes" :selected="old('car_type_id')" />
+                        <x-form-select name="car_type_id" label="Tipo de vehículo" :options="$carTypes" :selected="old('car_type_id')" />
                         <x-form-select name="fuel_type_id" label="Combustible" :options="$fuelTypes" :selected="old('fuel_type_id')" />
                         <x-form-input name="year" label="Año" type="number" :value="old('year', 2024)" />
                         <x-form-input name="mileage" label="Kilometraje (km)" type="number" :value="old('mileage')" placeholder="50000" />
@@ -45,26 +45,7 @@
                     </div>
                 </div>
 
-                {{-- Precio y contacto --}}
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                    <h2 class="text-base font-bold text-gray-900 mb-4">{{ __('Price and contact') }}</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <x-form-input name="price" label="Precio (€)" type="number" :value="old('price')" placeholder="15000" :required="true" />
-                        <div class="sm:col-span-2 border-t border-gray-100 pt-4">
-                            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700">
-                                <input type="hidden" name="is_rentable" value="0">
-                                <input type="checkbox" name="is_rentable" value="1" {{ old('is_rentable') ? 'checked' : '' }} class="rounded border-gray-300 text-yellow-500 focus:ring-yellow-400">
-                                Disponible también para alquiler
-                            </label>
-                            <div class="mt-3 max-w-xs">
-                                <x-form-input name="daily_rental_price" label="Tarifa por día (€)" type="number" :value="old('daily_rental_price')" placeholder="45" />
-                            </div>
-                        </div>
-                        <x-form-input name="phone" label="Teléfono" :value="old('phone')" :required="true" />
-                        <x-form-select name="city_id" label="Ciudad" :options="$cities" :selected="old('city_id')" />
-                        <x-form-input name="address" label="Dirección" :value="old('address')" :required="true" />
-                    </div>
-                </div>
+                @include("cars.partials.fleet-fields")
 
                 {{-- Descripción --}}
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -98,10 +79,10 @@
 
                 {{-- Botón publicar --}}
                 <div class="bg-gray-900 rounded-2xl p-6">
-                    <p class="text-gray-400 text-sm mb-4">{{ __('The listing will be published immediately and visible to all.') }}</p>
+                    <p class="text-gray-400 text-sm mb-4">{{ __('If marked as visible, it will appear in the public catalogue.') }}</p>
                     <button type="submit"
                             class="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-black text-base rounded-xl transition">
-                        Publicar anuncio
+                        {{ __('Add to fleet') }}
                     </button>
                 </div>
 

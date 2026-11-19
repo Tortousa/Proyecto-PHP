@@ -13,9 +13,8 @@ use App\Models\Car;
 use App\Services\CarImageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
-// API de coches: listado público con filtros, detalle, y CRUD protegido con Sanctum.
+// API de la flota: catálogo público con filtros y detalle; alta/edición/baja protegidas con Sanctum + CarPolicy.
 class CarController extends Controller
 {
     // Importa el método $this->success() que envuelve toda respuesta en {data, meta}
@@ -25,7 +24,9 @@ class CarController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $query = Car::whereNotNull('published_at');
+        $query = Car::published()
+            ->when($request->input('branch'), fn ($q, $branch) => $q->atBranch((int) $branch))
+            ->when($request->input('car_type'), fn ($q, $type) => $q->where('car_type_id', $type));
 
         if ($request->input('maker')) {
             $query->byMaker($request->input('maker'));
@@ -43,7 +44,7 @@ class CarController extends Controller
             $query->inState($request->input('state'));
         }
 
-        $cars = $query->with(['maker', 'model', 'carType', 'city', 'primaryImage'])
+        $cars = $query->with(['maker', 'model', 'carType', 'branch.city', 'primaryImage'])
             ->latest()
             ->paginate(15);
 
@@ -55,7 +56,7 @@ class CarController extends Controller
     public function show(Car $car): JsonResponse
     {
         // load() carga las relaciones para que CarResource pueda incluirlas en la respuesta
-        $car->load(['maker', 'model', 'carType', 'fuelType', 'city', 'owner', 'primaryImage', 'images']);
+        $car->load(['maker', 'model', 'carType', 'fuelType', 'branch.city', 'features', 'primaryImage', 'images']);
 
         // data → coche completo transformado por CarResource (incluye marca, modelo, imágenes...)
         return $this->success(new CarResource($car));
@@ -63,35 +64,50 @@ class CarController extends Controller
 
     public function store(StoreCarRequest $request): JsonResponse
     {
-        $car = new Car($request->validated());
-        $car->user_id      = Auth::id();
-        $car->published_at = now();
+        $this->authorize('create', Car::class);
+
+        $car = new Car($request->carAttributes());
+        $car->branch_id    = $request->user()->isAdmin() ? (int) $request->input('branch_id') : $request->user()->branch_id;
+        $car->published_at = $request->boolean('published', true) ? now() : null;
         $car->save();
+        $car->features()->sync($request->input('features', []));
 
         if ($request->hasFile('images')) {
             $this->imageService->save($car, (array) $request->file('images'));
         }
 
-        $car->load(['maker', 'model', 'carType', 'fuelType', 'city', 'images', 'owner']);
+        $car->load(['maker', 'model', 'carType', 'fuelType', 'branch.city', 'features', 'images']);
 
         // El evento dispara NotifyCarPublished → SendCarPublishedEmailJob (cola)
-        CarPublished::dispatch($car);
+        if ($car->published_at) {
+            CarPublished::dispatch($car);
+        }
 
         // data → coche recién creado, meta → mensaje confirmación, 201 → HTTP Created
-        return $this->success(new CarResource($car), ['message' => 'Coche publicado correctamente.'], 201);
+        return $this->success(new CarResource($car), ['message' => 'Vehículo añadido a la flota.'], 201);
     }
 
     public function update(UpdateCarRequest $request, Car $car): JsonResponse
     {
         $this->authorize('update', $car);
 
-        $car->update($request->validated());
+        $attributes = $request->carAttributes();
+        if (!$request->user()->isAdmin()) {
+            $attributes['branch_id'] = $car->branch_id;
+        }
+        if ($request->has('published')) {
+            $attributes['published_at'] = $request->boolean('published') ? ($car->published_at ?? now()) : null;
+        }
+        $car->update($attributes);
+        if ($request->has('features')) {
+            $car->features()->sync($request->input('features', []));
+        }
 
         if ($request->hasFile('images')) {
             $this->imageService->save($car, (array) $request->file('images'));
         }
 
-        $car->load(['maker', 'model', 'carType', 'fuelType', 'city', 'images']);
+        $car->load(['maker', 'model', 'carType', 'fuelType', 'branch.city', 'features', 'images']);
 
         // data → coche actualizado con sus nuevos valores
         return $this->success(new CarResource($car));
@@ -104,6 +120,6 @@ class CarController extends Controller
         $car->delete();
 
         // data → null porque el coche ya no existe; meta → confirmación del borrado
-        return $this->success(null, ['message' => 'Coche eliminado correctamente.']);
+        return $this->success(null, ['message' => 'Vehículo dado de baja correctamente.']);
     }
 }

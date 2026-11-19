@@ -20,7 +20,7 @@ class CarPublishedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Tu anuncio ya está publicado — ' . $this->car->maker->name . ' ' . $this->car->model->name,
+            subject: 'Nuevo vehículo en el catálogo — ' . $this->car->maker->name . ' ' . $this->car->model->name,
         );
     }
 

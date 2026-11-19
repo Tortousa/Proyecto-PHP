@@ -22,9 +22,9 @@ class ProfileController extends Controller
     public function me(Request $request): View
     {
         $user = $request->user()->load([
-            'cars.maker',
-            'cars.model',
-            'cars.primaryImage',
+            'branch',
+            'rentals.car.maker',
+            'rentals.car.model',
             'favouriteCars.maker',
             'favouriteCars.model',
             'favouriteCars.primaryImage',

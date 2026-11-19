@@ -1,185 +1,169 @@
 <?php
 
+// Ciclo de vida de una reserva y operativa de sucursal (taller y personal).
+
+use App\Models\Branch;
 use App\Models\Car;
-use App\Models\CarType;
-use App\Models\City;
-use App\Models\FuelType;
-use App\Models\Maker;
 use App\Models\Rental;
-use App\Models\State;
 use App\Models\User;
+use App\Models\WorkOrder;
 use Illuminate\Support\Facades\Event;
 
 beforeEach(function () {
     Event::fake();
 
-    $this->owner = User::factory()->create();
+    $this->branch   = Branch::factory()->create();
     $this->customer = User::factory()->create();
-    $maker = Maker::factory()->create();
-    $model = \App\Models\CarModel::factory()->create(['maker_id' => $maker->id]);
-    $state = State::factory()->create();
-    $city = City::factory()->create(['state_id' => $state->id]);
-
-    $this->car = Car::factory()->create([
-        'user_id' => $this->owner->id,
-        'maker_id' => $maker->id,
-        'model_id' => $model->id,
-        'car_type_id' => CarType::factory()->create()->id,
-        'fuel_type_id' => FuelType::factory()->create()->id,
-        'city_id' => $city->id,
-        'published_at' => now(),
-        'is_rentable' => true,
-        'daily_rental_price' => 55,
+    $this->car      = Car::factory()->published()->create([
+        'branch_id'  => $this->branch->id,
+        'daily_rate' => 55,
+        'deposit'    => 300,
+        'mileage'    => 60000,
     ]);
 });
 
-test('cliente crea una solicitud con tarifa diaria congelada y total por días inclusivos', function () {
-    $start = now()->addDays(10)->toDateString();
-    $end = now()->addDays(12)->toDateString();
+// ── SOLICITUD ──────────────────────────────────────────────────────────────────
 
+test('cliente crea una solicitud con tarifa congelada, días inclusivos y fianza aparte', function () {
     $this->actingAs($this->customer)
-        ->post(route('rentals.store', $this->car), ['start_date' => $start, 'end_date' => $end])
+        ->post(route('rentals.store', $this->car), [
+            'start_date' => now()->addDays(10)->toDateString(),
+            'end_date'   => now()->addDays(12)->toDateString(),
+        ])
         ->assertRedirect(route('rentals.index'));
 
     $rental = Rental::firstOrFail();
-    expect((float) $rental->daily_rate)->toBe(55.0)
+    expect($rental->days)->toBe(3)
+        ->and((float) $rental->daily_rate)->toBe(55.0)
+        ->and((float) $rental->base_amount)->toBe(165.0)
         ->and((float) $rental->total_price)->toBe(165.0)
-        ->and($rental->status)->toBe('requested');
+        ->and((float) $rental->deposit_amount)->toBe(300.0)
+        ->and($rental->pickup_branch_id)->toBe($this->branch->id)
+        ->and($rental->return_branch_id)->toBe($this->branch->id)
+        ->and($rental->status)->toBe('requested')
+        ->and($rental->payment_status)->toBe('unpaid');
 
-    $this->get(route('cars.show', $this->car))
-        ->assertOk()
-        ->assertSee('Solicitar alquiler');
+    // Un cambio posterior de tarifa no altera la reserva ya hecha
+    $this->car->update(['daily_rate' => 99]);
+    expect((float) $rental->fresh()->total_price)->toBe(165.0);
 });
 
-test('rechaza una solicitud cuando las fechas se solapan con otra reserva', function () {
-    $start = now()->addDays(10)->toDateString();
-    $end = now()->addDays(12)->toDateString();
-
-    Rental::create([
-        'car_id' => $this->car->id,
-        'customer_id' => $this->customer->id,
-        'start_date' => $start,
-        'end_date' => $end,
-        'daily_rate' => 55,
-        'total_price' => 165,
-        'status' => 'confirmed',
+test('rechaza una solicitud cuando las fechas se solapan con otra reserva activa', function () {
+    Rental::factory()->create([
+        'car_id'     => $this->car->id,
+        'start_date' => now()->addDays(10)->toDateString(),
+        'end_date'   => now()->addDays(12)->toDateString(),
+        'status'     => 'confirmed',
     ]);
 
-    $anotherCustomer = User::factory()->create();
-    $this->actingAs($anotherCustomer)
+    $this->actingAs(User::factory()->create())
         ->from(route('cars.show', $this->car))
-        ->post(route('rentals.store', $this->car), ['start_date' => $start, 'end_date' => $end])
+        ->post(route('rentals.store', $this->car), [
+            'start_date' => now()->addDays(12)->toDateString(),
+            'end_date'   => now()->addDays(14)->toDateString(),
+        ])
         ->assertSessionHasErrors('start_date');
 
     expect(Rental::count())->toBe(1);
 });
 
-test('solo los perfiles operativos autorizados pueden gestionar solicitudes', function () {
-    $rental = Rental::create([
-        'car_id' => $this->car->id,
-        'customer_id' => $this->customer->id,
+test('una reserva cancelada o rechazada no bloquea las fechas', function () {
+    Rental::factory()->create([
+        'car_id'     => $this->car->id,
         'start_date' => now()->addDays(10)->toDateString(),
-        'end_date' => now()->addDays(11)->toDateString(),
-        'daily_rate' => 55,
-        'total_price' => 110,
-        'status' => 'requested',
+        'end_date'   => now()->addDays(12)->toDateString(),
+        'status'     => 'cancelled',
     ]);
 
-    $mechanic = User::factory()->create(['rol' => 'mecanico_taller']);
-    $this->actingAs($mechanic)
-        ->patch(route('rentals.decision', $rental), ['status' => 'confirmed'])
-        ->assertForbidden();
-});
-
-test('mecánico puede registrar una inspección de su oficina, pero no de otra oficina', function () {
-    $mechanic = User::factory()->create([
-        'rol' => 'mecanico_taller',
-        'branch_city_id' => $this->car->city_id,
-    ]);
-
-    $this->actingAs($mechanic)
-        ->post(route('work-orders.store'), [
-            'car_id' => $this->car->id,
-            'type' => 'inspection',
-            'description' => 'Inspección de seguridad periódica',
-            'odometer' => 60000,
+    $this->actingAs($this->customer)
+        ->post(route('rentals.store', $this->car), [
+            'start_date' => now()->addDays(10)->toDateString(),
+            'end_date'   => now()->addDays(12)->toDateString(),
         ])
         ->assertSessionHasNoErrors();
 
-    $this->get(route('work-orders.index'))->assertOk()->assertSee('Taller y mantenimiento');
-
-    expect(\App\Models\WorkOrder::count())->toBe(1);
-
-    $remoteCity = City::factory()->create(['state_id' => State::factory()->create()->id]);
-    $remoteCar = Car::factory()->create([
-        'user_id' => $this->owner->id,
-        'maker_id' => $this->car->maker_id,
-        'model_id' => $this->car->model_id,
-        'car_type_id' => $this->car->car_type_id,
-        'fuel_type_id' => $this->car->fuel_type_id,
-        'city_id' => $remoteCity->id,
-    ]);
-
-    $this->post(route('work-orders.store'), [
-        'car_id' => $remoteCar->id,
-        'type' => 'breakdown',
-        'description' => 'Avería fuera de oficina',
-    ])->assertForbidden();
-
-    expect(\App\Models\WorkOrder::count())->toBe(1);
+    expect(Rental::count())->toBe(2);
 });
 
-test('gerente reasigna el rol de personal solo dentro de su oficina', function () {
-    $manager = User::factory()->create([
-        'rol' => 'gerente_sucursal',
-        'branch_city_id' => $this->car->city_id,
-    ]);
-    $staff = User::factory()->create([
-        'rol' => 'user',
-        'branch_city_id' => $this->car->city_id,
-    ]);
-    $remoteStaff = User::factory()->create([
-        'rol' => 'user',
-        'branch_city_id' => City::factory()->create(['state_id' => State::factory()->create()->id])->id,
-    ]);
+test('no se puede reservar un vehículo fuera de catálogo ni siendo empleado', function () {
+    $hidden = Car::factory()->unpublished()->create(['branch_id' => $this->branch->id]);
+    $dates  = ['start_date' => now()->addDay()->toDateString(), 'end_date' => now()->addDays(2)->toDateString()];
 
-    $this->actingAs($manager)
-        ->patch(route('office.staff.role', $staff), ['rol' => 'agente_entrega'])
+    $this->actingAs($this->customer)->post(route('rentals.store', $hidden), $dates)->assertSessionHasErrors('car');
+    $this->actingAs(User::factory()->agent()->create())->post(route('rentals.store', $this->car), $dates)->assertSessionHasErrors('car');
+
+    expect(Rental::count())->toBe(0);
+});
+
+test('la fecha de devolución no puede ser anterior a la de recogida', function () {
+    $this->actingAs($this->customer)
+        ->post(route('rentals.store', $this->car), [
+            'start_date' => now()->addDays(5)->toDateString(),
+            'end_date'   => now()->addDays(4)->toDateString(),
+        ])
+        ->assertSessionHasErrors('end_date');
+});
+
+test('el cliente puede cancelar su solicitud pendiente pero no la de otro', function () {
+    $mine   = Rental::factory()->create(['car_id' => $this->car->id, 'customer_id' => $this->customer->id]);
+    $others = Rental::factory()->between(now()->addDays(20)->toDateString(), now()->addDays(21)->toDateString())
+        ->create(['car_id' => $this->car->id]);
+
+    $this->actingAs($this->customer)->patch(route('rentals.cancel', $mine))->assertRedirect();
+    $this->patch(route('rentals.cancel', $others))->assertForbidden();
+
+    expect($mine->fresh()->status)->toBe('cancelled')
+        ->and($others->fresh()->status)->toBe('requested');
+});
+
+// ── GESTIÓN POR SUCURSAL ───────────────────────────────────────────────────────
+
+test('solo el personal autorizado de la sucursal gestiona solicitudes', function () {
+    $rental = Rental::factory()->create(['car_id' => $this->car->id]);
+
+    $this->actingAs(User::factory()->mechanic()->create(['branch_id' => $this->branch->id]))
+        ->patch(route('rentals.decision', $rental), ['status' => 'confirmed'])
+        ->assertForbidden();
+
+    $this->actingAs(User::factory()->agent()->create())
+        ->patch(route('rentals.decision', $rental), ['status' => 'confirmed'])
+        ->assertForbidden();
+
+    $this->actingAs(User::factory()->agent()->create(['branch_id' => $this->branch->id]))
+        ->patch(route('rentals.decision', $rental), ['status' => 'confirmed'])
         ->assertRedirect();
-    expect($staff->fresh()->rol)->toBe('agente_entrega');
-    $this->get(route('office.staff.index'))->assertOk()->assertSee($staff->name);
 
-    $this->patch(route('office.staff.role', $remoteStaff), ['rol' => 'mecanico_taller'])
-        ->assertNotFound();
-    expect($remoteStaff->fresh()->rol)->toBe('user');
+    expect($rental->fresh()->status)->toBe('confirmed');
+});
+
+test('el listado muestra al cliente sus reservas y al agente las de su sucursal', function () {
+    $mine    = Rental::factory()->create(['car_id' => $this->car->id, 'customer_id' => $this->customer->id]);
+    $foreign = Rental::factory()->create(['car_id' => Car::factory()->create(['branch_id' => Branch::factory()->create()->id])->id]);
+    $agent   = User::factory()->agent()->create(['branch_id' => $this->branch->id]);
+
+    $this->actingAs($this->customer)->get(route('rentals.index'))
+        ->assertViewHas('rentals', fn ($r) => $r->contains($mine) && !$r->contains($foreign));
+
+    $this->actingAs($agent)->get(route('rentals.index'))
+        ->assertViewHas('rentals', fn ($r) => $r->contains($mine) && !$r->contains($foreign));
 });
 
 test('gerente completa aprobación, entrega con contrato y devolución', function () {
-    $manager = User::factory()->create([
-        'rol' => 'gerente_sucursal',
-        'branch_city_id' => $this->car->city_id,
-    ]);
-    $rental = Rental::create([
-        'car_id' => $this->car->id,
-        'customer_id' => $this->customer->id,
-        'start_date' => now()->addDays(10)->toDateString(),
-        'end_date' => now()->addDays(11)->toDateString(),
-        'daily_rate' => 55,
-        'total_price' => 110,
-        'status' => 'requested',
-    ]);
+    $manager = User::factory()->manager()->create(['branch_id' => $this->branch->id]);
+    $rental  = Rental::factory()->create(['car_id' => $this->car->id, 'customer_id' => $this->customer->id]);
 
     $this->actingAs($manager)
         ->patch(route('rentals.decision', $rental), ['status' => 'confirmed'])
         ->assertRedirect();
     $this->patch(route('rentals.handover', $rental), [
         'customer_signature' => 'Cliente de prueba',
-        'staff_signature' => 'Agente de prueba',
-        'start_mileage' => 60000,
+        'staff_signature'    => 'Agente de prueba',
+        'start_mileage'      => 60000,
     ])->assertRedirect();
 
     $rental->refresh();
     expect($rental->status)->toBe('active')
+        ->and($rental->deposit_status)->toBe('held')
         ->and($rental->contract_number)->toStartWith('ALQ-')
         ->and($rental->customer_signature)->toBe('Cliente de prueba');
 
@@ -192,13 +176,113 @@ test('gerente completa aprobación, entrega con contrato y devolución', functio
     $this->actingAs($manager)
         ->patch(route('rentals.return', $rental), [
             'customer_signature' => 'Cliente al devolver',
-            'staff_signature' => 'Agente de devolución',
-            'end_mileage' => 60120,
+            'staff_signature'    => 'Agente de devolución',
+            'end_mileage'        => 60120,
         ])->assertRedirect();
 
-    expect($rental->fresh()->status)->toBe('completed')
-        ->and($rental->fresh()->end_mileage)->toBe(60120)
-        ->and($rental->fresh()->staff_signature)->toBe('Agente de prueba')
-        ->and($rental->fresh()->return_customer_signature)->toBe('Cliente al devolver')
-        ->and($rental->fresh()->return_staff_signature)->toBe('Agente de devolución');
+    $rental->refresh();
+    expect($rental->status)->toBe('completed')
+        ->and($rental->end_mileage)->toBe(60120)
+        ->and($rental->staff_signature)->toBe('Agente de prueba')
+        ->and($rental->return_customer_signature)->toBe('Cliente al devolver')
+        ->and($rental->return_staff_signature)->toBe('Agente de devolución')
+        ->and($this->car->fresh()->mileage)->toBe(60120);
+});
+
+test('la devolución rechaza un kilometraje menor que el de entrega', function () {
+    $agent  = User::factory()->agent()->create(['branch_id' => $this->branch->id]);
+    $rental = Rental::factory()->status('active')->create(['car_id' => $this->car->id, 'start_mileage' => 60000]);
+
+    $this->actingAs($agent)
+        ->patch(route('rentals.return', $rental), [
+            'customer_signature' => 'C', 'staff_signature' => 'S', 'end_mileage' => 59000,
+        ])
+        ->assertSessionHasErrors('end_mileage');
+
+    expect($rental->fresh()->status)->toBe('active');
+});
+
+test('al devolver en otra sucursal el vehículo pasa a pertenecer a ella', function () {
+    $returnBranch = Branch::factory()->create();
+    $agent        = User::factory()->agent()->create(['branch_id' => $returnBranch->id]);
+    $rental       = Rental::factory()->status('active')->create([
+        'car_id' => $this->car->id, 'start_mileage' => 60000, 'return_branch_id' => $returnBranch->id,
+    ]);
+
+    $this->actingAs($agent)
+        ->patch(route('rentals.return', $rental), [
+            'customer_signature' => 'C', 'staff_signature' => 'S', 'end_mileage' => 60500,
+        ])
+        ->assertRedirect();
+
+    expect($this->car->fresh()->branch_id)->toBe($returnBranch->id);
+});
+
+// ── TALLER Y PERSONAL ──────────────────────────────────────────────────────────
+
+test('mecánico registra una orden de trabajo de su sucursal, pero no de otra', function () {
+    $mechanic = User::factory()->mechanic()->create(['branch_id' => $this->branch->id]);
+
+    $this->actingAs($mechanic)
+        ->post(route('work-orders.store'), [
+            'car_id'      => $this->car->id,
+            'type'        => 'inspection',
+            'description' => 'Inspección de seguridad periódica',
+            'odometer'    => 60000,
+            'start_date'  => now()->addDay()->toDateString(),
+            'end_date'    => now()->addDays(2)->toDateString(),
+        ])
+        ->assertSessionHasNoErrors();
+
+    $this->get(route('work-orders.index'))->assertOk()->assertSee('Taller y mantenimiento');
+
+    $order = WorkOrder::firstOrFail();
+    expect($order->assigned_to_id)->toBe($mechanic->id)
+        ->and($order->start_date->toDateString())->toBe(now()->addDay()->toDateString());
+
+    $remoteCar = Car::factory()->create(['branch_id' => Branch::factory()->create()->id]);
+    $this->post(route('work-orders.store'), [
+        'car_id' => $remoteCar->id, 'type' => 'breakdown', 'description' => 'Avería fuera de sucursal',
+    ])->assertForbidden();
+
+    expect(WorkOrder::count())->toBe(1);
+});
+
+test('el mecánico cierra una orden con hallazgos y coste', function () {
+    $mechanic = User::factory()->mechanic()->create(['branch_id' => $this->branch->id]);
+    $order    = WorkOrder::factory()->create(['car_id' => $this->car->id]);
+
+    $this->actingAs($mechanic)
+        ->patch(route('work-orders.update', $order), ['status' => 'completed', 'findings' => 'Pastillas cambiadas', 'cost' => 120.5])
+        ->assertRedirect();
+
+    $order->refresh();
+    expect($order->status)->toBe('completed')
+        ->and((float) $order->cost)->toBe(120.5)
+        ->and($order->completed_at)->not->toBeNull();
+});
+
+test('gerente reasigna el rol de personal solo dentro de su sucursal', function () {
+    $manager     = User::factory()->manager()->create(['branch_id' => $this->branch->id]);
+    $staff       = User::factory()->mechanic()->create(['branch_id' => $this->branch->id]);
+    $remoteStaff = User::factory()->mechanic()->create();
+
+    $this->actingAs($manager)
+        ->patch(route('office.staff.role', $staff), ['rol' => User::AGENT])
+        ->assertRedirect();
+    expect($staff->fresh()->rol)->toBe(User::AGENT);
+    $this->get(route('office.staff.index'))->assertOk()->assertSee($staff->name)->assertSee($this->branch->name);
+
+    $this->patch(route('office.staff.role', $remoteStaff), ['rol' => User::AGENT])->assertNotFound();
+    expect($remoteStaff->fresh()->rol)->toBe(User::MECHANIC);
+});
+
+test('si el gerente convierte a un empleado en cliente, deja de pertenecer a la sucursal', function () {
+    $manager = User::factory()->manager()->create(['branch_id' => $this->branch->id]);
+    $staff   = User::factory()->agent()->create(['branch_id' => $this->branch->id]);
+
+    $this->actingAs($manager)->patch(route('office.staff.role', $staff), ['rol' => User::CUSTOMER])->assertRedirect();
+
+    expect($staff->fresh()->rol)->toBe(User::CUSTOMER)
+        ->and($staff->fresh()->branch_id)->toBeNull();
 });

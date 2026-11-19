@@ -2,23 +2,66 @@
 
 namespace Database\Seeders;
 
+use App\Models\Branch;
 use App\Models\Car;
-use App\Models\CarImages;
+use App\Models\CarModel;
 use App\Models\CarType;
 use App\Models\City;
+use App\Models\Extra;
+use App\Models\Feature;
 use App\Models\FuelType;
+use App\Models\Insurance;
 use App\Models\Maker;
-use App\Models\CarModel;
+use App\Models\Rental;
 use App\Models\State;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
+// Datos de ejemplo de DriveGo: sucursales en España, flota de turismos, SUV, furgonetas y motos,
+// personal por sucursal, clientes, catálogo de extras y seguros, y algunas reservas.
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
+
+    // tipo => [tarifa diaria mínima, máxima, fianza]
+    private const TYPES = [
+        'Turismo'   => [29, 55, 300],
+        'SUV'       => [49, 89, 500],
+        'Furgoneta' => [59, 99, 600],
+        'Moto'      => [25, 45, 200],
+    ];
+
+    // marca => [modelo => tipo]
+    private const MODELS = [
+        'Seat'       => ['Ibiza' => 'Turismo', 'León' => 'Turismo', 'Ateca' => 'SUV'],
+        'Toyota'     => ['Yaris' => 'Turismo', 'Corolla' => 'Turismo', 'C-HR' => 'SUV'],
+        'Renault'    => ['Clio' => 'Turismo', 'Kangoo' => 'Furgoneta', 'Trafic' => 'Furgoneta'],
+        'Volkswagen' => ['Golf' => 'Turismo', 'T-Roc' => 'SUV', 'Transporter' => 'Furgoneta'],
+        'Ford'       => ['Transit Custom' => 'Furgoneta', 'Puma' => 'SUV'],
+        'Yamaha'     => ['NMAX 125' => 'Moto', 'MT-07' => 'Moto'],
+        'Honda'      => ['PCX 125' => 'Moto', 'CB500X' => 'Moto'],
+    ];
+
+    // provincia => [ciudad => [[código, nombre, dirección, teléfono], ...]]
+    private const BRANCHES = [
+        'Valencia' => [
+            'Valencia' => [
+                ['VLC01', 'DriveGo Valencia Centro', 'Calle de Colón 20', '963000101'],
+                ['VLC02', 'DriveGo Aeropuerto de Valencia', 'Carretera del Aeropuerto s/n, Manises', '963000102'],
+            ],
+        ],
+        'Alicante' => [
+            'Alicante' => [['ALC01', 'DriveGo Alicante Estación', 'Avenida de Salamanca 2', '965000201']],
+        ],
+        'Madrid' => [
+            'Madrid' => [['MAD01', 'DriveGo Madrid Atocha', 'Plaza del Emperador Carlos V 5', '910000301']],
+        ],
+        'Barcelona' => [
+            'Barcelona' => [['BCN01', 'DriveGo Barcelona Sants', 'Plaça dels Països Catalans 1', '930000401']],
+        ],
+    ];
 
     public function run(): void
     {
@@ -26,96 +69,191 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        CarType::factory()
-            ->sequence(
-                ['name' => 'Sedan'],
-                ['name' => 'Hatchback'],
-                ['name' => 'SUV'],
-                ['name' => 'Pickup Truck'],
-                ['name' => 'Minivan'],
-                ['name' => 'Jeep'],
-                ['name' => 'Coupe'],
-                ['name' => 'Crossover'],
-                ['name' => 'Sports Car'],
-            )
-            ->count(9)
-            ->create();
-
-        FuelType::factory()
-            ->sequence(
-                ['name' => 'Gasoline'],
-                ['name' => 'Diesel'],
-                ['name' => 'Electric'],
-                ['name' => 'Hybrid'],
-            )
-            ->count(4)
-            ->create();
-
-        $states = [
-            'California' => ['Los Angeles', 'San Francisco', 'San Diego'],
-            'New York'   => ['New York City', 'Albany', 'Buffalo'],
-        ];
-
-        foreach ($states as $state => $cities) {
-            State::factory()
-                ->state(['name' => $state])
-                ->has(
-                    City::factory()
-                        ->count(count($cities))
-                        ->sequence(...array_map(fn($city) => ['name' => $city], $cities)),
-                    'cities'
-                )
-                ->create();
-        }
-
-        $makers = [
-            'Toyota' => ['Camry', 'Corolla', 'RAV4'],
-            'Ford'   => ['Escape', 'Mustang', 'F-150'],
-        ];
-
-        foreach ($makers as $maker => $models) {
-            Maker::factory()
-                ->state(['name' => $maker])
-                ->has(
-                    CarModel::factory()
-                        ->count(count($models))
-                        ->sequence(...array_map(fn($model) => ['name' => $model], $models)),
-                    'models'
-                )
-                ->create();
-        }
-
-        // Usuarios normales sin coches
-        User::factory()->count(3)->create(['rol' => 'user']);
-
-        // Usuarios con coches e imágenes
-        User::factory()
-            ->count(2)
-            ->has(
-                Car::factory()
-                    ->count(50)
-                    ->has(
-                        CarImages::factory()
-                            ->count(5)
-                            ->sequence(fn(Sequence $sequence) => ['position' => $sequence->index % 5 + 1]),
-                        'images'
-                    ),
-                'cars'
-            )
-            ->create(['rol' => 'user']);
-
-        // Usuario admin fijo
-        User::updateOrCreate(
-            ['email' => 'admin@example.com'],
-            ['name' => 'Admin User', 'password' => Hash::make('password'), 'rol' => 'admin']
-        );
-
-        // Usuario normal fijo para pruebas
-        User::updateOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => Hash::make('password'), 'rol' => 'user']
-        );
+        $this->seedCatalogs();
+        $branches = $this->seedBranches();
+        $this->seedStaff($branches);
+        $this->seedFleet($branches);
+        $this->seedRentals();
 
         $this->call(CarImageSeeder::class);
+    }
+
+    private function seedCatalogs(): void
+    {
+        foreach (array_keys(self::TYPES) as $type) {
+            CarType::create(['name' => $type]);
+        }
+
+        foreach (['Gasolina', 'Diésel', 'Eléctrico', 'Híbrido'] as $fuel) {
+            FuelType::create(['name' => $fuel]);
+        }
+
+        foreach (self::MODELS as $maker => $models) {
+            $makerModel = Maker::create(['name' => $maker]);
+            foreach (array_keys($models) as $model) {
+                CarModel::create(['name' => $model, 'maker_id' => $makerModel->id]);
+            }
+        }
+
+        // El equipamiento base (ABS, climatizador...) lo crea la migración de features
+        Feature::firstOrCreate(['slug' => 'apple_carplay'], ['name' => 'Apple CarPlay / Android Auto', 'category' => 'multimedia']);
+        Feature::firstOrCreate(['slug' => 'rear_camera'], ['name' => 'Cámara trasera', 'category' => 'seguridad']);
+
+        $extras = [
+            ['GPS', 'Navegador GPS', 'per_day', 5, 1],
+            ['CHILD_SEAT', 'Silla infantil', 'per_day', 6, 2],
+            ['EXTRA_DRIVER', 'Conductor adicional', 'per_day', 8, 2],
+            ['SNOW_CHAINS', 'Cadenas para nieve', 'per_rental', 15, 1],
+            ['WIFI', 'Router wifi portátil', 'per_day', 4, 1],
+            ['HELMET', 'Casco adicional (motos)', 'per_rental', 10, 1],
+        ];
+        foreach ($extras as [$code, $name, $type, $price, $max]) {
+            Extra::create(['code' => $code, 'name' => $name, 'pricing_type' => $type, 'price' => $price, 'max_quantity' => $max]);
+        }
+
+        $insurances = [
+            ['BASIC', 'Básico', 'Responsabilidad civil obligatoria.', 0, 1000],
+            ['PLUS', 'Plus', 'Daños propios con franquicia reducida.', 12, 400],
+            ['PREMIUM', 'Premium', 'Cobertura total sin franquicia, lunas y neumáticos.', 22, 0],
+        ];
+        foreach ($insurances as [$code, $name, $description, $daily, $deductible]) {
+            Insurance::create(compact('code', 'name', 'description') + ['daily_price' => $daily, 'deductible' => $deductible]);
+        }
+    }
+
+    /** @return \Illuminate\Support\Collection<int, Branch> */
+    private function seedBranches()
+    {
+        $branches = collect();
+
+        foreach (self::BRANCHES as $stateName => $cities) {
+            $state = State::create(['name' => $stateName]);
+
+            foreach ($cities as $cityName => $offices) {
+                $city = City::create(['name' => $cityName, 'state_id' => $state->id]);
+
+                foreach ($offices as [$code, $name, $address, $phone]) {
+                    $branches->push(Branch::create([
+                        'code'    => $code,
+                        'name'    => $name,
+                        'city_id' => $city->id,
+                        'address' => $address,
+                        'phone'   => $phone,
+                        'email'   => strtolower($code) . '@drivego.test',
+                    ]));
+                }
+            }
+        }
+
+        return $branches;
+    }
+
+    private function seedStaff($branches): void
+    {
+        $password = Hash::make('password');
+
+        // Cuentas fijas para probar cada rol (contraseña: password)
+        $main = $branches->first();
+        $fixed = [
+            ['admin@example.com', 'Admin DriveGo', User::ADMIN, null],
+            ['test@example.com', 'Cliente de prueba', User::CUSTOMER, null],
+            ['gerente@example.com', 'Gerente Valencia', User::MANAGER, $main->id],
+            ['agente@example.com', 'Agente Valencia', User::AGENT, $main->id],
+            ['mecanico@example.com', 'Mecánico Valencia', User::MECHANIC, $main->id],
+        ];
+        foreach ($fixed as [$email, $name, $rol, $branchId]) {
+            User::updateOrCreate(['email' => $email], [
+                'name' => $name, 'password' => $password, 'rol' => $rol,
+                'branch_id' => $branchId, 'email_verified_at' => now(),
+            ]);
+        }
+
+        // Plantilla del resto de sucursales: 1 gerente, 2 agentes y 1 mecánico
+        foreach ($branches->skip(1) as $branch) {
+            User::factory()->manager()->create(['branch_id' => $branch->id]);
+            User::factory()->agent()->count(2)->create(['branch_id' => $branch->id]);
+            User::factory()->mechanic()->create(['branch_id' => $branch->id]);
+        }
+
+        User::factory()->count(15)->create();
+    }
+
+    private function seedFleet($branches): void
+    {
+        $types  = CarType::pluck('id', 'name');
+        $fuels  = FuelType::pluck('id', 'name');
+        $models = CarModel::with('maker')->get();
+
+        foreach ($branches as $branch) {
+            foreach ($models->random(10) as $model) {
+                $typeName = self::MODELS[$model->maker->name][$model->name];
+                [$min, $max, $deposit] = self::TYPES[$typeName];
+
+                $car = Car::factory()->published()->create([
+                    'branch_id'    => $branch->id,
+                    'maker_id'     => $model->maker_id,
+                    'model_id'     => $model->id,
+                    'car_type_id'  => $types[$typeName],
+                    'fuel_type_id' => $typeName === 'Moto' ? $fuels['Gasolina'] : $fuels->random(),
+                    'daily_rate'   => random_int($min, $max),
+                    'deposit'      => $deposit,
+                ]);
+
+                if ($typeName !== 'Moto') {
+                    $car->features()->sync(Feature::inRandomOrder()->limit(random_int(4, 8))->pluck('id'));
+                }
+            }
+        }
+    }
+
+    // Reservas de ejemplo con seguro y extras congelados en la reserva
+    private function seedRentals(): void
+    {
+        $customers = User::customers()->get();
+        $insurances = Insurance::all();
+        $extras = Extra::where('code', '!=', 'HELMET')->get();
+
+        foreach (Car::inRandomOrder()->limit(12)->get() as $i => $car) {
+            $start = now()->addDays(($i - 4) * 4)->startOfDay();
+            $end   = $start->copy()->addDays(random_int(1, 5));
+            $status = match (true) {
+                $end->isPast()   => 'completed',
+                $start->isPast() => 'active',
+                default          => $i % 2 ? 'confirmed' : 'requested',
+            };
+
+            $rental = Rental::factory()->create([
+                'car_id'      => $car->id,
+                'customer_id' => $customers->random()->id,
+                'start_date'  => $start->toDateString(),
+                'end_date'    => $end->toDateString(),
+                'status'      => $status,
+            ]);
+
+            $insurance = $insurances->random();
+            $extra = $extras->random();
+            $extraSubtotal = $extra->priceFor(1, $rental->days);
+            $rental->extras()->attach($extra->id, [
+                'quantity' => 1, 'pricing_type' => $extra->pricing_type,
+                'unit_price' => $extra->price, 'subtotal' => $extraSubtotal,
+            ]);
+
+            $insuranceAmount = round((float) $insurance->daily_price * $rental->days, 2);
+            $rental->update([
+                'insurance_id'         => $insurance->id,
+                'insurance_daily_rate' => $insurance->daily_price,
+                'insurance_deductible' => $insurance->deductible,
+                'insurance_amount'     => $insuranceAmount,
+                'extras_amount'        => $extraSubtotal,
+                'total_price'          => (float) $rental->base_amount + $insuranceAmount + $extraSubtotal,
+                'payment_status'       => $status === 'requested' ? 'unpaid' : 'paid',
+                'paid_at'              => $status === 'requested' ? null : $start->copy()->subDays(3),
+                'deposit_status'       => match ($status) {
+                    'completed' => 'returned',
+                    'active'    => 'held',
+                    default     => 'pending',
+                },
+            ]);
+        }
     }
 }

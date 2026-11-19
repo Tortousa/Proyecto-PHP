@@ -51,9 +51,11 @@
                        class="hidden sm:inline-flex btn-ghost text-sm text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-150">
                         {{ __('Dashboard') }}
                     </a>
+                    @can('create', \App\Models\Car::class)
                     <a href="{{ route('cars.create') }}" class="btn-primary-sm font-bold text-xs sm:text-sm px-4 py-2">
-                        {{ __('+ Post listing') }}
+                        {{ __('+ Vehicle') }}
                     </a>
+                    @endcan
                 @else
                     <a href="{{ route('login') }}"
                        class="hidden sm:inline-flex text-sm text-gray-300 hover:text-white px-3 py-2 rounded-lg hover:bg-white/10 transition-all duration-150 font-medium">

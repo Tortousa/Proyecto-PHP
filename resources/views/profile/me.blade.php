@@ -29,13 +29,13 @@
                     @endif
                     <span class="mt-2 inline-block px-3 py-1 text-xs font-semibold rounded-full
                         {{ $user->hasRole('admin') ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
-                        {{ \App\Models\User::ROLES[$user->rol] ?? $user->rol }}
+                        {{ $user->roleLabel() }}@if($user->branch) · {{ $user->branch->name }}@endif
                     </span>
                 </div>
                 <div class="ml-auto grid grid-cols-2 gap-6 text-center">
                     <div>
-                        <p class="text-3xl font-bold text-indigo-600">{{ $user->cars->count() }}</p>
-                        <p class="text-sm text-gray-500">{{ __('Cars listed') }}</p>
+                        <p class="text-3xl font-bold text-indigo-600">{{ $user->rentals->count() }}</p>
+                        <p class="text-sm text-gray-500">{{ __('Rentals') }}</p>
                     </div>
                     <div>
                         <p class="text-3xl font-bold text-pink-500">{{ $user->favouriteCars->count() }}</p>
@@ -44,22 +44,26 @@
                 </div>
             </div>
 
-            {{-- Mis coches --}}
+            {{-- Mis reservas --}}
             <div class="bg-white shadow sm:rounded-lg p-6">
                 <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-lg font-bold text-gray-800">{{ __('My Cars') }}</h3>
-                    <a href="{{ route('cars.create') }}"
+                    <h3 class="text-lg font-bold text-gray-800">{{ __('My rentals') }}</h3>
+                    <a href="{{ route('rentals.index') }}"
                        class="inline-flex items-center px-3 py-2 bg-indigo-600 text-white text-xs font-bold uppercase rounded-md hover:bg-indigo-700 transition">
-                        + {{ __('New Car') }}
+                        {{ __('See all') }}
                     </a>
                 </div>
 
-                @if($user->cars->isEmpty())
-                    <p class="text-gray-500 text-center py-8">{{ __("You haven't listed any cars yet.") }}</p>
+                @if($user->rentals->isEmpty())
+                    <p class="text-gray-500 text-center py-8">{{ __("You don't have any rentals yet.") }}</p>
                 @else
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        @foreach($user->cars as $car)
-                            <x-car-card :car="$car" :manage="true" />
+                    <div class="divide-y divide-gray-100 text-sm">
+                        @foreach($user->rentals->take(5) as $rental)
+                            <div class="flex flex-wrap justify-between gap-2 py-3">
+                                <span class="font-semibold text-gray-800">{{ $rental->car->maker->name ?? '' }} {{ $rental->car->model->name ?? '' }}</span>
+                                <span class="text-gray-500">{{ $rental->start_date->format('d/m/Y') }} → {{ $rental->end_date->format('d/m/Y') }}</span>
+                                <span class="text-gray-500">{{ __(\App\Models\Rental::STATUSES[$rental->status] ?? $rental->status) }}</span>
+                            </div>
                         @endforeach
                     </div>
                 @endif

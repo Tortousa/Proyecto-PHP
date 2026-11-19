@@ -15,15 +15,14 @@ class State extends Model
 
     protected $fillable = ['name'];
 
-    // La tabla cars no tiene state_id: se relaciona con el estado a través de la ciudad
-    // (cars.city_id → cities.id → cities.state_id).
-    public function cars(): HasManyThrough
-    {
-        return $this->hasManyThrough(Car::class, City::class);
-    }
-
     public function cities(): HasMany
     {
         return $this->hasMany(City::class);
+    }
+
+    // Sucursales de la provincia/estado (branches.city_id → cities.state_id)
+    public function branches(): HasManyThrough
+    {
+        return $this->hasManyThrough(Branch::class, City::class);
     }
 }

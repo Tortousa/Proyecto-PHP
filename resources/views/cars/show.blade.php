@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', ($car->maker->name ?? '') . ' ' . ($car->model->name ?? '') . ' — Segunda Marcha')
+@section('title', ($car->maker->name ?? '') . ' ' . ($car->model->name ?? '') . ' — DriveGo')
 
 @section('header')
 <div class="flex items-center justify-between gap-4">
@@ -32,8 +32,8 @@
         </p>
     </div>
     <div class="shrink-0 text-right">
-        <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">{{ __('Price') }}</p>
-        <p class="price-tag-lg">{{ number_format($car->price, 0, ',', '.') }} €</p>
+        <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">{{ __('From') }}</p>
+        <p class="price-tag-lg">{{ number_format($car->daily_rate, 2, ',', '.') }} € <span class="text-sm font-medium text-gray-400">/ {{ __('day') }}</span></p>
     </div>
 </div>
 @endsection
@@ -72,7 +72,7 @@
                     [__('Year'),      $car->year],
                     [__('Mileage'),   number_format($car->mileage) . ' km'],
                     [__('Fuel type'), $car->fuelType->name ?? '—'],
-                    [__('Body type'), $car->carType->name ?? '—'],
+                    [__('Vehicle type'), $car->carType->name ?? '—'],
                 ] as [$label, $value])
                 <div class="data-cell">
                     <p class="data-label">{{ $label }}</p>
@@ -80,12 +80,22 @@
                 </div>
                 @endforeach
 
-                <div class="data-cell col-span-2 sm:col-span-3">
-                    <p class="data-label">VIN</p>
-                    <p class="data-value font-mono text-xs tracking-wider">{{ $car->vin }}</p>
-                </div>
             </div>
         </div>
+
+        {{-- Equipamiento de serie (Car n:n Feature) --}}
+        @if($car->features->isNotEmpty())
+        <div class="card p-6">
+            <h2 class="font-bold text-gray-900 text-base mb-4 yellow-line">{{ __('Equipment') }}</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+                @foreach($car->features as $feature)
+                    <li class="flex items-center gap-2">
+                        <span class="text-yellow-500">✓</span> {{ $feature->name }}
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
 
         {{-- Descripción --}}
         @if($car->description)
@@ -99,57 +109,43 @@
     {{-- ── SIDEBAR ──────────────────────────────────────────────────────── --}}
     <div class="space-y-5">
 
-        {{-- Precio card --}}
+        {{-- Tarifa y reserva --}}
         <div class="card p-6">
-            <p class="text-gray-500 text-xs uppercase tracking-wider font-semibold mb-1">{{ __('Sale price') }}</p>
-            <p class="price-tag-lg">{{ number_format($car->price, 0, ',', '.') }} €</p>
+            <p class="text-gray-500 text-xs uppercase tracking-wider font-semibold mb-1">{{ __('Daily rate') }}</p>
+            <p class="price-tag-lg">{{ number_format($car->daily_rate, 2, ',', '.') }} €</p>
+            <p class="text-xs text-gray-500 mt-1">{{ __('Deposit') }}: {{ number_format($car->deposit, 2, ',', '.') }} € · {{ __('refundable, not included in the price') }}</p>
+
+            @auth
+                @if(auth()->user()->hasRole(\App\Models\User::CUSTOMER))
+                    <form action="{{ route('rentals.store', $car) }}" method="POST" class="mt-4 space-y-3">
+                        @csrf
+                        <x-form-date name="start_date" :label="__('Pickup date')" :min="now()->toDateString()" :required="true" />
+                        <x-form-date name="end_date" :label="__('Return date')" :min="now()->toDateString()" :required="true" />
+                        @error('car') <p class="text-red-600 text-xs">{{ $message }}</p> @enderror
+                        <button type="submit" class="btn-primary w-full py-3 font-bold text-sm">{{ __('Request rental') }}</button>
+                    </form>
+                @endif
+            @else
+                <a href="{{ route('login') }}" class="btn-primary w-full py-3 font-bold text-sm mt-4">{{ __('Log in to rent') }}</a>
+            @endauth
 
             @can('update', $car)
-                <div class="mt-5 space-y-2.5">
-                    <a href="{{ route('cars.edit', $car) }}"
-                       class="btn-primary w-full py-3 font-bold text-sm">
-                        {{ __('Edit listing') }}
+                <div class="mt-5 pt-5 border-t border-gray-100 space-y-2.5">
+                    <a href="{{ route('cars.edit', $car) }}" class="btn-secondary w-full py-2.5 font-bold text-sm">
+                        {{ __('Edit vehicle') }}
                     </a>
-                    <form action="{{ route('cars.destroy', $car) }}" method="POST"
-                          onsubmit="return confirm('¿Seguro que quieres eliminar este anuncio?')">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="btn-danger w-full py-3 text-sm font-semibold">
-                            {{ __('Delete listing') }}
-                        </button>
-                    </form>
+                    @can('delete', $car)
+                        <form action="{{ route('cars.destroy', $car) }}" method="POST"
+                              onsubmit="return confirm('{{ __('Remove this vehicle from the fleet?') }}')">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn-danger w-full py-2.5 text-sm font-semibold">
+                                {{ __('Remove from fleet') }}
+                            </button>
+                        </form>
+                    @endcan
                 </div>
             @endcan
         </div>
-
-        @if($car->is_rentable)
-            <div class="card p-6">
-                <h2 class="font-bold text-gray-900 text-base mb-2">Alquiler</h2>
-                <p class="text-2xl font-black text-gray-900">{{ number_format($car->daily_rental_price, 2, ',', '.') }} € <span class="text-sm font-medium text-gray-500">/ día</span></p>
-                @auth
-                    @if(Auth::id() !== $car->user_id)
-                        <form action="{{ route('rentals.store', $car) }}" method="POST" class="mt-4 space-y-3">
-                            @csrf
-                            <div>
-                                <label for="start_date" class="block text-xs font-semibold text-gray-600 mb-1">Fecha de recogida</label>
-                                <input id="start_date" name="start_date" type="date" min="{{ now()->toDateString() }}" required value="{{ old('start_date') }}" class="w-full rounded-lg border-gray-300 text-sm">
-                                @error('start_date') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
-                            </div>
-                            <div>
-                                <label for="end_date" class="block text-xs font-semibold text-gray-600 mb-1">Fecha de devolución</label>
-                                <input id="end_date" name="end_date" type="date" min="{{ now()->toDateString() }}" required value="{{ old('end_date') }}" class="w-full rounded-lg border-gray-300 text-sm">
-                                @error('end_date') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
-                            </div>
-                            @error('car') <p class="text-red-600 text-xs">{{ $message }}</p> @enderror
-                            <button type="submit" class="btn-primary w-full py-3 font-bold text-sm">Solicitar alquiler</button>
-                        </form>
-                    @else
-                        <p class="text-sm text-gray-500 mt-3">No puedes alquilar tu propio coche.</p>
-                    @endif
-                @else
-                    <a href="{{ route('login') }}" class="btn-primary w-full py-3 font-bold text-sm mt-4">Inicia sesión para alquilar</a>
-                @endauth
-            </div>
-        @endif
 
         {{-- PDF --}}
         @auth
@@ -172,46 +168,18 @@
         </a>
         @endauth
 
-        {{-- Contacto --}}
+        {{-- Sucursal de recogida --}}
+        @if($car->branch)
         <div class="card p-6">
-            <h2 class="font-bold text-gray-900 text-base mb-5 yellow-line">{{ __('Contact') }}</h2>
-            <div class="space-y-4">
-
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-yellow-50 border border-yellow-100 rounded-xl
-                                flex items-center justify-center shrink-0">
-                        <svg class="h-5 w-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="data-label">{{ __('Phone') }}</p>
-                        <p class="font-semibold text-gray-800 text-sm">{{ $car->phone }}</p>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                    <div class="w-10 h-10 bg-yellow-50 border border-yellow-100 rounded-xl
-                                flex items-center justify-center shrink-0 mt-0.5">
-                        <svg class="h-5 w-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="data-label">{{ __('Location') }}</p>
-                        <p class="font-semibold text-gray-800 text-sm">{{ $car->city->name ?? '—' }}</p>
-                        @if($car->address)
-                            <p class="text-xs text-gray-400 mt-0.5">{{ $car->address }}</p>
-                        @endif
-                    </div>
-                </div>
-
+            <h2 class="font-bold text-gray-900 text-base mb-5 yellow-line">{{ __('Pickup branch') }}</h2>
+            <div class="space-y-2 text-sm">
+                <p class="font-semibold text-gray-800">{{ $car->branch->name }}</p>
+                <p class="text-gray-500">{{ $car->branch->address }} · {{ $car->branch->city->name ?? '' }}</p>
+                <p class="text-gray-500">{{ __('Phone') }}: {{ $car->branch->phone }}</p>
+                <p class="text-gray-500">{{ __('Opening hours') }}: {{ substr($car->branch->opens_at, 0, 5) }} – {{ substr($car->branch->closes_at, 0, 5) }}</p>
             </div>
         </div>
+        @endif
 
         {{-- Favorito --}}
         @auth

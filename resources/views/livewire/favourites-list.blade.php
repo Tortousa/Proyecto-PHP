@@ -39,7 +39,7 @@
                             {{ $car->maker->name }} {{ $car->model->name }}
                         </a>
                         <p class="text-xs text-gray-400 mt-0.5">
-                            {{ number_format($car->price, 0, ',', '.') }} €
+                            {{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}
                             · Añadido {{ \Carbon\Carbon::parse($car->pivot->added_at)->diffForHumans() }}
                         </p>
 
