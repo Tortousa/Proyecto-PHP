@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Http\Requests\User\UserUpdateRequest;
 use App\Models\User;
+use App\Models\City;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -37,8 +38,9 @@ class UserController extends Controller
     public function edit(User $user): View
     {
         $this->authorize('update', $user);
+        $cities = City::orderBy('name')->get();
 
-        return view('admin.edit', compact('user'));
+        return view('admin.edit', compact('user', 'cities'));
     }
 
     // Actualiza datos y rol del usuario — validación delegada a UserUpdateRequest

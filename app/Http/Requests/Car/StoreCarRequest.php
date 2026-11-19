@@ -23,6 +23,8 @@ class StoreCarRequest extends FormRequest
             'fuel_type_id'=> ['required', 'exists:fuel_types,id'],
             'year'       => ['required', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
             'price'      => ['required', 'numeric', 'min:0'],
+            'is_rentable' => ['sometimes', 'boolean'],
+            'daily_rental_price' => ['nullable', 'required_if:is_rentable,1', 'numeric', 'gt:0'],
             'mileage'    => ['required', 'integer', 'min:0'],
             'vin'        => ['required', 'string', 'max:255'],
             'phone'      => ['required', 'string', 'max:45'],

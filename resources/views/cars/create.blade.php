@@ -50,6 +50,16 @@
                     <h2 class="text-base font-bold text-gray-900 mb-4">{{ __('Price and contact') }}</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <x-form-input name="price" label="Precio (€)" type="number" :value="old('price')" placeholder="15000" :required="true" />
+                        <div class="sm:col-span-2 border-t border-gray-100 pt-4">
+                            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700">
+                                <input type="hidden" name="is_rentable" value="0">
+                                <input type="checkbox" name="is_rentable" value="1" {{ old('is_rentable') ? 'checked' : '' }} class="rounded border-gray-300 text-yellow-500 focus:ring-yellow-400">
+                                Disponible también para alquiler
+                            </label>
+                            <div class="mt-3 max-w-xs">
+                                <x-form-input name="daily_rental_price" label="Tarifa por día (€)" type="number" :value="old('daily_rental_price')" placeholder="45" />
+                            </div>
+                        </div>
                         <x-form-input name="phone" label="Teléfono" :value="old('phone')" :required="true" />
                         <x-form-select name="city_id" label="Ciudad" :options="$cities" :selected="old('city_id')" />
                         <x-form-input name="address" label="Dirección" :value="old('address')" :required="true" />

@@ -41,7 +41,7 @@
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-center">
             <span class="inline-flex px-3 py-1.5 text-sm font-bold rounded-full
                 {{ $user->hasRole('admin') ? 'bg-gray-900 text-yellow-400' : 'bg-gray-100 text-gray-600' }}">
-                {{ $user->rol }}
+                {{ \App\Models\User::ROLES[$user->rol] ?? $user->rol }}
             </span>
             <p class="text-sm text-gray-400 mt-2">Rol</p>
         </div>

@@ -31,9 +31,16 @@
                             </td>
                             <td class="px-4 py-2">
                                 <select wire:model="editRol" class="border rounded px-2 py-1 text-sm">
-                                    <option value="user">user</option>
-                                    <option value="admin">admin</option>
+                                    @foreach(\App\Models\User::ROLES as $role => $label)
+                                        <option value="{{ $role }}">{{ $label }}</option>
+                                    @endforeach
                                 </select>
+                                                            <select wire:model="editBranchCityId" class="mt-1 border rounded px-2 py-1 text-sm">
+                                                                <option value="">Sin oficina</option>
+                                                                @foreach($cities as $city)
+                                                                    <option value="{{ $city->id }}">{{ $city->name }}</option>
+                                                                @endforeach
+                                                            </select>
                             </td>
                             <td class="px-4 py-2 text-gray-500">{{ $user->cars_count ?? $user->cars->count() }}</td>
                             <td class="px-4 py-2 flex gap-2">
@@ -47,7 +54,7 @@
                             <td class="px-4 py-3 text-gray-500">{{ $user->email }}</td>
                             <td class="px-4 py-3">
                                 <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $user->rol === 'admin' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
-                                    {{ $user->rol }}
+                                    {{ \App\Models\User::ROLES[$user->rol] ?? $user->rol }}
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-gray-500">{{ $user->cars->count() }}</td>

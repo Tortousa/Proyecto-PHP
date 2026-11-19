@@ -28,7 +28,9 @@ class CarController extends Controller
     {
         $query = Car::query();
 
-        if (!Auth::user()->hasRole('admin')) {
+        if (Auth::user()->hasRole('gerente_sucursal') && Auth::user()->branch_city_id) {
+            $query->where('city_id', Auth::user()->branch_city_id);
+        } elseif (!Auth::user()->hasRole('admin')) {
             $query->where('user_id', Auth::id());
         }
 
@@ -60,7 +62,9 @@ class CarController extends Controller
         $models    = CarModel::all();
         $carTypes  = CarType::all();
         $fuelTypes = FuelType::all();
-        $cities    = City::all();
+        $cities    = Auth::user()->hasRole('gerente_sucursal')
+            ? City::whereKey(Auth::user()->branch_city_id)->get()
+            : City::all();
 
         return view('cars.create', compact('makers', 'models', 'carTypes', 'fuelTypes', 'cities'));
     }
@@ -74,7 +78,13 @@ class CarController extends Controller
     // Guarda el nuevo coche y procesa las imágenes si se han adjuntado
     public function store(StoreCarRequest $request)
     {
-        $car            = new Car($request->validated());
+        $attributes = $request->validated();
+        if (Auth::user()->hasRole('gerente_sucursal')) {
+            abort_unless(Auth::user()->branch_city_id, 403);
+            $attributes['city_id'] = Auth::user()->branch_city_id;
+        }
+
+        $car = new Car($attributes);
         $car->user_id   = Auth::id();
         $car->published_at = now();
         $car->save();
@@ -97,7 +107,9 @@ class CarController extends Controller
         $models    = CarModel::where('maker_id', $car->maker_id)->get();
         $carTypes  = CarType::all();
         $fuelTypes = FuelType::all();
-        $cities    = City::all();
+        $cities    = Auth::user()->hasRole('gerente_sucursal')
+            ? City::whereKey(Auth::user()->branch_city_id)->get()
+            : City::all();
 
         return view('cars.edit', compact('car', 'makers', 'models', 'carTypes', 'fuelTypes', 'cities'));
     }
@@ -107,7 +119,11 @@ class CarController extends Controller
     {
         $this->authorize('update', $car);
 
-        $car->update($request->validated());
+        $attributes = $request->validated();
+        if (Auth::user()->hasRole('gerente_sucursal')) {
+            $attributes['city_id'] = Auth::user()->branch_city_id;
+        }
+        $car->update($attributes);
 
         if ($request->hasFile('images')) {
             $this->imageService->save($car, (array) $request->file('images'));

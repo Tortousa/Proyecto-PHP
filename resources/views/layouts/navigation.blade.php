@@ -24,6 +24,27 @@
                         {{ __('My Cars') }}
                     </a>
                     @auth
+                    <a href="{{ route('rentals.index') }}"
+                       class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
+                              {{ request()->routeIs('rentals.*') ? 'nav-link-active' : 'nav-link-idle' }}">
+                        Mis alquileres
+                    </a>
+                    @if(Auth::user()->hasAnyRole('admin', 'gerente_sucursal', 'mecanico_taller'))
+                        <a href="{{ route('work-orders.index') }}"
+                           class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
+                                  {{ request()->routeIs('work-orders.*') ? 'nav-link-active' : 'nav-link-idle' }}">
+                            Taller
+                        </a>
+                    @endif
+                    @if(Auth::user()->hasRole('gerente_sucursal'))
+                        <a href="{{ route('office.staff.index') }}"
+                           class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
+                                  {{ request()->routeIs('office.staff.*') ? 'nav-link-active' : 'nav-link-idle' }}">
+                            Personal
+                        </a>
+                    @endif
+                    @endauth
+                    @auth
                     @if(Auth::user()->hasRole('admin'))
                         <a href="{{ route('admin.users.index') }}"
                            class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150

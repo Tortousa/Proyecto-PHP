@@ -58,6 +58,26 @@ test('CarPolicy update/delete — el dueño y el admin sí; un tercero no', func
         ->and($policy->delete($this->other, $this->car))->toBeFalse();
 });
 
+test('el gerente solo puede editar coches de su oficina', function () {
+    $manager = User::factory()->create([
+        'rol' => 'gerente_sucursal',
+        'branch_city_id' => $this->car->city_id,
+    ]);
+    $otherCity = City::factory()->create(['state_id' => State::factory()->create()->id]);
+    $otherCar = Car::factory()->create([
+        'user_id' => $this->user->id,
+        'maker_id' => $this->car->maker_id,
+        'model_id' => $this->car->model_id,
+        'car_type_id' => $this->car->car_type_id,
+        'fuel_type_id' => $this->car->fuel_type_id,
+        'city_id' => $otherCity->id,
+    ]);
+    $policy = new CarPolicy();
+
+    expect($policy->update($manager, $this->car))->toBeTrue()
+        ->and($policy->update($manager, $otherCar))->toBeFalse();
+});
+
 // ── UserPolicy ────────────────────────────────────────────────────────────────
 
 test('UserPolicy viewAny — solo el admin puede listar usuarios', function () {
@@ -65,6 +85,18 @@ test('UserPolicy viewAny — solo el admin puede listar usuarios', function () {
 
     expect($policy->viewAny($this->admin))->toBeTrue()
         ->and($policy->viewAny($this->user))->toBeFalse();
+});
+
+test('User usa los roles operativos propios sin cambiar la comprobación existente', function () {
+    $manager = new User(['rol' => 'gerente_sucursal']);
+    $deliveryAgent = new User(['rol' => 'agente_entrega']);
+    $mechanic = new User(['rol' => 'mecanico_taller']);
+
+    expect($manager->hasRole('gerente_sucursal'))->toBeTrue()
+        ->and($deliveryAgent->hasAnyRole('admin', 'agente_entrega'))->toBeTrue()
+        ->and($mechanic->hasAnyRole('gerente_sucursal', 'mecanico_taller'))->toBeTrue()
+        ->and($this->admin->hasRole('admin'))->toBeTrue()
+        ->and($this->user->hasRole('user'))->toBeTrue();
 });
 
 test('UserPolicy view/update/delete — el admin a todos; el usuario solo a sí mismo', function () {

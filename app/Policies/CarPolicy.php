@@ -30,7 +30,9 @@ class CarPolicy
     // Solo el dueño o el admin pueden editar un anuncio
     public function update(User $user, Car $car): bool
     {
-        return $user->hasRole('admin') || $car->user_id === $user->id;
+        return $user->hasRole('admin')
+            || $car->user_id === $user->id
+            || ($user->hasRole('gerente_sucursal') && $user->branch_city_id !== null && $car->city_id === $user->branch_city_id);
     }
 
     // Solo el dueño o el admin pueden eliminar un anuncio

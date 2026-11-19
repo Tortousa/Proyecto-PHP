@@ -121,6 +121,36 @@
             @endcan
         </div>
 
+        @if($car->is_rentable)
+            <div class="card p-6">
+                <h2 class="font-bold text-gray-900 text-base mb-2">Alquiler</h2>
+                <p class="text-2xl font-black text-gray-900">{{ number_format($car->daily_rental_price, 2, ',', '.') }} € <span class="text-sm font-medium text-gray-500">/ día</span></p>
+                @auth
+                    @if(Auth::id() !== $car->user_id)
+                        <form action="{{ route('rentals.store', $car) }}" method="POST" class="mt-4 space-y-3">
+                            @csrf
+                            <div>
+                                <label for="start_date" class="block text-xs font-semibold text-gray-600 mb-1">Fecha de recogida</label>
+                                <input id="start_date" name="start_date" type="date" min="{{ now()->toDateString() }}" required value="{{ old('start_date') }}" class="w-full rounded-lg border-gray-300 text-sm">
+                                @error('start_date') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="end_date" class="block text-xs font-semibold text-gray-600 mb-1">Fecha de devolución</label>
+                                <input id="end_date" name="end_date" type="date" min="{{ now()->toDateString() }}" required value="{{ old('end_date') }}" class="w-full rounded-lg border-gray-300 text-sm">
+                                @error('end_date') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                            @error('car') <p class="text-red-600 text-xs">{{ $message }}</p> @enderror
+                            <button type="submit" class="btn-primary w-full py-3 font-bold text-sm">Solicitar alquiler</button>
+                        </form>
+                    @else
+                        <p class="text-sm text-gray-500 mt-3">No puedes alquilar tu propio coche.</p>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}" class="btn-primary w-full py-3 font-bold text-sm mt-4">Inicia sesión para alquilar</a>
+                @endauth
+            </div>
+        @endif
+
         {{-- PDF --}}
         @auth
         <a href="{{ route('cars.pdf', $car) }}"

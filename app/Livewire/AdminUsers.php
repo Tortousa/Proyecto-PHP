@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\User;
+use App\Models\City;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -18,6 +19,7 @@ class AdminUsers extends Component
     public string $editName = '';
     public string $editEmail = '';
     public string $editRol = 'user';
+    public ?int $editBranchCityId = null;
 
     public function updatingSearch(): void
     {
@@ -31,6 +33,7 @@ class AdminUsers extends Component
         $this->editName   = $user->name;
         $this->editEmail  = $user->email;
         $this->editRol    = $user->rol;
+        $this->editBranchCityId = $user->branch_city_id;
     }
 
     public function save(): void
@@ -38,13 +41,15 @@ class AdminUsers extends Component
         $this->validate([
             'editName'  => 'required|string|max:255',
             'editEmail' => 'required|email|max:255|unique:users,email,' . $this->editingId,
-            'editRol'   => 'required|in:user,admin',
+            'editRol'   => ['required', 'in:' . implode(',', array_keys(User::ROLES))],
+            'editBranchCityId' => ['required_if:editRol,gerente_sucursal,agente_entrega,mecanico_taller', 'nullable', 'integer', 'exists:cities,id'],
         ]);
 
         User::findOrFail($this->editingId)->update([
-            'name'  => $this->editName,
+            'name' => $this->editName,
             'email' => $this->editEmail,
-            'rol'   => $this->editRol,
+            'rol' => $this->editRol,
+            'branch_city_id' => $this->editBranchCityId,
         ]);
 
         $this->editingId = null;
@@ -68,6 +73,8 @@ class AdminUsers extends Component
               ->orWhere('email', 'like', "%{$this->search}%")
         )->paginate(10);
 
-        return view('livewire.admin-users', compact('users'));
+        $cities = City::orderBy('name')->get();
+
+        return view('livewire.admin-users', compact('users', 'cities'));
     }
 }

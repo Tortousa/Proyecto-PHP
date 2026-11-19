@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -13,11 +14,20 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasApiTokens;
 
+    public const ROLES = [
+        'user' => 'Usuario',
+        'admin' => 'Administrador',
+        'gerente_sucursal' => 'Gerente de Sucursal',
+        'agente_entrega' => 'Agente de Entrega',
+        'mecanico_taller' => 'Mecánico / Taller',
+    ];
+
     protected $fillable = [
         'name',
         'email',
         'phone',
         'rol',
+        'branch_city_id',
         'google_id',
         'facebook_id',
         'password',
@@ -47,7 +57,7 @@ class User extends Authenticatable
 
     public function hasAnyRole(string ...$roles): bool
     {
-        return in_array($this->rol, $roles);
+        return in_array($this->rol, $roles, true);
     }
 
 
@@ -67,5 +77,20 @@ class User extends Authenticatable
         return $this->belongsToMany(Car::class, 'favourite_cars')
             ->withPivot('notes', 'added_at')
             ->orderByPivot('added_at', 'desc');
+    }
+
+    public function rentals(): HasMany
+    {
+        return $this->hasMany(Rental::class, 'customer_id');
+    }
+
+    public function branchCity(): BelongsTo
+    {
+        return $this->belongsTo(City::class, 'branch_city_id');
+    }
+
+    public function workOrders(): HasMany
+    {
+        return $this->hasMany(WorkOrder::class, 'reported_by_id');
     }
 }

@@ -15,11 +15,21 @@ class Car extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected function casts(): array
+    {
+        return [
+            'is_rentable' => 'boolean',
+            'daily_rental_price' => 'decimal:2',
+        ];
+    }
+
     protected $fillable = [
         'maker_id',
         'model_id',
         'year',
         'price',
+        'is_rentable',
+        'daily_rental_price',
         'vin',
         'mileage',
         'car_type_id',
@@ -71,6 +81,16 @@ class Car extends Model
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');;
+    }
+
+    public function rentals(): HasMany
+    {
+        return $this->hasMany(Rental::class);
+    }
+
+    public function workOrders(): HasMany
+    {
+        return $this->hasMany(WorkOrder::class);
     }
 
     public function city(): BelongsTo

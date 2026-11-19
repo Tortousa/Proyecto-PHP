@@ -47,9 +47,21 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-1.5">Rol</label>
                     <select name="rol"
                             class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition">
-                        <option value="user"  {{ old('rol', $user->rol) === 'user'  ? 'selected' : '' }}>Usuario</option>
-                        <option value="admin" {{ old('rol', $user->rol) === 'admin' ? 'selected' : '' }}>Administrador</option>
+                        @foreach(\App\Models\User::ROLES as $role => $label)
+                            <option value="{{ $role }}" {{ old('rol', $user->rol) === $role ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
                     </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Oficina (ciudad)</label>
+                    <select name="branch_city_id" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+                        <option value="">Sin oficina</option>
+                        @foreach($cities as $city)
+                            <option value="{{ $city->id }}" {{ (string) old('branch_city_id', $user->branch_city_id) === (string) $city->id ? 'selected' : '' }}>{{ $city->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('branch_city_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="border-t border-gray-100 pt-5">

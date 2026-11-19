@@ -9,6 +9,9 @@ use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\LocaleController;
 use App\Http\Controllers\Web\PdfController;
 use App\Http\Controllers\Web\ProfileController;
+use App\Http\Controllers\Web\RentalController;
+use App\Http\Controllers\Web\WorkOrderController;
+use App\Http\Controllers\Web\OfficeStaffController;
 use App\Http\Controllers\Web\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +53,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // CRUD de anuncios — show y pdf son públicos (definidos arriba)
     Route::resource('cars', CarController::class)->except(['show']);
+
+    Route::get('/rentals', [RentalController::class, 'index'])->name('rentals.index');
+    Route::get('/rentals/{rental}/contract', [RentalController::class, 'contract'])->name('rentals.contract');
+    Route::post('/cars/{car}/rentals', [RentalController::class, 'store'])->name('rentals.store');
+    Route::patch('/rentals/{rental}/cancel', [RentalController::class, 'cancel'])->name('rentals.cancel');
+
+    Route::middleware('rol:admin,gerente_sucursal,mecanico_taller')->group(function () {
+        Route::get('/work-orders', [WorkOrderController::class, 'index'])->name('work-orders.index');
+        Route::post('/work-orders', [WorkOrderController::class, 'store'])->name('work-orders.store');
+        Route::patch('/work-orders/{workOrder}', [WorkOrderController::class, 'update'])->name('work-orders.update');
+    });
+
+    Route::middleware('rol:gerente_sucursal')->prefix('office')->name('office.')->group(function () {
+        Route::get('/staff', [OfficeStaffController::class, 'index'])->name('staff.index');
+        Route::patch('/staff/{user}/role', [OfficeStaffController::class, 'updateRole'])->name('staff.role');
+    });
+
+    Route::middleware('rol:admin,gerente_sucursal,agente_entrega')->group(function () {
+        Route::patch('/rentals/{rental}/decision', [RentalController::class, 'decision'])->name('rentals.decision');
+        Route::patch('/rentals/{rental}/handover', [RentalController::class, 'handover'])->name('rentals.handover');
+        Route::patch('/rentals/{rental}/return', [RentalController::class, 'returnVehicle'])->name('rentals.return');
+    });
 });
 
 // ═══════════════════════════════════════════════════════════════

@@ -29,7 +29,7 @@
                     @endif
                     <span class="mt-2 inline-block px-3 py-1 text-xs font-semibold rounded-full
                         {{ $user->hasRole('admin') ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
-                        {{ $user->hasRole('admin') ? 'Admin' : 'User' }}
+                        {{ \App\Models\User::ROLES[$user->rol] ?? $user->rol }}
                     </span>
                 </div>
                 <div class="ml-auto grid grid-cols-2 gap-6 text-center">
