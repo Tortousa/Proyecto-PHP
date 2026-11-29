@@ -1,41 +1,59 @@
+{{--
+    Desplegable con etiqueta y error.
+    options admite:
+      - una colección/array de modelos u objetos → value = id, texto = displayField
+      - un array asociativo valor => texto (p. ej. User::ROLES)
+    - placeholder: texto de la primera opción vacía; false para no mostrarla.
+    - parentField: campo del option que se expone como data-parent (selects dependientes, p. ej. modelo → marca).
+--}}
 @props([
     'name',
-    'label',
+    'label' => null,
     'options' => [],
     'selected' => null,
     'displayField' => 'name',
     'required' => false,
-    // Campo del option que se expone como data-parent (selects dependientes, p. ej. modelo → marca)
     'parentField' => null,
+    'placeholder' => null,
+    'id' => null,
+    'bag' => 'default',
 ])
 
+@php
+    $id = $id ?? $name;
+    $hasError = ($errors ?? new \Illuminate\Support\ViewErrorBag)->getBag($bag)->has($name);
+    $current = (string) old($name, $selected);
+@endphp
+
 <div class="space-y-1">
-    <label for="{{ $name }}" class="block text-sm font-medium text-gray-700">
-        {{ $label }}
-        @if($required)
-            <span class="text-red-500">*</span>
-        @endif
-    </label>
+    @if($label)
+        <x-form-label :for="$id" :value="$label" :required="$required" />
+    @endif
 
     <select
         name="{{ $name }}"
-        id="{{ $name }}"
+        id="{{ $id }}"
         @if($required) required @endif
-        {{ $attributes->merge(['class' => 'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 ' . ($errors->has($name) ? 'border-red-500 bg-red-50' : 'border-gray-300')]) }}
+        {{ $attributes->merge(['class' => 'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 ' . ($hasError ? 'border-red-500 bg-red-50' : 'border-gray-300')]) }}
     >
-        <option value="">{{ __('Select an option') }}</option>
-        @foreach($options as $option)
+        @if($placeholder !== false)
+            <option value="">{{ $placeholder ?? __('Select an option') }}</option>
+        @endif
+        @foreach($options as $key => $option)
+            @php
+                $isModel = is_object($option) || is_array($option);
+                $value = $isModel ? data_get($option, 'id') : $key;
+                $text = $isModel ? data_get($option, $displayField) : $option;
+            @endphp
             <option
-                value="{{ $option->id }}"
-                @if($parentField) data-parent="{{ $option->{$parentField} }}" @endif
-                {{ old($name, $selected) == $option->id ? 'selected' : '' }}
+                value="{{ $value }}"
+                @if($parentField && $isModel) data-parent="{{ data_get($option, $parentField) }}" @endif
+                @selected($current !== '' && $current === (string) $value)
             >
-                {{ is_object($option) ? $option->$displayField : $option[$displayField] }}
+                {{ $text }}
             </option>
         @endforeach
     </select>
 
-    @error($name)
-        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-    @enderror
+    <x-form-error :name="$name" :bag="$bag" />
 </div>

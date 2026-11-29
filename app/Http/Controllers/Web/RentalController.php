@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Rental\HandoverRentalRequest;
+use App\Http\Requests\Rental\ReturnRentalRequest;
 use App\Models\Car;
 use App\Models\Rental;
 use App\Models\User;
@@ -126,13 +128,9 @@ class RentalController extends Controller
         return back()->with('success', __('Request updated.'));
     }
 
-    public function handover(Request $request, Rental $rental): RedirectResponse
+    public function handover(HandoverRentalRequest $request, Rental $rental): RedirectResponse
     {
-        $data = $request->validate([
-            'customer_signature' => ['required', 'string', 'max:255'],
-            'staff_signature'    => ['required', 'string', 'max:255'],
-            'start_mileage'      => ['required', 'integer', 'min:0'],
-        ]);
+        $data = $request->validated();
         $this->authorizeOffice($request, $rental);
         abort_unless($rental->status === 'confirmed', 409);
 
@@ -147,21 +145,11 @@ class RentalController extends Controller
         return back()->with('success', __('Handover registered and contract signed.'));
     }
 
-    public function returnVehicle(Request $request, Rental $rental): RedirectResponse
+    public function returnVehicle(ReturnRentalRequest $request, Rental $rental): RedirectResponse
     {
-        $data = $request->validate([
-            'customer_signature' => ['required', 'string', 'max:255'],
-            'staff_signature'    => ['required', 'string', 'max:255'],
-            'end_mileage'        => ['required', 'integer', 'min:0'],
-        ]);
+        $data = $request->validated(); // incluye end_mileage >= start_mileage
         $this->authorizeOffice($request, $rental);
         abort_unless($rental->status === 'active', 409);
-
-        if ($data['end_mileage'] < $rental->start_mileage) {
-            throw ValidationException::withMessages([
-                'end_mileage' => __('Return mileage cannot be lower than the handover mileage.'),
-            ]);
-        }
 
         DB::transaction(function () use ($rental, $data, $request) {
             $rental->update([

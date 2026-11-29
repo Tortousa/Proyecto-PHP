@@ -167,6 +167,30 @@ test('se puede dar de alta un vehículo fuera de catálogo y con imagen', functi
     Event::assertNotDispatched(\App\Events\CarPublished::class);
 });
 
+test('una imagen PNG subida al dar de alta se guarda en el disco public', function () {
+    $this->actingAs($this->manager)
+        ->post(route('cars.store'), webCarPayload($this->ref, [
+            'images' => [UploadedFile::fake()->image('coche.png', 640, 480)],
+        ]))
+        ->assertRedirect(route('cars.index'));
+
+    $image = Car::where('plate', '1234ABC')->firstOrFail()->images()->firstOrFail();
+    Storage::disk('public')->assertExists($image->image_path);
+    expect($image->image_path)->toEndWith('.png')
+        ->and($image->url)->toBe(Storage::disk('public')->url($image->image_path));
+});
+
+test('los botones del gestor de imágenes no envían el formulario de edición', function () {
+    $html = $this->actingAs($this->manager)->get(route('cars.edit', $this->car))->assertOk()->getContent();
+
+    // Un <button> sin type dentro de un <form> es submit: guardaría y saldría de la pantalla
+    preg_match_all('/<button\b[^>]*wire:click[^>]*>/', $html, $buttons);
+    expect($buttons[0])->not->toBeEmpty();
+    foreach ($buttons[0] as $button) {
+        expect($button)->toContain('type="button"');
+    }
+});
+
 // ── SHOW ───────────────────────────────────────────────────────────────────────
 
 test('un visitante ve la ficha pública con tarifa, fianza y sucursal', function () {

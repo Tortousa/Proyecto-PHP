@@ -10,13 +10,13 @@
                     <img src="{{ $image->url }}" class="w-full h-28 object-cover rounded-lg border border-gray-200">
                     {{-- Overlay de acciones: visible al hacer hover --}}
                     <div class="absolute inset-0 hidden group-hover:flex flex-col items-end justify-between p-1 gap-1">
-                        <button wire:click="delete({{ $image->id }})"
+                        <button type="button" wire:click="delete({{ $image->id }})"
                                 wire:confirm="¿Eliminar esta imagen?"
                                 class="bg-red-600 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">
                             ✕
                         </button>
                         @if($image->position !== 0)
-                        <button wire:click="setPrimary({{ $image->id }})"
+                        <button type="button" wire:click="setPrimary({{ $image->id }})"
                                 title="Marcar como imagen principal"
                                 class="bg-yellow-400 text-gray-900 rounded-full w-6 h-6 text-xs flex items-center justify-center font-bold">
                             ★
@@ -52,7 +52,7 @@
         <img id="lw-preview-img" src="" class="w-full h-24 object-cover rounded-lg border border-gray-200">
     </div>
 
-    <button wire:click="upload"
+    <button type="button" wire:click="uploadImage"
             class="w-full mt-2 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition">
         Subir imagen
     </button>
@@ -61,7 +61,7 @@
         <p class="text-red-500 text-xs">{{ $message }}</p>
     @enderror
 
-    <div wire:loading wire:target="upload" class="text-sm text-gray-400 text-center">Subiendo...</div>
+    <div wire:loading wire:target="uploadImage, newImage" class="text-sm text-gray-400 text-center">Subiendo...</div>
 
     <script>
         (function () {

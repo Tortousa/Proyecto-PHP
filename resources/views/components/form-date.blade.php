@@ -1,28 +1,32 @@
+{{-- Campo de fecha (Y-m-d) con etiqueta y error. selected admite string, Carbon o null. --}}
 @props([
     'name',
-    'label',
+    'label' => null,
     'selected' => null,
     'required' => false,
+    'id' => null,
+    'bag' => 'default',
 ])
 
-<div class="mb-4">
-    <label for="{{ $name }}" class="block text-sm font-medium text-gray-700 mb-2">
-        {{ $label }}
-        @if($required)
-            <span class="text-red-500">*</span>
-        @endif
-    </label>
+@php
+    $id = $id ?? $name;
+    $hasError = ($errors ?? new \Illuminate\Support\ViewErrorBag)->getBag($bag)->has($name);
+    $current = old($name, $selected ? \Carbon\Carbon::parse($selected)->format('Y-m-d') : '');
+@endphp
+
+<div class="space-y-1">
+    @if($label)
+        <x-form-label :for="$id" :value="$label" :required="$required" />
+    @endif
 
     <input
         type="date"
         name="{{ $name }}"
-        id="{{ $name }}"
-        value="{{ old($name, $selected ? \Carbon\Carbon::parse($selected)->format('Y-m-d') : '') }}"
+        id="{{ $id }}"
+        value="{{ $current }}"
         @if($required) required @endif
-        {{ $attributes->merge(['class' => 'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 ' . ($errors->has($name) ? 'border-red-500 bg-red-50' : 'border-gray-300')]) }}
+        {{ $attributes->merge(['class' => 'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 ' . ($hasError ? 'border-red-500 bg-red-50' : 'border-gray-300')]) }}
     >
 
-    @error($name)
-        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-    @enderror
+    <x-form-error :name="$name" :bag="$bag" />
 </div>

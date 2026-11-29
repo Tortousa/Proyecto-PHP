@@ -23,60 +23,21 @@
             <form action="{{ route('admin.users.update', $user) }}" method="POST" class="space-y-5">
                 @csrf @method('PATCH')
 
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nombre</label>
-                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required
-                           class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition">
-                    @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+                <x-form-input name="name" label="Nombre" :value="$user->name" :required="true" />
+                <x-form-input name="email" label="Email" type="email" :value="$user->email" :required="true" />
+                <x-form-input name="phone" label="Teléfono" :value="$user->phone" />
 
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email</label>
-                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required
-                           class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition">
-                    @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+                <x-form-select name="rol" label="Rol" :placeholder="false" :selected="$user->rol"
+                    :options="collect(\App\Models\User::ROLES)->map(fn ($label) => __($label))" />
 
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Teléfono</label>
-                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}"
-                           class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Rol</label>
-                    <select name="rol"
-                            class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition">
-                        @foreach(\App\Models\User::ROLES as $role => $label)
-                            <option value="{{ $role }}" {{ old('rol', $user->rol) === $role ? 'selected' : '' }}>{{ __($label) }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Sucursal (obligatoria para el personal)</label>
-                    <select name="branch_id" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
-                        <option value="">Sin sucursal</option>
-                        @foreach($branches as $branch)
-                            <option value="{{ $branch->id }}" {{ (string) old('branch_id', $user->branch_id) === (string) $branch->id ? 'selected' : '' }}>{{ $branch->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('branch_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
+                <x-form-select name="branch_id" label="Sucursal (obligatoria para el personal)" placeholder="Sin sucursal"
+                    :options="$branches" :selected="$user->branch_id" />
 
                 <div class="border-t border-gray-100 pt-5">
                     <p class="text-xs text-gray-400 mb-4">Deja en blanco para mantener la contraseña actual.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nueva contraseña</label>
-                            <input type="password" name="password" autocomplete="new-password"
-                                   class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Confirmar contraseña</label>
-                            <input type="password" name="password_confirmation"
-                                   class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-yellow-400 focus:border-transparent outline-none transition">
-                        </div>
+                        <x-form-input name="password" label="Nueva contraseña" type="password" autocomplete="new-password" />
+                        <x-form-input name="password_confirmation" label="Confirmar contraseña" type="password" autocomplete="new-password" />
                     </div>
                 </div>
 

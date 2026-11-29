@@ -276,7 +276,7 @@ test('CarImages sube una imagen y la asocia al coche', function () {
     Livewire::actingAs($this->user)
         ->test(CarImages::class, ['car' => $this->car])
         ->set('newImage', $file)
-        ->call('upload');
+        ->call('uploadImage');
 
     expect($this->car->images()->count())->toBe($before + 1);
 });

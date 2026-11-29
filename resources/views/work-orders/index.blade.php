@@ -13,39 +13,15 @@
     <div class="space-y-6">
         <form action="{{ route('work-orders.store') }}" method="POST" class="bg-white border border-gray-200 rounded-lg p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
             @csrf
-            <div>
-                <label for="car_id" class="block text-sm font-semibold text-gray-700 mb-1">Vehículo</label>
-                <select id="car_id" name="car_id" required class="w-full rounded-lg border-gray-300 text-sm">
-                    <option value="">Seleccionar coche</option>
-                    @foreach($cars as $car)
-                        <option value="{{ $car->id }}">{{ $car->maker->name }} {{ $car->model->name }} · {{ $car->id }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label for="type" class="block text-sm font-semibold text-gray-700 mb-1">Tipo de registro</label>
-                <select id="type" name="type" required class="w-full rounded-lg border-gray-300 text-sm">
-                    @foreach(\App\Models\WorkOrder::TYPES as $type => $label)
-                        <option value="{{ $type }}">{{ $label }}</option>
-                    @endforeach
-                </select>
-            </div>
+            <x-form-select name="car_id" label="Vehículo" :required="true" placeholder="Seleccionar coche"
+                :options="$cars->mapWithKeys(fn ($car) => [$car->id => $car->maker->name . ' ' . $car->model->name . ' · ' . ($car->plate ?? $car->id)])" />
+            <x-form-select name="type" label="Tipo de registro" :required="true" :placeholder="false" :options="\App\Models\WorkOrder::TYPES" />
             <div class="md:col-span-2">
-                <label for="description" class="block text-sm font-semibold text-gray-700 mb-1">Descripción</label>
-                <textarea id="description" name="description" required maxlength="5000" rows="3" class="w-full rounded-lg border-gray-300 text-sm">{{ old('description') }}</textarea>
+                <x-form-textarea name="description" label="Descripción" :required="true" maxlength="5000" :rows="3" />
             </div>
-            <div>
-                <label for="odometer" class="block text-sm font-semibold text-gray-700 mb-1">Kilometraje</label>
-                <input id="odometer" name="odometer" type="number" min="0" class="w-full rounded-lg border-gray-300 text-sm">
-            </div>
-            <div>
-                <label for="start_date" class="block text-sm font-semibold text-gray-700 mb-1">En taller desde</label>
-                <input id="start_date" name="start_date" type="date" value="{{ old('start_date', now()->toDateString()) }}" class="w-full rounded-lg border-gray-300 text-sm">
-            </div>
-            <div>
-                <label for="end_date" class="block text-sm font-semibold text-gray-700 mb-1">Hasta (previsto)</label>
-                <input id="end_date" name="end_date" type="date" value="{{ old('end_date') }}" class="w-full rounded-lg border-gray-300 text-sm">
-            </div>
+            <x-form-input name="odometer" label="Kilometraje" type="number" min="0" />
+            <x-form-date name="start_date" label="En taller desde" :selected="now()" />
+            <x-form-date name="end_date" label="Hasta (previsto)" />
             <div class="md:col-span-2">
                 <button class="btn-primary px-4 py-2 text-sm font-semibold">Registrar en taller</button>
             </div>
@@ -66,13 +42,12 @@
                         <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold w-fit">{{ \App\Models\WorkOrder::STATUSES[$order->status] }}</span>
                     </div>
                     @if($order->status !== 'completed')
-                        <form action="{{ route('work-orders.update', $order) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-gray-100 pt-3">
+                        <form action="{{ route('work-orders.update', $order) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end border-t border-gray-100 pt-3">
                             @csrf @method('PATCH')
-                            <select name="status" class="rounded-lg border-gray-300 text-sm">
-                                <option value="in_progress">En curso</option>
-                                <option value="completed">Completada</option>
-                            </select>
-                            <input name="findings" maxlength="5000" placeholder="Hallazgos / trabajo realizado" class="rounded-lg border-gray-300 text-sm">
+                            <x-form-select name="status" :id="'status_' . $order->id" label="Estado" :placeholder="false"
+                                :options="['in_progress' => 'En curso', 'completed' => 'Completada']" :selected="$order->status === 'open' ? 'in_progress' : $order->status" />
+                            <x-form-input name="findings" :id="'findings_' . $order->id" label="Hallazgos" maxlength="5000" placeholder="Trabajo realizado" :value="$order->findings" />
+                            <x-form-input name="cost" :id="'cost_' . $order->id" label="Coste (€)" type="number" min="0" step="0.01" :value="$order->cost" />
                             <button class="btn-primary px-4 py-2 text-sm font-semibold">Actualizar registro</button>
                         </form>
                     @endif

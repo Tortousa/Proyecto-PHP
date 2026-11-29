@@ -20,13 +20,10 @@
                 @if(in_array($user->rol, ['gerente_sucursal', 'admin'], true))
                     <span class="text-sm text-gray-600">{{ $user->roleLabel() }}</span>
                 @else
-                    <form action="{{ route('office.staff.role', $user) }}" method="POST" class="flex gap-2">
+                    <form action="{{ route('office.staff.role', $user) }}" method="POST" class="flex items-end gap-2">
                         @csrf @method('PATCH')
-                        <select name="rol" class="rounded-lg border-gray-300 text-sm">
-                            @foreach(['user' => 'Cliente (quitar de la sucursal)', 'agente_entrega' => 'Agente de Entrega', 'mecanico_taller' => 'Mecánico / Taller'] as $role => $label)
-                                <option value="{{ $role }}" {{ $user->rol === $role ? 'selected' : '' }}>{{ $label }}</option>
-                            @endforeach
-                        </select>
+                        <x-form-select name="rol" :id="'rol_' . $user->id" label="Rol" :placeholder="false" :selected="$user->rol"
+                            :options="['user' => 'Cliente (quitar de la sucursal)', 'agente_entrega' => 'Agente de Entrega', 'mecanico_taller' => 'Mecánico / Taller']" />
                         <button class="btn-primary px-3 py-2 text-sm font-semibold">Guardar</button>
                     </form>
                 @endif

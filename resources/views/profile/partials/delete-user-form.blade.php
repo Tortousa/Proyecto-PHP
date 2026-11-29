@@ -28,17 +28,9 @@
             </p>
 
             <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
-
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
-                />
-
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
+                <x-form-label for="delete_password" :value="__('Password')" class="sr-only" />
+                <x-form-input name="password" id="delete_password" type="password" bag="userDeletion"
+                              class="w-3/4" :placeholder="__('Password')" />
             </div>
 
             <div class="mt-6 flex justify-end">

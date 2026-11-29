@@ -54,6 +54,26 @@ services:
       - key: QUEUE_CONNECTION
         value: sync
 
+      # Correo real (verificación de email, bienvenida, avisos). Sin esto los emails
+      # solo se escriben en el log y los usuarios nuevos no pueden verificar su cuenta.
+      # sync: false → el valor se introduce en el panel de Render, no se guarda en el repositorio.
+      - key: MAIL_MAILER
+        value: smtp
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_SCHEME
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: DriveGo
+
       - key: FILESYSTEM_DISK
         value: public
 

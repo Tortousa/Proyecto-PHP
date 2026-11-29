@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\WorkOrder\StoreWorkOrderRequest;
+use App\Http\Requests\WorkOrder\UpdateWorkOrderRequest;
 use App\Models\Car;
 use App\Models\User;
 use App\Models\WorkOrder;
@@ -33,18 +35,11 @@ class WorkOrderController extends Controller
         return view('work-orders.index', compact('orders', 'cars'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreWorkOrderRequest $request): RedirectResponse
     {
         $user = $request->user();
         $this->ensureBranchAssigned($user);
-        $data = $request->validate([
-            'car_id'      => ['required', 'integer', 'exists:cars,id'],
-            'type'        => ['required', 'in:' . implode(',', array_keys(WorkOrder::TYPES))],
-            'description' => ['required', 'string', 'max:5000'],
-            'odometer'    => ['nullable', 'integer', 'min:0'],
-            'start_date'  => ['nullable', 'date'],
-            'end_date'    => ['nullable', 'date', 'after_or_equal:start_date'],
-        ]);
+        $data = $request->validated();
         $car = Car::findOrFail($data['car_id']);
         $this->authorizeBranch($user, $car);
 
@@ -58,16 +53,12 @@ class WorkOrderController extends Controller
         return back()->with('success', __('Work order created.'));
     }
 
-    public function update(Request $request, WorkOrder $workOrder): RedirectResponse
+    public function update(UpdateWorkOrderRequest $request, WorkOrder $workOrder): RedirectResponse
     {
         $user = $request->user();
         $this->ensureBranchAssigned($user);
         $this->authorizeBranch($user, $workOrder->car);
-        $data = $request->validate([
-            'status'   => ['required', 'in:in_progress,completed'],
-            'findings' => ['nullable', 'string', 'max:5000'],
-            'cost'     => ['nullable', 'numeric', 'min:0'],
-        ]);
+        $data = $request->validated();
 
         $workOrder->update($data + [
             'completed_at' => $data['status'] === 'completed' ? now() : null,

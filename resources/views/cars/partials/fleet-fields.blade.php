@@ -26,15 +26,11 @@
     @php($selectedFeatures = collect(old('features', $car?->features->pluck('id')->all() ?? []))->map(fn ($id) => (int) $id))
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
         @foreach($features as $feature)
-            <label class="flex items-center gap-2 text-sm text-gray-700">
-                <input type="checkbox" name="features[]" value="{{ $feature->id }}"
-                       @checked($selectedFeatures->contains($feature->id))
-                       class="rounded border-gray-300 text-yellow-500 focus:ring-yellow-400">
-                {{ $feature->name }}
-            </label>
+            <x-form-checkbox name="features[]" :id="'feature_' . $feature->id" :value="$feature->id"
+                             :label="$feature->name" :checked="$selectedFeatures->contains($feature->id)" />
         @endforeach
     </div>
-    @error('features') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+    <x-form-error name="features" />
 </div>
 
 {{-- Select dependiente: el selector de modelo solo muestra los de la marca elegida --}}

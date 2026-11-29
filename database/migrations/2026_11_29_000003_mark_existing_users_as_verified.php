@@ -1,0 +1,22 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+
+// Al activar la verificación de email (User implements MustVerifyEmail), las cuentas creadas
+// antes no tenían forma de verificarse y se quedarían bloqueadas en la pantalla de verificación.
+// Se dan por verificadas las que ya existían; las nuevas tendrán que confirmar su correo.
+return new class extends Migration
+{
+    public function up(): void
+    {
+        DB::table('users')
+            ->whereNull('email_verified_at')
+            ->update(['email_verified_at' => now()]);
+    }
+
+    // No se puede saber qué cuentas estaban sin verificar antes: la migración no se deshace.
+    public function down(): void
+    {
+    }
+};

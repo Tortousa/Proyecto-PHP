@@ -1,29 +1,39 @@
+{{--
+    Campo de texto (text, email, password, number, tel...) con etiqueta y error.
+    - id: por defecto igual que name; úsalo cuando haya varios formularios iguales en la página.
+    - label: null para no mostrar etiqueta (se añade aria-label con el placeholder).
+    - bag: bolsa de errores con nombre (p. ej. updatePassword).
+--}}
 @props([
     'name',
-    'label',
+    'label' => null,
     'type' => 'text',
     'value' => null,
     'required' => false,
+    'id' => null,
+    'bag' => 'default',
 ])
 
+@php
+    $id = $id ?? $name;
+    $hasError = ($errors ?? new \Illuminate\Support\ViewErrorBag)->getBag($bag)->has($name);
+    // Las contraseñas nunca se rellenan con el valor anterior
+    $current = $type === 'password' ? null : old($name, $value);
+@endphp
+
 <div class="space-y-1">
-    <label for="{{ $name }}" class="block text-sm font-medium text-gray-700">
-        {{ $label }}
-        @if($required)
-            <span class="text-red-500">*</span>
-        @endif
-    </label>
+    @if($label)
+        <x-form-label :for="$id" :value="$label" :required="$required" />
+    @endif
 
     <input
         type="{{ $type }}"
         name="{{ $name }}"
-        id="{{ $name }}"
-        value="{{ old($name, $value) }}"
+        id="{{ $id }}"
+        @if(!is_null($current)) value="{{ $current }}" @endif
         @if($required) required @endif
-        {{ $attributes->merge(['class' => 'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 ' . ($errors->has($name) ? 'border-red-500 bg-red-50' : 'border-gray-300')]) }}
+        {{ $attributes->merge(['class' => 'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 ' . ($hasError ? 'border-red-500 bg-red-50' : 'border-gray-300')]) }}
     >
 
-    @error($name)
-        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-    @enderror
+    <x-form-error :name="$name" :bag="$bag" />
 </div>

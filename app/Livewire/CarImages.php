@@ -25,9 +25,11 @@ class CarImages extends Component
 
     // Valida, guarda en storage/public/cars y crea el registro en car_images.
     // La posición se asigna al final de la lista para no alterar el orden existente.
-    public function upload(): void
+    // No llamarlo upload(): $wire.upload() es una función propia de Livewire para subir archivos
+    // y wire:click="upload" ejecutaría esa en vez de este método.
+    public function uploadImage(): void
     {
-        $this->validate(['newImage' => 'required|image|max:2048']);
+        $this->validate(['newImage' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:5120']);
 
         $path = $this->newImage->store('cars', 'public');
 

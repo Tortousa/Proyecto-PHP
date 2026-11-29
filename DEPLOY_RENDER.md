@@ -101,6 +101,7 @@ Abre la URL del servicio y comprueba:
 
 - [ ] La home carga con el catálogo de coches
 - [ ] El registro e inicio de sesión funcionan
+- [ ] Al registrarte llega el email de verificación y el enlace activa la cuenta (ver "Correo y verificación de email")
 - [ ] Se puede publicar un coche
 - [ ] La API responde en `/api/cars`
 - [ ] El PDF se genera en el detalle de un coche
@@ -118,6 +119,31 @@ Abre la URL del servicio y comprueba:
 | `SESSION_DRIVER` | `database` | Sesiones persistentes en BD |
 | `SESSION_SECURE_COOKIE` | `true` | Solo cookies por HTTPS |
 | `LOG_CHANNEL` | `stderr` | Los logs van a la consola de Render |
+| `MAIL_MAILER` | `smtp` | Envío real de emails |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_SCHEME`, `MAIL_FROM_ADDRESS` | (en el panel de Render) | Credenciales del servidor de correo |
+
+---
+
+## Correo y verificación de email
+
+Los usuarios nuevos tienen que **verificar su email** antes de entrar en la zona privada
+(`User implements MustVerifyEmail` + middleware `verified`). Si el correo no está configurado,
+el email de verificación nunca llega y el usuario se queda bloqueado en "verifica tu email".
+
+1. Crea una cuenta en un proveedor SMTP. Dos opciones sencillas:
+   - **Mailtrap** (sandbox, gratis): los emails llegan a una bandeja de Mailtrap, no a los usuarios.
+     Ideal para la demo o la corrección.
+   - **Gmail**: activa la verificación en dos pasos y crea una *contraseña de aplicación*.
+     Host `smtp.gmail.com`, puerto `587`, scheme vacío (STARTTLS) o puerto `465` con scheme `smtps`.
+2. En Render → servicio → **Environment**, rellena `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`,
+   `MAIL_PASSWORD`, `MAIL_SCHEME` y `MAIL_FROM_ADDRESS` (con Gmail, tu propia dirección).
+3. Guarda; Render redespliega. Regístrate con un email de prueba y comprueba que llega el enlace.
+
+Las cuentas que ya existían antes de activar la verificación se marcan como verificadas en la
+migración `2026_11_29_000003_mark_existing_users_as_verified`, para no dejarlas bloqueadas.
+Los usuarios del seeder ya vienen verificados.
+
+En local `MAIL_MAILER=log`: el enlace de verificación aparece en `storage/logs/laravel.log`.
 
 ---
 

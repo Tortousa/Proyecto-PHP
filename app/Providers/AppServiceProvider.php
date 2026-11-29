@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Events\CarPublished;
 use App\Events\UserRegistered;
 use App\Listeners\NotifyCarPublished;
+use App\Listeners\SendEmailVerification;
 use App\Listeners\SendWelcomeMail;
 use App\Models\Car;
 use App\Models\FuelType;
@@ -24,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Registramos qué listener escucha cada evento
         Event::listen(UserRegistered::class, SendWelcomeMail::class);
+        Event::listen(UserRegistered::class, SendEmailVerification::class);
         Event::listen(CarPublished::class, NotifyCarPublished::class);
 
         // Registramos las políticas de acceso
