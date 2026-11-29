@@ -52,6 +52,23 @@
     </div>
 </div>
 
+{{-- Tareas automáticas: se ejecutan solas cada día y aquí se pueden lanzar al momento --}}
+<div class="card p-5 mb-7">
+    <h2 class="font-bold text-gray-900">Tareas automáticas</h2>
+    <p class="text-xs text-gray-500 mt-0.5">Se ejecutan solas cada día; puedes lanzarlas ahora si lo necesitas.</p>
+    <div class="flex flex-wrap gap-2 mt-4">
+        @foreach(\App\Http\Controllers\Web\AdminToolsController::TOOLS as $key => $tool)
+            <form action="{{ route('admin.tools.run', $key) }}" method="POST">
+                @csrf
+                <button class="btn-secondary-sm font-semibold text-xs">{{ $tool['label'] }}</button>
+            </form>
+        @endforeach
+    </div>
+    @if(session('tool_output'))
+        <pre class="mt-4 p-3 bg-gray-900 text-gray-100 text-xs rounded-lg overflow-x-auto">{{ session('tool_output') }}</pre>
+    @endif
+</div>
+
 {{-- Users table --}}
 <div class="card overflow-hidden">
     <livewire:admin-users />

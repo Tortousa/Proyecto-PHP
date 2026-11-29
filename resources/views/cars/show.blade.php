@@ -117,6 +117,9 @@
 
             @auth
                 @can('create', \App\Models\Rental::class)
+                    @if(!$car->isBookable())
+                        <p class="mt-4 text-sm text-gray-500">{{ __('This vehicle is not available for rental.') }}</p>
+                    @else
                     <form action="{{ route('rentals.store', $car) }}" method="POST" class="mt-4 space-y-3">
                         @csrf
                         <x-form-date name="start_date" :label="__('Pickup date')" :min="now()->toDateString()" :required="true" />
@@ -124,6 +127,7 @@
                         @error('car') <p class="text-red-600 text-xs">{{ $message }}</p> @enderror
                         <button type="submit" class="btn-primary w-full py-3 font-bold text-sm">{{ __('Request rental') }}</button>
                     </form>
+                    @endif
                 @endcan
             @else
                 <a href="{{ route('login') }}" class="btn-primary w-full py-3 font-bold text-sm mt-4">{{ __('Log in to rent') }}</a>

@@ -11,6 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    // Los listeners se registran a mano en AppServiceProvider (Event::listen). Sin esto Laravel
+    // además los descubre solo en app/Listeners y cada uno se ejecutaba dos veces (emails duplicados).
+    ->withEvents(discover: false)
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->trustProxies(at: '*');
         $middleware->web(append: [

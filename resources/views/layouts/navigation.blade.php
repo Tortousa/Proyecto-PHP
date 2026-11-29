@@ -39,6 +39,13 @@
                             Taller
                         </a>
                     @endcan
+                    @can('viewAny', \App\Models\Branch::class)
+                        <a href="{{ route('branches.index') }}"
+                           class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
+                                  {{ request()->routeIs('branches.*') ? 'nav-link-active' : 'nav-link-idle' }}">
+                            {{ __('Branches') }}
+                        </a>
+                    @endcan
                     @if(Auth::user()->branch && Auth::user()->can('manageStaff', Auth::user()->branch))
                         <a href="{{ route('office.staff.index') }}"
                            class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
@@ -182,6 +189,13 @@
                    class="block px-3 py-2.5 rounded-lg text-sm font-medium
                           {{ request()->routeIs('work-orders.*') ? 'bg-gray-700 text-yellow-400' : 'text-gray-300 hover:text-white hover:bg-gray-700' }}">
                     Taller
+                </a>
+            @endcan
+            @can('viewAny', \App\Models\Branch::class)
+                <a href="{{ route('branches.index') }}"
+                   class="block px-3 py-2.5 rounded-lg text-sm font-medium
+                          {{ request()->routeIs('branches.*') ? 'bg-gray-700 text-yellow-400' : 'text-gray-300 hover:text-white hover:bg-gray-700' }}">
+                    {{ __('Branches') }}
                 </a>
             @endcan
             @if(Auth::user()->branch && Auth::user()->can('manageStaff', Auth::user()->branch))

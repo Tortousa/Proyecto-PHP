@@ -5,6 +5,7 @@
 // Cada ruta apunta a un controlador; la autorización fina está en policies y controladores.
 // Las rutas de autenticación (login, registro, contraseñas, verificación) están en routes/auth.php.
 
+use App\Http\Controllers\Web\AdminToolsController;
 use App\Http\Controllers\Web\CarController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\HomeController;
@@ -95,6 +96,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('/work-orders/{workOrder}', [WorkOrderController::class, 'update'])->name('work-orders.update');
     });
 
+    // ── Sucursales (Livewire BranchManager; permisos en BranchPolicy) ──
+    // GET /branches → admin: CRUD completo; gerente: su sucursal (contacto y horario)
+    Route::view('/branches', 'branches.index')->name('branches.index')
+        ->middleware('can:viewAny,' . \App\Models\Branch::class);
+
     // ── Oficina: solo gerente de sucursal ──
     // GET   /office/staff              → personal de su sucursal
     // PATCH /office/staff/{user}/role  → cambia el rol de un empleado
@@ -120,6 +126,9 @@ Route::middleware(['auth', 'verified', 'rol:admin'])->prefix('admin')->name('adm
     Route::resource('users', UserController::class)->except(['create', 'store']);
 
     Route::get('/cars/report/pdf', [PdfController::class, 'carsReport'])->name('cars.report.pdf');
+
+    // Ejecuta al momento una tarea programada (stats | expire | reminders) con Artisan::call
+    Route::post('/tools/{tool}', [AdminToolsController::class, 'run'])->name('tools.run');
 });
 
 require __DIR__.'/auth.php';

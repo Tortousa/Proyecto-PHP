@@ -2,6 +2,9 @@
 
 namespace App\Services;
 
+use App\Events\RentalDecided;
+use App\Events\RentalRequested;
+use App\Events\RentalReturned;
 use App\Models\Car;
 use App\Models\Invoice;
 use App\Models\Rental;
@@ -17,13 +20,15 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 // Los controladores solo autorizan (RentalPolicy) y validan (FormRequest); las reglas de negocio
 // (disponibilidad, importes congelados, transiciones de estado, factura) están aquí.
 // Si una acción no corresponde al estado actual de la reserva se responde 409 (conflicto).
+// Cada paso lanza su evento (RentalRequested, RentalDecided, RentalReturned) una vez guardado:
+// de ahí cuelgan los avisos por email, que se envían en cola.
 class RentalService
 {
     // Crea una solicitud congelando la tarifa diaria y la fianza del coche en ese momento.
     // Bloquea la fila del coche para que dos solicitudes simultáneas no reserven el mismo hueco.
     public function request(User $customer, Car $car, string $start, string $end): Rental
     {
-        return DB::transaction(function () use ($customer, $car, $start, $end) {
+        $rental = DB::transaction(function () use ($customer, $car, $start, $end) {
             $car = Car::query()->lockForUpdate()->findOrFail($car->id);
 
             $this->ensureBookable($car, $start, $end);
@@ -47,6 +52,10 @@ class RentalService
                 'deposit_amount'   => $car->deposit,
             ])->refresh();
         });
+
+        RentalRequested::dispatch($rental);
+
+        return $rental;
     }
 
     // El personal confirma o rechaza una solicitud pendiente
@@ -58,6 +67,8 @@ class RentalService
             'status'        => $status,
             'managed_by_id' => $staff->id,
         ]);
+
+        RentalDecided::dispatch($rental);
 
         return $rental;
     }
@@ -116,13 +127,17 @@ class RentalService
             Invoice::issueFor($rental->fresh());
         });
 
-        return $rental->refresh();
+        $rental->refresh();
+        RentalReturned::dispatch($rental);
+
+        return $rental;
     }
 
-    // El coche debe estar en el catálogo y libre en esas fechas (ni reservado ni en el taller)
+    // El coche debe estar en el catálogo (publicado y de una sucursal activa)
+    // y libre en esas fechas (ni reservado ni en el taller)
     private function ensureBookable(Car $car, string $start, string $end): void
     {
-        if (!$car->published_at) {
+        if (!$car->isBookable()) {
             throw ValidationException::withMessages([
                 'car' => __('This vehicle is not available for rental.'),
             ]);

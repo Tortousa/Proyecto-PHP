@@ -47,7 +47,9 @@
 | **Panel de administración** | Gestión de usuarios y coches con control de roles (user / admin) |
 | **Subida de imágenes** | Carga múltiple, reordenación por posición y previsualización |
 | **Generación de PDFs** | Ficha de vehículo y reporte global descargables con DomPDF |
-| **Eventos y colas** | Emails asíncronos al registrarse y al publicar un anuncio |
+| **Eventos y colas** | Cada paso de la reserva lanza un evento (solicitud, confirmación/rechazo, devolución) y sus avisos se envían por email desde jobs en cola; la factura va en PDF adjunto |
+| **Tareas programadas** | Caducar solicitudes sin confirmar, recordatorios de recogida e informe diario; también se lanzan desde el panel de admin |
+| **Sucursales (Livewire)** | CRUD en tiempo real: el admin gestiona todas y el gerente edita contacto y horario de la suya |
 | **Multiidioma** | Interfaz en español e inglés con selector dinámico |
 | **Cobertura de tests** | 85.58 % de líneas cubiertas con Pest (145 tests) |
 
@@ -248,11 +250,25 @@ SESSION_DRIVER=file
 MAIL_MAILER=log             # En desarrollo: imprime en storage/logs/laravel.log
 ```
 
-Para procesar la cola de emails en desarrollo:
+Para procesar la cola de emails y las tareas programadas en desarrollo
+(`composer dev` ya arranca el servidor, la cola y Vite a la vez):
 
 ```bash
-php artisan queue:work
+php artisan queue:work      # envía los emails encolados
+php artisan schedule:work   # ejecuta las tareas programadas de routes/console.php
 ```
+
+Comandos propios (`php artisan list app`):
+
+| Comando | Qué hace | Cuándo |
+|---|---|---|
+| `app:expire-rental-requests {--dry-run}` | Cancela las solicitudes sin confirmar cuya recogida ya ha llegado | Cada día 00:15 · botón en el panel |
+| `app:cars-stats` | Estadísticas de flota y clientes, y envía el informe al admin | Cada día 08:00 · botón en el panel |
+| `app:send-rental-reminders {--date=}` | Recordatorio por email a quien recoge el coche mañana | Cada día 10:00 · botón en el panel |
+| `app:overdue-returns {--branch=}` | Lista los alquileres con la devolución vencida | A mano |
+| `app:overdue-work-orders` | Lista las órdenes de taller retrasadas | A mano |
+| `app:resend-invoice {number}` | Reenvía una factura con su PDF | A mano |
+| `app:fleet-availability {start} {end}` | Coches libres por sucursal entre dos fechas | A mano |
 
 ---
 

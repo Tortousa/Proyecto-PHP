@@ -63,14 +63,14 @@ class CarSearch extends Component
             // Vista por defecto: cacheada 60s por página
             $page = $this->getPage();
             $cars = Cache::remember("cars_default_p{$page}", 60, function () {
-                return Car::whereNotNull('published_at')
+                return Car::published()
                     ->with(['maker', 'model', 'primaryImage', 'branch.city', 'fuelType'])
                     ->latest()
                     ->paginate(12);
             });
         } else {
             // Con filtros: JOIN directo más eficiente que whereHas
-            $query = Car::whereNotNull('published_at')
+            $query = Car::published()
                 ->with(['maker', 'model', 'primaryImage', 'branch.city', 'fuelType'])
                 ->join('makers',     'cars.maker_id', '=', 'makers.id')
                 ->join('models', 'cars.model_id', '=', 'models.id')

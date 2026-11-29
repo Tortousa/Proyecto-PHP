@@ -53,7 +53,8 @@ test('x-form-select acepta modelos o un array valor => texto', function () {
     $html = (string) $this->blade('<x-form-select name="branch_id" label="Sucursal" :options="$branches" :selected="$selected" />', [
         'branches' => $branches, 'selected' => $branches[1]->id,
     ]);
-    expect($html)->toContain($branches[0]->name)->toContain(__('Select an option'))
+    // e(): el nombre sale escapado en el HTML (una ciudad aleatoria puede llevar apóstrofo)
+    expect($html)->toContain(e($branches[0]->name))->toContain(__('Select an option'))
         ->and($selectedValue($html))->toBe((string) $branches[1]->id);
 
     $html = (string) $this->blade('<x-form-select name="rol" :options="$roles" selected="agente_entrega" :placeholder="false" />', [

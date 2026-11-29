@@ -108,6 +108,20 @@ Abre la URL del servicio y comprueba:
 
 ---
 
+## Colas y tareas programadas en Render
+
+El plan gratuito de Render no tiene *worker* (para `queue:work`) ni *cron* (para `schedule:run`). Por eso:
+
+- **Cola:** en producción `QUEUE_CONNECTION=sync` (`render.yaml`). Los jobs se ejecutan al momento,
+  en la misma petición, en vez de esperar en la cola: los emails llegan igual, solo que la respuesta
+  tarda un poco más. En local la cola de verdad funciona con `composer dev` o `php artisan queue:work`.
+- **Tareas programadas:** no se ejecutan solas en Render. Desde el panel de administración
+  (*Admin → Tareas automáticas*) se pueden lanzar al momento: caducar solicitudes, recordatorios
+  e informe de estadísticas. Con un plan de pago bastaría añadir un *Cron Job* que ejecute
+  `php artisan schedule:run` cada minuto.
+
+---
+
 ## Variables de entorno importantes
 
 | Variable | Valor en producción | Por qué |

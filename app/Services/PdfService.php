@@ -28,4 +28,26 @@ class PdfService
 
         return $pdf->stream($name);
     }
+
+    // Devuelve el contenido binario del PDF (para adjuntarlo a un email o guardarlo)
+    public function output(string $view, array $data): string
+    {
+        return Pdf::loadView($view, $data)->setPaper('a4', 'portrait')->output();
+    }
+
+    // Logo de la empresa en base64 para el membrete (dompdf no carga bien rutas locales)
+    public function logo(): ?string
+    {
+        $path = public_path('images/logo.png');
+
+        return file_exists($path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($path)) : null;
+    }
+
+    // Factura de una reserva: se usa al descargarla y al adjuntarla al email de devolución
+    public function invoice(\App\Models\Invoice $invoice): string
+    {
+        $invoice->loadMissing(['rental.car.maker', 'rental.car.model', 'rental.customer', 'rental.pickupBranch.city', 'rental.returnBranch', 'rental.insurance', 'rental.extras']);
+
+        return $this->output('pdfs.invoice', ['invoice' => $invoice, 'rental' => $invoice->rental, 'logoBase64' => $this->logo()]);
+    }
 }

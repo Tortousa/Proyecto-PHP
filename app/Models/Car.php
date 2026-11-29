@@ -115,10 +115,19 @@ class Car extends Model
     // Scopes
     // =====================
 
-    // Visibles en el catálogo público
+    // Visibles en el catálogo público: publicados y de una sucursal activa.
+    // Al desactivar una sucursal sus coches salen del catálogo y no se pueden reservar
+    // (el personal los sigue gestionando y las reservas ya hechas se mantienen).
     public function scopePublished(Builder $query): Builder
     {
-        return $query->whereNotNull('published_at');
+        return $query->whereNotNull('cars.published_at')
+            ->whereHas('branch', fn (Builder $q) => $q->active());
+    }
+
+    // ¿Se puede reservar ahora? Mismas reglas que el scope published()
+    public function isBookable(): bool
+    {
+        return $this->published_at !== null && (bool) $this->branch?->is_active;
     }
 
     public function scopeAtBranch(Builder $query, Branch|int $branch): Builder

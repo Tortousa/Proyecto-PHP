@@ -3,8 +3,14 @@
 namespace App\Providers;
 
 use App\Events\CarPublished;
+use App\Events\RentalDecided;
+use App\Events\RentalRequested;
+use App\Events\RentalReturned;
 use App\Events\UserRegistered;
+use App\Listeners\NotifyBranchOfRentalRequest;
 use App\Listeners\NotifyCarPublished;
+use App\Listeners\NotifyCustomerOfRentalDecision;
+use App\Listeners\SendInvoiceToCustomer;
 use App\Listeners\SendEmailVerification;
 use App\Listeners\SendWelcomeMail;
 use App\Models\Branch;
@@ -33,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(UserRegistered::class, SendWelcomeMail::class);
         Event::listen(UserRegistered::class, SendEmailVerification::class);
         Event::listen(CarPublished::class, NotifyCarPublished::class);
+        Event::listen(RentalRequested::class, NotifyBranchOfRentalRequest::class);
+        Event::listen(RentalDecided::class, NotifyCustomerOfRentalDecision::class);
+        Event::listen(RentalReturned::class, SendInvoiceToCustomer::class);
 
         // Registramos las políticas de acceso
         Gate::policy(Car::class, CarPolicy::class);
