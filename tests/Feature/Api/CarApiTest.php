@@ -15,11 +15,13 @@ use App\Models\State;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 beforeEach(function () {
     // Interceptamos los eventos para que los jobs de email no se disparen durante los tests
     Event::fake();
+    Storage::fake('public'); // las imágenes subidas en los tests no tocan storage/app/public
 
     $maker = Maker::factory()->create(['name' => 'Seat']);
     $this->ref = [

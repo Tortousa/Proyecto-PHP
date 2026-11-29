@@ -11,10 +11,12 @@ use App\Models\Extra;
 use App\Models\Feature;
 use App\Models\FuelType;
 use App\Models\Insurance;
+use App\Models\Invoice;
 use App\Models\Maker;
 use App\Models\Rental;
 use App\Models\State;
 use App\Models\User;
+use Faker\Generator;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -63,11 +65,24 @@ class DatabaseSeeder extends Seeder
         ],
     ];
 
+    // Semilla fija: dos ejecuciones generan los mismos datos (nombres, matrículas, tarifas, reservas...).
+    // Solo cambian las fechas, que se calculan respecto al día de hoy para que haya
+    // reservas pasadas, en curso y futuras.
+    public const SEED = 2026;
+
+    private Generator $faker;
+
     public function run(): void
     {
         if (Car::count() > 0) {
             return;
         }
+
+        // Mismo Faker que usan las factories (no el de fake(), que es otra instancia)
+        $this->faker = app(Generator::class);
+        $this->faker->seed(self::SEED);
+        $this->faker->unique(true); // olvida los valores únicos de ejecuciones previas en el mismo proceso
+        // Collection::random() usa Random\Randomizer (no admite semilla): aquí se elige con randomElement(s)
 
         $this->seedCatalogs();
         $branches = $this->seedBranches();
@@ -180,12 +195,13 @@ class DatabaseSeeder extends Seeder
 
     private function seedFleet($branches): void
     {
-        $types  = CarType::pluck('id', 'name');
-        $fuels  = FuelType::pluck('id', 'name');
-        $models = CarModel::with('maker')->get();
+        $types    = CarType::pluck('id', 'name');
+        $fuels    = FuelType::pluck('id', 'name');
+        $models   = CarModel::with('maker')->orderBy('id')->get();
+        $features = Feature::orderBy('id')->pluck('id');
 
         foreach ($branches as $branch) {
-            foreach ($models->random(10) as $model) {
+            foreach ($this->faker->randomElements($models->all(), 10) as $model) {
                 $typeName = self::MODELS[$model->maker->name][$model->name];
                 [$min, $max, $deposit] = self::TYPES[$typeName];
 
@@ -194,28 +210,29 @@ class DatabaseSeeder extends Seeder
                     'maker_id'     => $model->maker_id,
                     'model_id'     => $model->id,
                     'car_type_id'  => $types[$typeName],
-                    'fuel_type_id' => $typeName === 'Moto' ? $fuels['Gasolina'] : $fuels->random(),
-                    'daily_rate'   => random_int($min, $max),
+                    'fuel_type_id' => $typeName === 'Moto' ? $fuels['Gasolina'] : $this->faker->randomElement($fuels->all()),
+                    'daily_rate'   => mt_rand($min, $max),
                     'deposit'      => $deposit,
                 ]);
 
                 if ($typeName !== 'Moto') {
-                    $car->features()->sync(Feature::inRandomOrder()->limit(random_int(4, 8))->pluck('id'));
+                    $car->features()->sync($this->faker->randomElements($features->all(), mt_rand(4, 8)));
                 }
             }
         }
     }
 
-    // Reservas de ejemplo con seguro y extras congelados en la reserva
+    // Reservas de ejemplo: el seguro y los extras se contratan con los métodos del modelo
+    // (applyInsurance / addExtra), que congelan los precios en la reserva y en el pivote rental_extra.
     private function seedRentals(): void
     {
-        $customers = User::customers()->get();
-        $insurances = Insurance::all();
-        $extras = Extra::where('code', '!=', 'HELMET')->get();
+        $customers  = User::customers()->orderBy('id')->get();
+        $insurances = Insurance::orderBy('id')->get();
+        $extras     = Extra::where('code', '!=', 'HELMET')->orderBy('id')->get();
 
-        foreach (Car::inRandomOrder()->limit(12)->get() as $i => $car) {
-            $start = now()->addDays(($i - 4) * 4)->startOfDay();
-            $end   = $start->copy()->addDays(random_int(1, 5));
+        foreach ($this->faker->randomElements(Car::orderBy('id')->get()->all(), 12) as $i => $car) {
+            $start  = now()->addDays(($i - 4) * 4)->startOfDay();
+            $end    = $start->copy()->addDays(mt_rand(1, 5));
             $status = match (true) {
                 $end->isPast()   => 'completed',
                 $start->isPast() => 'active',
@@ -224,36 +241,31 @@ class DatabaseSeeder extends Seeder
 
             $rental = Rental::factory()->create([
                 'car_id'      => $car->id,
-                'customer_id' => $customers->random()->id,
+                'customer_id' => $this->faker->randomElement($customers->all())->id,
                 'start_date'  => $start->toDateString(),
                 'end_date'    => $end->toDateString(),
                 'status'      => $status,
             ]);
 
-            $insurance = $insurances->random();
-            $extra = $extras->random();
-            $extraSubtotal = $extra->priceFor(1, $rental->days);
-            $rental->extras()->attach($extra->id, [
-                'quantity' => 1, 'pricing_type' => $extra->pricing_type,
-                'unit_price' => $extra->price, 'subtotal' => $extraSubtotal,
-            ]);
+            $rental->applyInsurance($this->faker->randomElement($insurances->all()));
+            foreach ($this->faker->randomElements($extras->all(), mt_rand(1, 2)) as $extra) {
+                $rental->addExtra($extra, mt_rand(1, $extra->max_quantity));
+            }
 
-            $insuranceAmount = round((float) $insurance->daily_price * $rental->days, 2);
             $rental->update([
-                'insurance_id'         => $insurance->id,
-                'insurance_daily_rate' => $insurance->daily_price,
-                'insurance_deductible' => $insurance->deductible,
-                'insurance_amount'     => $insuranceAmount,
-                'extras_amount'        => $extraSubtotal,
-                'total_price'          => (float) $rental->base_amount + $insuranceAmount + $extraSubtotal,
-                'payment_status'       => $status === 'requested' ? 'unpaid' : 'paid',
-                'paid_at'              => $status === 'requested' ? null : $start->copy()->subDays(3),
-                'deposit_status'       => match ($status) {
+                'payment_status' => $status === 'requested' ? 'unpaid' : 'paid',
+                'paid_at'        => $status === 'requested' ? null : $start->copy()->subDays(3),
+                'deposit_status' => match ($status) {
                     'completed' => 'returned',
                     'active'    => 'held',
                     default     => 'pending',
                 },
             ]);
+
+            if ($status === 'completed') {
+                Invoice::issueFor($rental->fresh());
+            }
         }
     }
 }
+

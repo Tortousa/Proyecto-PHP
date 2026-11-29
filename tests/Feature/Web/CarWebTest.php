@@ -14,10 +14,12 @@ use App\Models\Maker;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 beforeEach(function () {
     Event::fake();
+    Storage::fake('public'); // las imágenes subidas en los tests no tocan storage/app/public
 
     $this->branch   = Branch::factory()->create();
     $this->manager  = User::factory()->manager()->create(['branch_id' => $this->branch->id]);

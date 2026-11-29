@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use InvalidArgumentException;
 
 // Reserva/alquiler de un vehículo. Todos los importes se congelan al reservar:
 // tarifa diaria, seguro (precio y franquicia) y extras (en el pivote rental_extra).
@@ -113,5 +115,72 @@ class Rental extends Model
             ->using(RentalExtra::class)
             ->withPivot(RentalExtra::COLUMNS)
             ->withTimestamps();
+    }
+
+    public function invoice(): HasOne
+    {
+        return $this->hasOne(Invoice::class);
+    }
+
+    // =====================
+    // Importes congelados
+    // =====================
+
+    // Contrata un extra (o cambia su cantidad) guardando en el pivote la cantidad,
+    // el tipo de tarifa, el precio unitario acordado y el subtotal.
+    // Si el extra ya estaba contratado se respeta el precio acordado entonces,
+    // aunque el precio de catálogo haya cambiado después.
+    public function addExtra(Extra $extra, int $quantity = 1): void
+    {
+        if (!$extra->is_active) {
+            throw new InvalidArgumentException("El extra {$extra->code} no está disponible.");
+        }
+        if ($quantity < 1 || $quantity > $extra->max_quantity) {
+            throw new InvalidArgumentException("Cantidad no válida para {$extra->code}: máximo {$extra->max_quantity}.");
+        }
+
+        $agreed      = $this->extras()->whereKey($extra->id)->first()?->pivot;
+        $unitPrice   = $agreed ? (float) $agreed->unit_price : (float) $extra->price;
+        $pricingType = $agreed->pricing_type ?? $extra->pricing_type;
+        $units       = $pricingType === 'per_day' ? $this->days : 1;
+
+        $this->extras()->syncWithoutDetaching([
+            $extra->id => [
+                'quantity'     => $quantity,
+                'pricing_type' => $pricingType,
+                'unit_price'   => $unitPrice,
+                'subtotal'     => round($unitPrice * $quantity * $units, 2),
+            ],
+        ]);
+
+        $this->recalculateTotals();
+    }
+
+    public function removeExtra(Extra $extra): void
+    {
+        $this->extras()->detach($extra->id);
+        $this->recalculateTotals();
+    }
+
+    // Copia en la reserva el precio diario y la franquicia del seguro elegido (null = sin seguro)
+    public function applyInsurance(?Insurance $insurance): void
+    {
+        $this->insurance_id         = $insurance?->id;
+        $this->insurance_daily_rate = $insurance?->daily_price ?? 0;
+        $this->insurance_deductible = $insurance?->deductible ?? 0;
+
+        $this->recalculateTotals();
+    }
+
+    // total_price = base (días × tarifa) + seguro (días × precio diario) + extras (suma del pivote).
+    // La fianza no entra en el total: se guarda aparte en deposit_amount.
+    public function recalculateTotals(): void
+    {
+        $this->base_amount      = round((float) $this->daily_rate * $this->days, 2);
+        $this->insurance_amount = round((float) $this->insurance_daily_rate * $this->days, 2);
+        $this->extras_amount    = round((float) $this->extras()->sum('rental_extra.subtotal'), 2);
+        $this->total_price      = round((float) $this->base_amount + (float) $this->insurance_amount + (float) $this->extras_amount, 2);
+
+        $this->save();
     }
 }

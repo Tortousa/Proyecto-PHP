@@ -32,7 +32,8 @@ class CarFactory extends Factory
             'fuel_type_id' => fn () => FuelType::inRandomOrder()->value('id') ?? FuelType::factory(),
             'year'         => $this->faker->numberBetween(2018, (int) date('Y')),
             'plate'        => $this->faker->unique()->numerify('####') . strtoupper($this->faker->lexify('???')),
-            'vin'          => strtoupper(Str::random(17)),
+            // Bastidor de 17 caracteres sin I, O ni Q (como los VIN reales)
+            'vin'          => $this->faker->regexify('[A-HJ-NPR-Z0-9]{17}'),
             'mileage'      => $this->faker->numberBetween(5, 150) * 1000,
             'daily_rate'   => $this->faker->randomElement([29, 35, 45, 55, 69, 89]),
             'deposit'      => $this->faker->randomElement([200, 300, 500]),
@@ -55,7 +56,8 @@ class CarFactory extends Factory
     public function withFeatures(): static
     {
         return $this->afterCreating(function (Car $car) {
-            $car->features()->sync(Feature::inRandomOrder()->limit(random_int(3, 6))->pluck('id'));
+            $ids = Feature::orderBy('id')->pluck('id');
+            $car->features()->sync($this->faker->randomElements($ids->all(), min($ids->count(), $this->faker->numberBetween(3, 6))));
         });
     }
 
