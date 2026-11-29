@@ -258,35 +258,25 @@ php artisan queue:work
 
 ## 🗄 Base de datos
 
-### Modelos y relaciones principales
-
-```
-User ──────────────────────── Car (HasMany: coches propios)
-  └─ BelongsToMany ──────────── Car (favoritos, con notas y added_at)
-
-Car ──┬─ BelongsTo ──────────── Maker
-      ├─ BelongsTo ──────────── CarModel
-      ├─ BelongsTo ──────────── CarType
-      ├─ BelongsTo ──────────── FuelType
-      ├─ BelongsTo ──────────── City ──► State
-      └─ HasMany ────────────── CarImages  (multi-imagen + posición)
-```
+El diagrama entidad-relación completo, la justificación de cada entidad, las restricciones e índices están en **[docs/base-de-datos.md](docs/base-de-datos.md)**.
 
 ### Tablas principales
 
 | Tabla | Descripción |
 |-------|-------------|
-| `users` | Usuarios con campo `rol` (user / admin) |
-| `cars` | Anuncios con `published_at` nullable |
-| `makers` | Marcas (Toyota, Ford, BMW…) |
-| `models` | Modelos por marca |
-| `car_types` | Tipos de carrocería |
-| `fuel_types` | Tipos de combustible |
+| `users` | Clientes y personal; `rol` (user, admin, gerente_sucursal, agente_entrega, mecanico_taller) y `branch_id` para el personal |
+| `branches` | Sucursales (cada una en una ciudad) |
+| `cars` | Flota de la empresa: sucursal, matrícula única, tarifa diaria y fianza |
+| `makers` / `models` / `car_types` / `fuel_types` | Catálogos del vehículo |
+| `features` + `car_feature` | Equipamiento (n:m) |
 | `car_images` | Imágenes ordenadas por `position` |
-| `favourite_cars` | Pivot con `notes` y `added_at` |
-| `states` / `cities` | Geografía de ubicación |
-
-> La tabla `cars` tiene índices en `published_at`, `user_id`, `maker_id`, `fuel_type_id` y `city_id` para consultas rápidas.
+| `favourite_cars` | Pivote usuario↔coche con `notes` y `added_at` |
+| `rentals` | Reservas con precios congelados, estados de pago y fianza |
+| `extras` + `rental_extra` | Extras contratados; la pivote guarda cantidad, precio unitario y subtotal |
+| `insurances` | Seguros con precio diario y franquicia |
+| `invoices` | Factura 1:1 por reserva, con IVA |
+| `work_orders` | Mantenimiento y averías |
+| `states` / `cities` | Geografía |
 
 ---
 

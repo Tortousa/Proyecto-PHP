@@ -211,12 +211,12 @@ class DatabaseSeeder extends Seeder
                     'model_id'     => $model->id,
                     'car_type_id'  => $types[$typeName],
                     'fuel_type_id' => $typeName === 'Moto' ? $fuels['Gasolina'] : $this->faker->randomElement($fuels->all()),
-                    'daily_rate'   => mt_rand($min, $max),
+                    'daily_rate'   => $this->faker->numberBetween($min, $max),
                     'deposit'      => $deposit,
                 ]);
 
                 if ($typeName !== 'Moto') {
-                    $car->features()->sync($this->faker->randomElements($features->all(), mt_rand(4, 8)));
+                    $car->features()->sync($this->faker->randomElements($features->all(), $this->faker->numberBetween(4, 8)));
                 }
             }
         }
@@ -232,7 +232,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($this->faker->randomElements(Car::orderBy('id')->get()->all(), 12) as $i => $car) {
             $start  = now()->addDays(($i - 4) * 4)->startOfDay();
-            $end    = $start->copy()->addDays(mt_rand(1, 5));
+            $end    = $start->copy()->addDays($this->faker->numberBetween(1, 5));
             $status = match (true) {
                 $end->isPast()   => 'completed',
                 $start->isPast() => 'active',
@@ -248,8 +248,8 @@ class DatabaseSeeder extends Seeder
             ]);
 
             $rental->applyInsurance($this->faker->randomElement($insurances->all()));
-            foreach ($this->faker->randomElements($extras->all(), mt_rand(1, 2)) as $extra) {
-                $rental->addExtra($extra, mt_rand(1, $extra->max_quantity));
+            foreach ($this->faker->randomElements($extras->all(), $this->faker->numberBetween(1, 2)) as $extra) {
+                $rental->addExtra($extra, $this->faker->numberBetween(1, $extra->max_quantity));
             }
 
             $rental->update([
