@@ -6,24 +6,25 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\WorkOrder\StoreWorkOrderRequest;
 use App\Http\Requests\WorkOrder\UpdateWorkOrderRequest;
 use App\Models\Car;
-use App\Models\User;
 use App\Models\WorkOrder;
+use App\Services\WorkOrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 // Órdenes de trabajo de taller. El admin ve todas; gerente y mecánico, las de los coches de su sucursal.
+// Quién puede hacer cada cosa → WorkOrderPolicy. Qué pasa en cada paso → WorkOrderService.
 class WorkOrderController extends Controller
 {
+    public function __construct(private WorkOrderService $workOrders) {}
+
     public function index(Request $request): View
     {
+        $this->authorize('viewAny', WorkOrder::class);
         $user = $request->user();
-        $this->ensureBranchAssigned($user);
 
-        $orders = WorkOrder::with(['car.maker', 'car.model', 'reporter', 'mechanic'])
-            ->when(!$user->isAdmin(), fn ($query) => $query->whereHas(
-                'car', fn ($cars) => $cars->atBranch($user->branch_id)
-            ))
+        $orders = WorkOrder::visibleTo($user)
+            ->with(['car.maker', 'car.model', 'reporter', 'mechanic'])
             ->latest()
             ->paginate(15);
 
@@ -37,43 +38,20 @@ class WorkOrderController extends Controller
 
     public function store(StoreWorkOrderRequest $request): RedirectResponse
     {
-        $user = $request->user();
-        $this->ensureBranchAssigned($user);
-        $data = $request->validated();
-        $car = Car::findOrFail($data['car_id']);
-        $this->authorizeBranch($user, $car);
+        $car = Car::findOrFail($request->validated('car_id'));
+        $this->authorize('create', [WorkOrder::class, $car]);
 
-        WorkOrder::create($data + [
-            'start_date'     => $data['start_date'] ?? now()->toDateString(),
-            'reported_by_id' => $user->id,
-            'assigned_to_id' => $user->hasRole(User::MECHANIC) ? $user->id : null,
-            'status'         => 'open',
-        ]);
+        $this->workOrders->open($request->user(), $car, $request->validated());
 
         return back()->with('success', __('Work order created.'));
     }
 
     public function update(UpdateWorkOrderRequest $request, WorkOrder $workOrder): RedirectResponse
     {
-        $user = $request->user();
-        $this->ensureBranchAssigned($user);
-        $this->authorizeBranch($user, $workOrder->car);
-        $data = $request->validated();
+        $this->authorize('update', $workOrder);
 
-        $workOrder->update($data + [
-            'completed_at' => $data['status'] === 'completed' ? now() : null,
-        ]);
+        $this->workOrders->progress($workOrder, $request->user(), $request->validated());
 
         return back()->with('success', __('Work order updated.'));
-    }
-
-    private function ensureBranchAssigned(User $user): void
-    {
-        abort_unless($user->isAdmin() || $user->branch_id !== null, 403);
-    }
-
-    private function authorizeBranch(User $user, Car $car): void
-    {
-        abort_unless($user->isAdmin() || $user->worksAt($car->branch_id), 403);
     }
 }

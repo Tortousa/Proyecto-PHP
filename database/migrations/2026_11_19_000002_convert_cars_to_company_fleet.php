@@ -111,7 +111,7 @@ return new class extends Migration
 
             $branchId = DB::table('branches')->insertGetId([
                 'code'       => 'SUC' . str_pad((string) $cityId, 3, '0', STR_PAD_LEFT),
-                'name'       => 'DriveGo ' . ($city->name ?? $cityId),
+                'name'       => 'Segunda Marcha ' . ($city->name ?? $cityId),
                 'city_id'    => $cityId,
                 'address'    => $sample->address ?? 'Sin dirección',
                 'phone'      => $sample->phone ?? '000000000',

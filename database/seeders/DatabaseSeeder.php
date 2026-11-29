@@ -21,7 +21,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-// Datos de ejemplo de DriveGo: sucursales en España, flota de turismos, SUV, furgonetas y motos,
+// Datos de ejemplo de Segunda Marcha: sucursales en España, flota de turismos, SUV, furgonetas y motos,
 // personal por sucursal, clientes, catálogo de extras y seguros, y algunas reservas.
 class DatabaseSeeder extends Seeder
 {
@@ -50,18 +50,18 @@ class DatabaseSeeder extends Seeder
     private const BRANCHES = [
         'Valencia' => [
             'Valencia' => [
-                ['VLC01', 'DriveGo Valencia Centro', 'Calle de Colón 20', '963000101'],
-                ['VLC02', 'DriveGo Aeropuerto de Valencia', 'Carretera del Aeropuerto s/n, Manises', '963000102'],
+                ['VLC01', 'Segunda Marcha Valencia Centro', 'Calle de Colón 20', '963000101'],
+                ['VLC02', 'Segunda Marcha Aeropuerto de Valencia', 'Carretera del Aeropuerto s/n, Manises', '963000102'],
             ],
         ],
         'Alicante' => [
-            'Alicante' => [['ALC01', 'DriveGo Alicante Estación', 'Avenida de Salamanca 2', '965000201']],
+            'Alicante' => [['ALC01', 'Segunda Marcha Alicante Estación', 'Avenida de Salamanca 2', '965000201']],
         ],
         'Madrid' => [
-            'Madrid' => [['MAD01', 'DriveGo Madrid Atocha', 'Plaza del Emperador Carlos V 5', '910000301']],
+            'Madrid' => [['MAD01', 'Segunda Marcha Madrid Atocha', 'Plaza del Emperador Carlos V 5', '910000301']],
         ],
         'Barcelona' => [
-            'Barcelona' => [['BCN01', 'DriveGo Barcelona Sants', 'Plaça dels Països Catalans 1', '930000401']],
+            'Barcelona' => [['BCN01', 'Segunda Marcha Barcelona Sants', 'Plaça dels Països Catalans 1', '930000401']],
         ],
     ];
 
@@ -154,7 +154,7 @@ class DatabaseSeeder extends Seeder
                         'city_id' => $city->id,
                         'address' => $address,
                         'phone'   => $phone,
-                        'email'   => strtolower($code) . '@drivego.test',
+                        'email'   => strtolower($code) . '@segundamarcha.test',
                     ]));
                 }
             }
@@ -170,7 +170,7 @@ class DatabaseSeeder extends Seeder
         // Cuentas fijas para probar cada rol (contraseña: password)
         $main = $branches->first();
         $fixed = [
-            ['admin@example.com', 'Admin DriveGo', User::ADMIN, null],
+            ['admin@example.com', 'Admin Segunda Marcha', User::ADMIN, null],
             ['test@example.com', 'Cliente de prueba', User::CUSTOMER, null],
             ['gerente@example.com', 'Gerente Valencia', User::MANAGER, $main->id],
             ['agente@example.com', 'Agente Valencia', User::AGENT, $main->id],

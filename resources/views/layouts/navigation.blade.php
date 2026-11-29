@@ -1,4 +1,4 @@
-﻿<nav x-data="{ open: false }" class="bg-gray-900 border-b border-gray-800/80 sticky top-0 z-50">
+<nav x-data="{ open: false }" class="bg-gray-900 border-b border-gray-800/80 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-15 py-3">
 
@@ -31,14 +31,15 @@
                               {{ request()->routeIs('rentals.*') ? 'nav-link-active' : 'nav-link-idle' }}">
                         {{ __('Rentals') }}
                     </a>
-                    @if(Auth::user()->hasAnyRole('admin', 'gerente_sucursal', 'mecanico_taller'))
+                    {{-- Cada enlace solo aparece si la policy deja entrar (mismas reglas que el servidor) --}}
+                    @can('viewAny', \App\Models\WorkOrder::class)
                         <a href="{{ route('work-orders.index') }}"
                            class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
                                   {{ request()->routeIs('work-orders.*') ? 'nav-link-active' : 'nav-link-idle' }}">
                             Taller
                         </a>
-                    @endif
-                    @if(Auth::user()->hasRole('gerente_sucursal'))
+                    @endcan
+                    @if(Auth::user()->branch && Auth::user()->can('manageStaff', Auth::user()->branch))
                         <a href="{{ route('office.staff.index') }}"
                            class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
                                   {{ request()->routeIs('office.staff.*') ? 'nav-link-active' : 'nav-link-idle' }}">
@@ -47,7 +48,7 @@
                     @endif
                     @endauth
                     @auth
-                    @if(Auth::user()->hasRole('admin'))
+                    @can('viewAny', \App\Models\User::class)
                         <a href="{{ route('admin.users.index') }}"
                            class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
                                   {{ request()->routeIs('admin.*') ? 'nav-link-active' : 'nav-link-idle' }}">
@@ -56,7 +57,7 @@
                                 {{ __('Admin') }}
                             </span>
                         </a>
-                    @endif
+                    @endcan
                     @endauth
                 </div>
             </div>
@@ -171,12 +172,31 @@
                 {{ __('Fleet') }}
             </a>
             @endcan
-            @if(Auth::user()->hasRole('admin'))
+            <a href="{{ route('rentals.index') }}"
+               class="block px-3 py-2.5 rounded-lg text-sm font-medium
+                      {{ request()->routeIs('rentals.*') ? 'bg-gray-700 text-yellow-400' : 'text-gray-300 hover:text-white hover:bg-gray-700' }}">
+                {{ __('Rentals') }}
+            </a>
+            @can('viewAny', \App\Models\WorkOrder::class)
+                <a href="{{ route('work-orders.index') }}"
+                   class="block px-3 py-2.5 rounded-lg text-sm font-medium
+                          {{ request()->routeIs('work-orders.*') ? 'bg-gray-700 text-yellow-400' : 'text-gray-300 hover:text-white hover:bg-gray-700' }}">
+                    Taller
+                </a>
+            @endcan
+            @if(Auth::user()->branch && Auth::user()->can('manageStaff', Auth::user()->branch))
+                <a href="{{ route('office.staff.index') }}"
+                   class="block px-3 py-2.5 rounded-lg text-sm font-medium
+                          {{ request()->routeIs('office.staff.*') ? 'bg-gray-700 text-yellow-400' : 'text-gray-300 hover:text-white hover:bg-gray-700' }}">
+                    Personal
+                </a>
+            @endif
+            @can('viewAny', \App\Models\User::class)
                 <a href="{{ route('admin.users.index') }}"
                    class="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">
                     {{ __('Admin') }}
                 </a>
-            @endif
+            @endcan
         </div>
         <div class="px-4 py-3 border-t border-gray-700 space-y-1">
             <div class="px-3 py-2">

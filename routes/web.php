@@ -1,6 +1,6 @@
 <?php
 
-// Rutas web de DriveGo (alquiler de vehículos con sucursales).
+// Rutas web de Segunda Marcha (alquiler de vehículos con sucursales).
 // Ordenadas por zona: pública → privada común → personal de sucursal → administración.
 // Cada ruta apunta a un controlador; la autorización fina está en policies y controladores.
 // Las rutas de autenticación (login, registro, contraseñas, verificación) están en routes/auth.php.

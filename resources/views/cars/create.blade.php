@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Nuevo vehículo — DriveGo')
+@section('title', 'Nuevo vehículo — Segunda Marcha')
 
 @section('header')
     <div class="flex items-center justify-between">

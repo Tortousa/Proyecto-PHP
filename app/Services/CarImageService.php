@@ -63,7 +63,7 @@ class CarImageService
 
         // Franja inferior con la marca de la empresa
         imagefilledrectangle($image, 0, $height - 70, $width, $height, $yellow);
-        $this->drawText($image, 'DriveGo', $height - 55, 3, imagecolorallocate($image, 17, 24, 39));
+        $this->drawText($image, 'Segunda Marcha', $height - 55, 3, imagecolorallocate($image, 17, 24, 39));
 
         $title = strtoupper($this->ascii(trim(($car->maker->name ?? '') . ' ' . ($car->model->name ?? ''))));
         $this->drawText($image, $title, 220, $this->fitScale($title, $width - 80, 6), $white);

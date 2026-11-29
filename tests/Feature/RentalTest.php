@@ -90,7 +90,8 @@ test('no se puede reservar un vehículo fuera de catálogo ni siendo empleado', 
     $dates  = ['start_date' => now()->addDay()->toDateString(), 'end_date' => now()->addDays(2)->toDateString()];
 
     $this->actingAs($this->customer)->post(route('rentals.store', $hidden), $dates)->assertSessionHasErrors('car');
-    $this->actingAs(User::factory()->agent()->create())->post(route('rentals.store', $this->car), $dates)->assertSessionHasErrors('car');
+    // Reservar es cosa de clientes: para un empleado es un permiso (RentalPolicy::create), no un error de datos
+    $this->actingAs(User::factory()->agent()->create())->post(route('rentals.store', $this->car), $dates)->assertForbidden();
 
     expect(Rental::count())->toBe(0);
 });

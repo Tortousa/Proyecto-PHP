@@ -28,7 +28,7 @@
     </table>
 
     <p style="margin-top: 32px; color: #888; font-size: 13px;">
-        Recibes este email porque gestionas esta sucursal de DriveGo.
+        Recibes este email porque gestionas esta sucursal de Segunda Marcha.
     </p>
 
 </body>

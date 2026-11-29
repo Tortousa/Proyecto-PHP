@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-// Sucursales de DriveGo: punto físico de recogida/devolución con horario y personal propio.
+// Sucursales de Segunda Marcha: punto físico de recogida/devolución con horario y personal propio.
 // Sustituye al uso de City como "sucursal": una ciudad puede tener varias sucursales.
 return new class extends Migration
 {

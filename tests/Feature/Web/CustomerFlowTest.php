@@ -16,12 +16,12 @@ beforeEach(function () {
 
     $this->branch   = Branch::factory()->create();
     $this->car      = Car::factory()->published()->create(['branch_id' => $this->branch->id, 'daily_rate' => 40]);
-    $this->customer = User::factory()->create(['email' => 'cliente@drivego.test', 'password' => Hash::make('password')]);
+    $this->customer = User::factory()->create(['email' => 'cliente@segundamarcha.test', 'password' => Hash::make('password')]);
 });
 
 test('un cliente se autentica, reserva con un formulario validado y solo ve su zona', function () {
     // 1. Autenticación
-    $this->post(route('login'), ['email' => 'cliente@drivego.test', 'password' => 'password'])
+    $this->post(route('login'), ['email' => 'cliente@segundamarcha.test', 'password' => 'password'])
         ->assertRedirect(route('dashboard'));
     $this->assertAuthenticatedAs($this->customer);
 

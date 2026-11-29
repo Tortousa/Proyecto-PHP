@@ -34,7 +34,9 @@
                     </span>
                 </div>
 
-                @if(auth()->user()->hasAnyRole('admin', 'gerente_sucursal', 'agente_entrega') && $rental->status === 'requested')
+                {{-- Los botones salen según RentalPolicy (rol + sucursal) y el estado de la reserva --}}
+                @php($canManage = auth()->user()->can('manage', $rental))
+                @if($canManage && $rental->status === 'requested')
                     <div class="flex gap-2 border-t border-gray-100 pt-4">
                         @foreach(['confirmed' => 'Confirmar', 'rejected' => 'Rechazar'] as $status => $label)
                             <form action="{{ route('rentals.decision', $rental) }}" method="POST">
@@ -44,7 +46,7 @@
                             </form>
                         @endforeach
                     </div>
-                @elseif(auth()->user()->hasAnyRole('admin', 'gerente_sucursal', 'agente_entrega') && $rental->status === 'confirmed')
+                @elseif($canManage && $rental->status === 'confirmed')
                     {{-- Entrega: ids con el número de reserva porque hay un formulario por cada una --}}
                     <form action="{{ route('rentals.handover', $rental) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end border-t border-gray-100 pt-4">
                         @csrf @method('PATCH')
@@ -53,7 +55,7 @@
                         <x-form-input name="start_mileage" :id="'handover_km_' . $rental->id" label="Km de entrega" type="number" :required="true" min="0" :value="$rental->car->mileage" />
                         <button class="btn-primary px-4 py-2 text-sm font-semibold">Entregar</button>
                     </form>
-                @elseif(auth()->user()->hasAnyRole('admin', 'gerente_sucursal', 'agente_entrega') && $rental->status === 'active')
+                @elseif($canManage && $rental->status === 'active')
                     <form action="{{ route('rentals.return', $rental) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end border-t border-gray-100 pt-4">
                         @csrf @method('PATCH')
                         <x-form-input name="customer_signature" :id="'return_customer_' . $rental->id" label="Firma del cliente" :required="true" maxlength="255" placeholder="Nombre y firma del cliente" />
@@ -61,7 +63,7 @@
                         <x-form-input name="end_mileage" :id="'return_km_' . $rental->id" label="Km de devolución" type="number" :required="true" :min="$rental->start_mileage" />
                         <button class="btn-primary px-4 py-2 text-sm font-semibold">Registrar devolución</button>
                     </form>
-                @elseif($rental->customer_id === auth()->id() && $rental->status === 'requested')
+                @elseif(auth()->user()->can('cancel', $rental) && $rental->status === 'requested')
                     <form action="{{ route('rentals.cancel', $rental) }}" method="POST" class="border-t border-gray-100 pt-4">
                         @csrf @method('PATCH')
                         <button class="text-sm font-semibold text-red-700 hover:text-red-900">Cancelar solicitud</button>

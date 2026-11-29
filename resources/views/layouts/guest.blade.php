@@ -39,15 +39,15 @@
         {{-- Center --}}
         <div class="relative">
             <h2 class="text-4xl xl:text-5xl font-black text-white leading-tight tracking-tight text-balance">
-                El marketplace de coches más<br>
-                <span class="text-gradient-yellow">inteligente.</span>
+                {{ __('Rent your next vehicle') }}<br>
+                <span class="text-gradient-yellow">{{ __('without hassle.') }}</span>
             </h2>
             <p class="text-gray-400 mt-5 text-lg leading-relaxed max-w-sm">
-                Miles de vehículos verificados. Sin comisiones. Gratis para publicar.
+                {{ __('Vehicles ready at our branches. Fixed price and refundable deposit.') }}
             </p>
 
             <div class="flex flex-col gap-3 mt-8">
-                @foreach(['Sin comisiones ocultas', '100% gratuito para publicar', 'Anuncios visibles al instante'] as $feat)
+                @foreach([__('Price fixed when you book'), __('Refundable deposit'), __('Branches in several cities')] as $feat)
                 <div class="flex items-center gap-3 text-gray-400 text-sm">
                     <div class="w-5 h-5 rounded-full bg-yellow-400 flex items-center justify-center shrink-0">
                         <svg class="h-3 w-3 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">

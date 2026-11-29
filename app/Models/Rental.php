@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -120,6 +121,45 @@ class Rental extends Model
     public function invoice(): HasOne
     {
         return $this->hasOne(Invoice::class);
+    }
+
+    // =====================
+    // Scopes
+    // =====================
+
+    // Reservas que ocupan el vehículo en algún día del intervalo [start, end] (ambos incluidos).
+    // Solo cuentan los estados que bloquean el coche (solicitada, confirmada, en curso).
+    public function scopeOverlapping(Builder $query, $start, $end): Builder
+    {
+        return $query->whereIn('status', self::BLOCKING_STATUSES)
+            ->whereDate('start_date', '<=', $end)
+            ->whereDate('end_date', '>=', $start);
+    }
+
+    // Reservas que puede ver cada usuario:
+    // - admin: todas.
+    // - gerente y agente: las que se recogen o se devuelven en su sucursal.
+    // - cliente (y cualquier otro rol): solo las suyas.
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->isAdmin()) {
+            return $query;
+        }
+
+        if ($user->hasAnyRole(User::MANAGER, User::AGENT)) {
+            return $query->where(fn (Builder $q) => $q
+                ->where('pickup_branch_id', $user->branch_id)
+                ->orWhere('return_branch_id', $user->branch_id));
+        }
+
+        return $query->where('customer_id', $user->id);
+    }
+
+    // ¿Se recoge o se devuelve en esa sucursal? (lo usa RentalPolicy)
+    public function involvesBranch(?int $branchId): bool
+    {
+        return $branchId !== null
+            && ($this->pickup_branch_id === $branchId || $this->return_branch_id === $branchId);
     }
 
     // =====================

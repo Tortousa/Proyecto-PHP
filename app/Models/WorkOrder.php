@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -55,5 +56,34 @@ class WorkOrder extends Model
     public function mechanic(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to_id');
+    }
+
+    // =====================
+    // Scopes
+    // =====================
+
+    // Órdenes abiertas o en curso: el coche está (o estará) en el taller
+    public function scopeBlocking(Builder $query): Builder
+    {
+        return $query->whereIn('status', self::BLOCKING_STATUSES);
+    }
+
+    // Órdenes que retienen el coche en algún día del intervalo [start, end].
+    // Sin fecha de inicio cuenta desde siempre y sin fecha de fin, hasta que se cierre la orden.
+    public function scopeBlockingBetween(Builder $query, $start, $end): Builder
+    {
+        return $query->blocking()
+            ->where(fn (Builder $q) => $q->whereNull('start_date')->orWhereDate('start_date', '<=', $end))
+            ->where(fn (Builder $q) => $q->whereNull('end_date')->orWhereDate('end_date', '>=', $start));
+    }
+
+    // Órdenes que puede ver cada usuario: el admin todas; el personal, las de los coches de su sucursal
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->isAdmin()) {
+            return $query;
+        }
+
+        return $query->whereHas('car', fn (Builder $cars) => $cars->atBranch($user->branch_id ?? 0));
     }
 }

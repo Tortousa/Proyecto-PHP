@@ -16,7 +16,7 @@ class BranchFactory extends Factory
     {
         return [
             'code'      => 'SUC' . $this->faker->unique()->numerify('###'),
-            'name'      => 'DriveGo ' . $this->faker->city(),
+            'name'      => 'Segunda Marcha ' . $this->faker->city(),
             'city_id'   => fn () => City::inRandomOrder()->value('id')
                 ?? City::factory()->create(['state_id' => State::factory()->create()->id])->id,
             'address'   => $this->faker->streetAddress(),

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
@@ -37,7 +37,7 @@
                 </td>
                 <td class="header-text">
                     <div class="brand">Segunda Marcha</div>
-                    <div class="tagline">Compra y vende tu coche</div>
+                    <div class="tagline">{{ __('Vehicle rental') }}</div>
                 </td>
             </tr>
         </table>

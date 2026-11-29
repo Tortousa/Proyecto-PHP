@@ -44,6 +44,15 @@ class CarController extends Controller
             $query->inState($request->input('state'));
         }
 
+        // Solo coches libres en esas fechas (sin reservas ni taller). Si viene una fecha, vienen las dos.
+        if ($request->hasAny(['start_date', 'end_date'])) {
+            $dates = $request->validate([
+                'start_date' => ['required', 'date'],
+                'end_date'   => ['required', 'date', 'after_or_equal:start_date'],
+            ]);
+            $query->availableBetween($dates['start_date'], $dates['end_date']);
+        }
+
         $cars = $query->with(['maker', 'model', 'carType', 'branch.city', 'primaryImage'])
             ->latest()
             ->paginate(15);

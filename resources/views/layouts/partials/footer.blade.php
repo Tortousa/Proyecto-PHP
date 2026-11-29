@@ -13,14 +13,16 @@
                     </span>
                 </a>
                 <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
-                    {{ __('The most complete used car marketplace. Buy and sell with confidence.') }}
+                    {{ __('Car, van and motorbike rental at our branches.') }}
                 </p>
-                <div class="flex gap-3 mt-5">
-                    <a href="{{ route('register') }}"
-                       class="btn-primary-sm text-sm font-bold">
-                        {{ __('Post for free') }}
-                    </a>
-                </div>
+                @guest
+                    <div class="flex gap-3 mt-5">
+                        <a href="{{ route('register') }}"
+                           class="btn-primary-sm text-sm font-bold">
+                            {{ __('Create free account') }}
+                        </a>
+                    </div>
+                @endguest
             </div>
 
             {{-- Links --}}
@@ -54,15 +56,15 @@
                 <ul class="space-y-3">
                     <li class="flex items-center gap-2 text-sm text-gray-400">
                         <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
-                        {{ __('100% free to post') }}
+                        {{ __('Price fixed when you book') }}
                     </li>
                     <li class="flex items-center gap-2 text-sm text-gray-400">
                         <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
-                        {{ __('Available 24/7') }}
+                        {{ __('Refundable deposit') }}
                     </li>
                     <li class="flex items-center gap-2 text-sm text-gray-400">
                         <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
-                        {{ __('No commissions') }}
+                        {{ __('Free cancellation while pending') }}
                     </li>
                 </ul>
             </div>

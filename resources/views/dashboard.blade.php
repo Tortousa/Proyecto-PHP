@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Panel — Segunda Marcha')
+@section('title', __('Dashboard') . ' — Segunda Marcha')
 
 @section('header')
 <div class="flex items-center justify-between gap-4">
@@ -9,15 +9,15 @@
         <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
             {{ explode(' ', Auth::user()->name)[0] }}<span class="text-yellow-400">.</span>
         </h1>
-        <p class="text-gray-400 text-sm mt-0.5">{{ __('Cars available in the marketplace') }}</p>
+        <p class="text-gray-400 text-sm mt-0.5">{{ __('Vehicles available to rent') }}</p>
     </div>
+    {{-- Cada botón solo aparece si la policy deja usarlo (mismas reglas que comprueba el servidor) --}}
     <div class="flex gap-2">
-        <a href="{{ route('cars.index') }}" class="btn-secondary-sm font-semibold text-xs">
-            {{ __('My Cars') }}
-        </a>
-        <a href="{{ route('cars.create') }}" class="btn-primary-sm font-bold text-xs">
-            {{ __('+ Publish car') }}
-        </a>
+        @can('create', \App\Models\Car::class)
+            <a href="{{ route('cars.create') }}" class="btn-primary-sm font-bold text-xs">
+                {{ __('+ Add vehicle') }}
+            </a>
+        @endcan
     </div>
 </div>
 @endsection
@@ -37,11 +37,13 @@
             </svg>
         </div>
         <p class="text-xl font-bold text-gray-700">{{ __('No cars available') }}</p>
-        <p class="text-gray-400 text-sm mt-1">{{ __('Be the first to publish a listing') }}</p>
-        <a href="{{ route('cars.create') }}"
-           class="mt-5 inline-flex btn-primary-sm font-bold">
-            {{ __('Publish my first car') }}
-        </a>
+        <p class="text-gray-400 text-sm mt-1">{{ __('Check back soon or try other filters.') }}</p>
+        @can('create', \App\Models\Car::class)
+            <a href="{{ route('cars.create') }}"
+               class="mt-5 inline-flex btn-primary-sm font-bold">
+                {{ __('Add to fleet') }}
+            </a>
+        @endcan
     </div>
 @else
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

@@ -9,7 +9,7 @@
 
     <p>Tu cuenta en <strong>{{ config('app.name') }}</strong> ha sido creada correctamente.</p>
 
-    <p>Ya puedes publicar tus coches y guardar tus favoritos.</p>
+    <p>Ya puedes reservar vehículos en nuestras sucursales y guardar tus favoritos.</p>
 
     <p style="margin-top: 32px; color: #888; font-size: 13px;">
         Si no has sido tú quien se ha registrado, ignora este mensaje.

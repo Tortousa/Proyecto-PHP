@@ -15,11 +15,11 @@
             <td style="padding: 8px; border: 1px solid #ddd;">{{ $total }}</td>
         </tr>
         <tr>
-            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Publicados</td>
+            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">En el catálogo</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ $published }}</td>
         </tr>
         <tr>
-            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Borradores</td>
+            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Fuera del catálogo</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ $drafts }}</td>
         </tr>
         <tr>
@@ -33,7 +33,7 @@
     </table>
 
     <p style="margin-top: 32px; color: #888; font-size: 13px;">
-        Este informe se genera automáticamente cada vez que se publica un coche.
+        Este informe se genera automáticamente cada día a las 08:00.
     </p>
 
 </body>

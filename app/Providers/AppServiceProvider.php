@@ -7,11 +7,17 @@ use App\Events\UserRegistered;
 use App\Listeners\NotifyCarPublished;
 use App\Listeners\SendEmailVerification;
 use App\Listeners\SendWelcomeMail;
+use App\Models\Branch;
 use App\Models\Car;
 use App\Models\FuelType;
+use App\Models\Rental;
 use App\Models\User;
+use App\Models\WorkOrder;
+use App\Policies\BranchPolicy;
 use App\Policies\CarPolicy;
+use App\Policies\RentalPolicy;
 use App\Policies\UserPolicy;
+use App\Policies\WorkOrderPolicy;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
@@ -31,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
         // Registramos las políticas de acceso
         Gate::policy(Car::class, CarPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Rental::class, RentalPolicy::class);
+        Gate::policy(WorkOrder::class, WorkOrderPolicy::class);
+        Gate::policy(Branch::class, BranchPolicy::class);
 
         // Inyecta $fuelTypes automáticamente solo en el componente de filtros
         View::composer('components.car-filters', function ($view) {

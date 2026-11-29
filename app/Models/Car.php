@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-// Vehículo de la flota de DriveGo. Pertenece a una sucursal (no a un usuario).
+// Vehículo de la flota de Segunda Marcha. Pertenece a una sucursal (no a un usuario).
 // published_at indica que el vehículo está visible en el catálogo público (null = fuera de catálogo).
 class Car extends Model
 {
@@ -147,5 +147,14 @@ class Car extends Model
     public function scopePriceBetween(Builder $query, $minPrice, $maxPrice): Builder
     {
         return $query->whereBetween('daily_rate', [$minPrice, $maxPrice]);
+    }
+
+    // Libres en todo el intervalo [start, end]: sin reservas que bloqueen esas fechas
+    // y sin órdenes de taller abiertas que retengan el coche (relaciones 1:N con subconsultas).
+    public function scopeAvailableBetween(Builder $query, $start, $end): Builder
+    {
+        return $query
+            ->whereDoesntHave('rentals', fn (Builder $q) => $q->overlapping($start, $end))
+            ->whereDoesntHave('workOrders', fn (Builder $q) => $q->blockingBetween($start, $end));
     }
 }

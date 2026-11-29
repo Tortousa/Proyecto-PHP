@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Configuración — Segunda Marcha')
+@section('title', __('Settings') . ' — Segunda Marcha')
 
 @section('header')
     <div>
@@ -25,7 +25,7 @@
 
         <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
             <h2 class="text-base font-bold text-red-700 mb-1">Zona de peligro</h2>
-            <p class="text-sm text-red-500 mb-5">{{ __('This action is irreversible. All your data and listings will be deleted.') }}</p>
+            <p class="text-sm text-red-500 mb-5">{{ __('This action is irreversible. All your data, including your rentals, will be deleted.') }}</p>
             @include('profile.partials.delete-user-form')
         </div>
 

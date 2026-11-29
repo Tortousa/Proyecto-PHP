@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// Sucursal de DriveGo: tiene ciudad, horario, flota propia y personal asignado
+// Sucursal de Segunda Marcha: tiene ciudad, horario, flota propia y personal asignado
 // (gerente, agentes de entrega y mecánicos).
 class Branch extends Model
 {

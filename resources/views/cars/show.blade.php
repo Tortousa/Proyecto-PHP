@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', ($car->maker->name ?? '') . ' ' . ($car->model->name ?? '') . ' — DriveGo')
+@section('title', ($car->maker->name ?? '') . ' ' . ($car->model->name ?? '') . ' — Segunda Marcha')
 
 @section('header')
 <div class="flex items-center justify-between gap-4">
@@ -116,7 +116,7 @@
             <p class="text-xs text-gray-500 mt-1">{{ __('Deposit') }}: {{ number_format($car->deposit, 2, ',', '.') }} € · {{ __('refundable, not included in the price') }}</p>
 
             @auth
-                @if(auth()->user()->hasRole(\App\Models\User::CUSTOMER))
+                @can('create', \App\Models\Rental::class)
                     <form action="{{ route('rentals.store', $car) }}" method="POST" class="mt-4 space-y-3">
                         @csrf
                         <x-form-date name="start_date" :label="__('Pickup date')" :min="now()->toDateString()" :required="true" />
@@ -124,7 +124,7 @@
                         @error('car') <p class="text-red-600 text-xs">{{ $message }}</p> @enderror
                         <button type="submit" class="btn-primary w-full py-3 font-bold text-sm">{{ __('Request rental') }}</button>
                     </form>
-                @endif
+                @endcan
             @else
                 <a href="{{ route('login') }}" class="btn-primary w-full py-3 font-bold text-sm mt-4">{{ __('Log in to rent') }}</a>
             @endauth
