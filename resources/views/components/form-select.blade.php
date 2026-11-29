@@ -5,6 +5,8 @@
     'selected' => null,
     'displayField' => 'name',
     'required' => false,
+    // Campo del option que se expone como data-parent (selects dependientes, p. ej. modelo → marca)
+    'parentField' => null,
 ])
 
 <div class="space-y-1">
@@ -25,6 +27,7 @@
         @foreach($options as $option)
             <option
                 value="{{ $option->id }}"
+                @if($parentField) data-parent="{{ $option->{$parentField} }}" @endif
                 {{ old($name, $selected) == $option->id ? 'selected' : '' }}
             >
                 {{ is_object($option) ? $option->$displayField : $option[$displayField] }}

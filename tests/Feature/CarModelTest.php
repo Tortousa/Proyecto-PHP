@@ -106,3 +106,22 @@ test('CarImages url accessor devuelve la URL externa tal cual', function () {
 
     expect($image->url)->toBe('https://example.com/car.jpg');
 });
+
+test('CarImages placeholder apunta a la imagen generada y la ruta devuelve un JPEG', function () {
+    $image = $this->car->images()->create(['image_path' => \App\Services\CarImageService::PLACEHOLDER, 'position' => 9]);
+
+    expect($image->isPlaceholder())->toBeTrue()
+        ->and($image->url)->toBe(route('cars.placeholder', $this->car));
+
+    $response = $this->get(route('cars.placeholder', $this->car));
+    $response->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+    expect(substr($response->getContent(), 0, 3))->toBe("\xFF\xD8\xFF");
+});
+
+test('los archivos subidos al disco public se sirven en /storage sin storage:link', function () {
+    \Illuminate\Support\Facades\Storage::disk('public')->put('cars/servida.txt', 'hola');
+
+    $this->get('/storage/cars/servida.txt')->assertOk();
+
+    \Illuminate\Support\Facades\Storage::disk('public')->delete('cars/servida.txt');
+});

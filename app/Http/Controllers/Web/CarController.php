@@ -60,6 +60,15 @@ class CarController extends Controller
         return view('cars.show', compact('car'));
     }
 
+    // Imagen genérica (marca, modelo y tipo) para vehículos sin foto propia
+    public function placeholder(Car $car)
+    {
+        return response($this->imageService->render($car), 200, [
+            'Content-Type'  => 'image/jpeg',
+            'Cache-Control' => 'public, max-age=604800',
+        ]);
+    }
+
     public function store(StoreCarRequest $request)
     {
         $this->authorize('create', Car::class);
@@ -87,7 +96,7 @@ class CarController extends Controller
         $this->authorize('update', $car);
         $car->load('features');
 
-        return view('cars.edit', ['car' => $car] + $this->formData($request->user(), $car->maker_id));
+        return view('cars.edit', ['car' => $car] + $this->formData($request->user()));
     }
 
     public function update(UpdateCarRequest $request, Car $car)
@@ -128,11 +137,12 @@ class CarController extends Controller
         return $user->isAdmin() ? (int) $requested : $user->branch_id;
     }
 
-    private function formData(User $user, ?int $makerId = null): array
+    private function formData(User $user): array
     {
         return [
             'makers'    => Maker::orderBy('name')->get(),
-            'models'    => $makerId ? CarModel::where('maker_id', $makerId)->orderBy('name')->get() : CarModel::orderBy('name')->get(),
+            // Todos los modelos: el formulario los filtra por la marca elegida (select dependiente)
+            'models'    => CarModel::orderBy('name')->get(),
             'carTypes'  => CarType::orderBy('name')->get(),
             'fuelTypes' => FuelType::orderBy('name')->get(),
             'features'  => Feature::orderBy('category')->orderBy('name')->get(),

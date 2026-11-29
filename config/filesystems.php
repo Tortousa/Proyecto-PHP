@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // No se sirve por HTTP: compartiría la ruta /storage con el disco public
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
@@ -43,6 +44,10 @@ return [
             'root' => storage_path('app/public'),
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
+            // Laravel sirve /storage/{path} desde la propia app, sin depender de `storage:link`
+            // (los discos exFAT/FAT32 no admiten enlaces simbólicos). Con el enlace creado,
+            // el servidor web entrega el archivo estático antes de llegar a esta ruta.
+            'serve' => env('PUBLIC_DISK_SERVE', true),
             'throw' => false,
             'report' => false,
         ],

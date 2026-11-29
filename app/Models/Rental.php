@@ -74,9 +74,10 @@ class Rental extends Model
         ];
     }
 
+    // withTrashed: una reserva histórica conserva su vehículo aunque se haya dado de baja de la flota
     public function car(): BelongsTo
     {
-        return $this->belongsTo(Car::class);
+        return $this->belongsTo(Car::class)->withTrashed();
     }
 
     public function customer(): BelongsTo

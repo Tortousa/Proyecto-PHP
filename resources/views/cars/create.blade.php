@@ -36,7 +36,7 @@
                     <h2 class="text-base font-bold text-gray-900 mb-4">Datos del vehículo</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <x-form-select name="maker_id" label="Marca" :options="$makers" :selected="old('maker_id')" />
-                        <x-form-select name="model_id" label="Modelo" :options="$models" :selected="old('model_id')" />
+                        <x-form-select name="model_id" label="Modelo" :options="$models" :selected="old('model_id')" parent-field="maker_id" data-depends-on="maker_id" />
                         <x-form-select name="car_type_id" label="Tipo de vehículo" :options="$carTypes" :selected="old('car_type_id')" />
                         <x-form-select name="fuel_type_id" label="Combustible" :options="$fuelTypes" :selected="old('fuel_type_id')" />
                         <x-form-input name="year" label="Año" type="number" :value="old('year', 2024)" />

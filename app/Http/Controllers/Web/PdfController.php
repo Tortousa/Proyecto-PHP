@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Car;
+use App\Services\CarImageService;
 use App\Services\PdfService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -24,9 +25,11 @@ class PdfController extends Controller
         if ($car->primaryImage) {
             $path = $car->primaryImage->image_path;
             try {
-                $bytes = str_starts_with($path, 'http')
-                    ? file_get_contents($path)
-                    : Storage::get($path);
+                $bytes = match (true) {
+                    $car->primaryImage->isPlaceholder() => app(CarImageService::class)->render($car),
+                    str_starts_with($path, 'http')      => file_get_contents($path),
+                    default                             => Storage::disk('public')->get($path) ?? Storage::get($path),
+                };
                 if ($bytes) {
                     $imagenBase64 = 'data:image/jpeg;base64,' . base64_encode($bytes);
                 }

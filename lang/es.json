@@ -193,5 +193,6 @@
     "Administrador": "Administrador",
     "Gerente de sucursal": "Gerente de sucursal",
     "Agente de entrega": "Agente de entrega",
-    "Mecánico / Taller": "Mecánico / Taller"
+    "Mecánico / Taller": "Mecánico / Taller",
+    "The selected model does not belong to the selected make.": "El modelo elegido no pertenece a la marca seleccionada."
 }

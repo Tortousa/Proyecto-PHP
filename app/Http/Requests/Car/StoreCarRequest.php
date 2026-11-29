@@ -37,6 +37,13 @@ class StoreCarRequest extends FormRequest
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'model_id.exists' => __('The selected model does not belong to the selected make.'),
+        ];
+    }
+
     protected function prepareForValidation(): void
     {
         if ($this->filled('plate')) {

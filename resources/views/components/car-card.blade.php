@@ -64,18 +64,22 @@
 
     @if($manage)
         <div class="px-4 pb-4 flex gap-2">
-            <a href="{{ route('cars.edit', $car) }}"
-               class="flex-1 btn-secondary-sm text-xs font-semibold text-center justify-center">
-                Editar
-            </a>
-            <form action="{{ route('cars.destroy', $car) }}" method="POST" class="flex-1">
-                @csrf @method('DELETE')
-                <button type="submit"
-                        onclick="return confirm('{{ __('¿Seguro que deseas eliminar este coche?') }}')"
-                        class="w-full btn-danger text-xs font-semibold">
-                    Borrar
-                </button>
-            </form>
+            @can('update', $car)
+                <a href="{{ route('cars.edit', $car) }}"
+                   class="flex-1 btn-secondary-sm text-xs font-semibold text-center justify-center">
+                    {{ __('Edit') }}
+                </a>
+            @endcan
+            @can('delete', $car)
+                <form action="{{ route('cars.destroy', $car) }}" method="POST" class="flex-1">
+                    @csrf @method('DELETE')
+                    <button type="submit"
+                            onclick="return confirm('{{ __('Remove this vehicle from the fleet?') }}')"
+                            class="w-full btn-danger text-xs font-semibold">
+                        {{ __('Remove from fleet') }}
+                    </button>
+                </form>
+            @endcan
         </div>
     @endif
 </article>

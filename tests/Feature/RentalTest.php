@@ -116,6 +116,23 @@ test('el cliente puede cancelar su solicitud pendiente pero no la de otro', func
         ->and($others->fresh()->status)->toBe('requested');
 });
 
+test('las reservas y órdenes de un vehículo dado de baja siguen mostrándose', function () {
+    $manager = User::factory()->manager()->create(['branch_id' => $this->branch->id]);
+    $rental  = Rental::factory()->create(['car_id' => $this->car->id]);
+    WorkOrder::factory()->create(['car_id' => $this->car->id]);
+    $this->car->delete();
+
+    expect($rental->fresh()->car)->not->toBeNull();
+
+    $this->actingAs($manager)->get(route('rentals.index'))
+        ->assertOk()
+        ->assertSee($this->car->model->name);
+
+    $this->actingAs(User::factory()->mechanic()->create(['branch_id' => $this->branch->id]))
+        ->get(route('work-orders.index'))
+        ->assertOk();
+});
+
 // ── GESTIÓN POR SUCURSAL ───────────────────────────────────────────────────────
 
 test('solo el personal autorizado de la sucursal gestiona solicitudes', function () {

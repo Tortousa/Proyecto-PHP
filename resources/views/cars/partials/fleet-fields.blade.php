@@ -36,3 +36,29 @@
     </div>
     @error('features') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
 </div>
+
+{{-- Select dependiente: el selector de modelo solo muestra los de la marca elegida --}}
+@once
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('select[data-depends-on]').forEach((child) => {
+            const parent = document.getElementById(child.dataset.dependsOn);
+            if (!parent) return;
+
+            const filter = () => {
+                child.disabled = parent.value === '';
+                child.querySelectorAll('option[data-parent]').forEach((option) => {
+                    const visible = option.dataset.parent === parent.value;
+                    option.hidden = !visible;
+                    option.disabled = !visible;
+                });
+                const selected = child.selectedOptions[0];
+                if (selected && selected.disabled) child.value = '';
+            };
+
+            parent.addEventListener('change', filter);
+            filter();
+        });
+    });
+</script>
+@endonce

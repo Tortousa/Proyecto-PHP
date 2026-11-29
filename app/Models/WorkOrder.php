@@ -41,9 +41,10 @@ class WorkOrder extends Model
         ];
     }
 
+    // withTrashed: el historial de taller conserva el vehículo aunque se haya dado de baja
     public function car(): BelongsTo
     {
-        return $this->belongsTo(Car::class);
+        return $this->belongsTo(Car::class)->withTrashed();
     }
 
     public function reporter(): BelongsTo

@@ -27,6 +27,7 @@ Route::get('lang/{locale}', [LocaleController::class, 'switch'])->name('lang.swi
 // Detalle y PDF de un coche — públicos para que cualquier visitante pueda verlos
 Route::get('/cars/{car}', [CarController::class, 'show'])->name('cars.show')->whereNumber('car');
 Route::get('/cars/{car}/pdf', [PdfController::class, 'carDetail'])->name('cars.pdf')->whereNumber('car');
+Route::get('/cars/{car}/placeholder.jpg', [CarController::class, 'placeholder'])->name('cars.placeholder')->whereNumber('car');
 
 // ═══════════════════════════════════════════════════════════════
 // AUTENTICADO + EMAIL VERIFICADO
