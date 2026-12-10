@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use App\Models\Car;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 // Componente Livewire — botón de favorito en tiempo real.
@@ -10,7 +10,11 @@ use Livewire\Component;
 // Si el usuario no está autenticado lo redirige al login.
 class FavouriteButton extends Component
 {
+    // #[Locked]: el navegador no puede cambiar de qué coche es el botón
+    #[Locked]
     public int $carId;
+
+    // Solo para pintar el botón; la decisión de añadir o quitar se toma con la BD (User::toggleFavourite)
     public bool $isFavourite = false;
 
     // mount() se ejecuta una vez al inicializar el componente
@@ -19,35 +23,25 @@ class FavouriteButton extends Component
     {
         $this->carId = $carId;
 
-        // Solo consultamos si hay sesión activa
         $this->isFavourite = auth()->check()
-            ? auth()->user()->favouriteCars()->where('car_id', $carId)->exists()
+            ? auth()->user()->favouriteCars()->whereKey($carId)->exists()
             : false;
     }
 
-
-    // Toggle: añade si no está en favoritos, quita si ya lo está
     public function toggle(): void
     {
         if (!auth()->check()) {
             $this->redirectRoute('login');
+
             return;
         }
 
-        $user = auth()->user();
+        $state = auth()->user()->toggleFavourite($this->carId);
 
-        if ($this->isFavourite) {
-            $user->favouriteCars()->detach($this->carId);
-        } else {
-            $user->favouriteCars()->attach($this->carId, [
-                'notes'    => null,
-                'added_at' => now(),
-            ]);
+        if ($state !== null) {
+            $this->isFavourite = $state;
+            $this->dispatch('favouriteToggled');
         }
-
-        $this->isFavourite = !$this->isFavourite;
-
-        $this->dispatch('favouriteToggled');
     }
 
     public function render()

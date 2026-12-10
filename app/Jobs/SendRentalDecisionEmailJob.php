@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\ReportsFailure;
 use App\Mail\RentalDecisionMail;
 use App\Models\Rental;
 use Illuminate\Bus\Queueable;
@@ -14,15 +15,17 @@ use Illuminate\Support\Facades\Mail;
 // Job en cola: comunica al cliente si su reserva se ha confirmado o rechazado.
 class SendRentalDecisionEmailJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public int $tries = 3;
-    public int $backoff = 60;
+    use Dispatchable, InteractsWithQueue, Queueable, ReportsFailure, SerializesModels;
 
     public function __construct(public Rental $rental) {}
 
     public function handle(): void
     {
         Mail::to($this->rental->customer)->send(new RentalDecisionMail($this->rental));
+    }
+
+    protected function failureContext(): string
+    {
+        return 'Respuesta a la solicitud (reserva #' . $this->rental->id . ') para ' . $this->rental->customer?->email;
     }
 }

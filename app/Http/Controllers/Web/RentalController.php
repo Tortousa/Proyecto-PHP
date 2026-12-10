@@ -23,7 +23,7 @@ class RentalController extends Controller
         $this->authorize('viewAny', Rental::class);
 
         $rentals = Rental::visibleTo($request->user())
-            ->with(['car.maker', 'car.model', 'customer', 'pickupBranch'])
+            ->with(['car.maker', 'car.model', 'customer', 'pickupBranch', 'invoice'])
             ->latest()
             ->paginate(15);
 

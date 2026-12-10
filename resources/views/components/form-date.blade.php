@@ -11,7 +11,13 @@
 @php
     $id = $id ?? $name;
     $hasError = ($errors ?? new \Illuminate\Support\ViewErrorBag)->getBag($bag)->has($name);
-    $current = old($name, $selected ? \Carbon\Carbon::parse($selected)->format('Y-m-d') : '');
+    // Si la fecha no es válida se muestra tal cual (la validación marcará el error) en vez de romper la página
+    try {
+        $formatted = $selected ? \Carbon\Carbon::parse($selected)->format('Y-m-d') : '';
+    } catch (\Throwable) {
+        $formatted = (string) $selected;
+    }
+    $current = old($name, $formatted);
 @endphp
 
 <div class="space-y-1">

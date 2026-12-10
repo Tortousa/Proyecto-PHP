@@ -135,6 +135,29 @@ class User extends Authenticatable implements MustVerifyEmail
             ->orderByPivot('added_at', 'desc');
     }
 
+    // Añade o quita un coche de favoritos y devuelve el estado final (true = es favorito).
+    // El estado se consulta en la base de datos, nunca se confía en el que envía el navegador
+    // (un componente Livewire puede recibir datos manipulados). Solo se puede añadir un coche
+    // que el usuario puede ver (CarPolicy / catálogo); quitarlo siempre se permite.
+    // Devuelve null si el coche no existe o no se puede añadir.
+    public function toggleFavourite(int $carId): ?bool
+    {
+        if ($this->favouriteCars()->whereKey($carId)->exists()) {
+            $this->favouriteCars()->detach($carId);
+
+            return false;
+        }
+
+        $car = Car::find($carId);
+        if (!$car || !$car->isVisibleTo($this)) {
+            return null;
+        }
+
+        $this->favouriteCars()->attach($carId, ['notes' => null, 'added_at' => now()]);
+
+        return true;
+    }
+
     public function rentals(): HasMany
     {
         return $this->hasMany(Rental::class, 'customer_id');

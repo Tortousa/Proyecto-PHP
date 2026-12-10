@@ -130,6 +130,15 @@ class Car extends Model
         return $this->published_at !== null && (bool) $this->branch?->is_active;
     }
 
+    // ¿Puede ver este usuario el detalle (ficha web, API y PDF)?
+    // Cualquiera, si el coche está en el catálogo; si no (sin publicar o de una sucursal inactiva),
+    // solo quien lo gestiona según CarPolicy::view (admin y personal de su sucursal).
+    // Para el resto se responde 404: no se revela que el coche existe.
+    public function isVisibleTo(?User $user): bool
+    {
+        return $this->isBookable() || ($user?->can('view', $this) ?? false);
+    }
+
     public function scopeAtBranch(Builder $query, Branch|int $branch): Builder
     {
         return $query->where('branch_id', $branch instanceof Branch ? $branch->id : $branch);

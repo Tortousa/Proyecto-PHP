@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\ReportsFailure;
 use App\Mail\CarPublishedMail;
 use App\Models\Car;
 use App\Models\User;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Mail;
 // También usa ShouldQueue para ejecutarse en cola y no bloquear la petición HTTP.
 class SendCarPublishedEmailJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, ReportsFailure, SerializesModels;
 
     public function __construct(public Car $car) {}
 
@@ -27,5 +28,10 @@ class SendCarPublishedEmailJob implements ShouldQueue
         if ($managers->isNotEmpty()) {
             Mail::to($managers)->send(new CarPublishedMail($this->car));
         }
+    }
+
+    protected function failureContext(): string
+    {
+        return 'Aviso de coche publicado (vehículo #' . $this->car->id . ') a los gerentes de su sucursal';
     }
 }

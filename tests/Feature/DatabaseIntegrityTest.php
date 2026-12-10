@@ -21,13 +21,23 @@ beforeEach(function () {
 
 // ── RESTRICCIONES CHECK ────────────────────────────────────────────────────────
 
+// Las restricciones CHECK las crea la migración 2026_11_29_000002 solo en MySQL/MariaDB y PostgreSQL:
+// SQLite no permite añadirlas a tablas ya creadas. Los tests se ejecutan con MySQL (phpunit.xml);
+// si alguien los lanza con SQLite estos 4 se omiten con el motivo, en vez de fallar.
+const SKIP_CHECK_REASON = 'SQLite no tiene las restricciones CHECK de la migración add_check_constraints';
+
+function checkConstraintsUnsupported(): bool
+{
+    return DB::getDriverName() === 'sqlite';
+}
+
 test('la BD rechaza una reserva con la devolución antes de la recogida', function () {
     $rental = Rental::factory()->create();
 
     expect(fn () => DB::table('rentals')->where('id', $rental->id)
         ->update(['end_date' => $rental->start_date->copy()->subDay()]))
         ->toThrow(QueryException::class);
-});
+})->skip(fn () => checkConstraintsUnsupported(), SKIP_CHECK_REASON);
 
 test('la BD rechaza importes negativos y tarifas a cero', function () {
     $rental = Rental::factory()->create();
@@ -36,7 +46,7 @@ test('la BD rechaza importes negativos y tarifas a cero', function () {
     expect(fn () => DB::table('rentals')->where('id', $rental->id)->update(['total_price' => -1]))->toThrow(QueryException::class)
         ->and(fn () => DB::table('rentals')->where('id', $rental->id)->update(['deposit_amount' => -50]))->toThrow(QueryException::class)
         ->and(fn () => DB::table('cars')->where('id', $car->id)->update(['daily_rate' => 0]))->toThrow(QueryException::class);
-});
+})->skip(fn () => checkConstraintsUnsupported(), SKIP_CHECK_REASON);
 
 test('la BD rechaza extras contratados con cantidad cero', function () {
     $rental = Rental::factory()->create();
@@ -46,14 +56,14 @@ test('la BD rechaza extras contratados con cantidad cero', function () {
         'rental_id' => $rental->id, 'extra_id' => $extra->id, 'quantity' => 0,
         'pricing_type' => 'per_day', 'unit_price' => 5, 'subtotal' => 0,
     ]))->toThrow(QueryException::class);
-});
+})->skip(fn () => checkConstraintsUnsupported(), SKIP_CHECK_REASON);
 
 test('la BD rechaza un kilometraje de devolución menor que el de entrega', function () {
     $rental = Rental::factory()->create(['start_mileage' => 1000]);
 
     expect(fn () => DB::table('rentals')->where('id', $rental->id)->update(['end_mileage' => 999]))
         ->toThrow(QueryException::class);
-});
+})->skip(fn () => checkConstraintsUnsupported(), SKIP_CHECK_REASON);
 
 // ── CLAVES ÚNICAS Y FORÁNEAS ───────────────────────────────────────────────────
 

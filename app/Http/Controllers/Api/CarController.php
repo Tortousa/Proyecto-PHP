@@ -62,8 +62,11 @@ class CarController extends Controller
         return CarSummaryResource::collection($cars)->response();
     }
 
-    public function show(Car $car): JsonResponse
+    public function show(Request $request, Car $car): JsonResponse
     {
+        // La ruta es pública: si viene un token de Sanctum, el personal puede ver sus coches fuera de catálogo
+        abort_unless($car->isVisibleTo($request->user('sanctum')), 404);
+
         // load() carga las relaciones para que CarResource pueda incluirlas en la respuesta
         $car->load(['maker', 'model', 'carType', 'fuelType', 'branch.city', 'features', 'primaryImage', 'images']);
 

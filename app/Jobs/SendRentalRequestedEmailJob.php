@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\ReportsFailure;
 use App\Mail\RentalRequestedMail;
 use App\Models\Rental;
 use App\Models\User;
@@ -15,10 +16,7 @@ use Illuminate\Support\Facades\Mail;
 // Job en cola: avisa al gerente y a los agentes de la sucursal de recogida de una nueva solicitud.
 class SendRentalRequestedEmailJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public int $tries = 3;
-    public int $backoff = 60; // segundos entre reintentos si el servidor de correo falla
+    use Dispatchable, InteractsWithQueue, Queueable, ReportsFailure, SerializesModels;
 
     public function __construct(public Rental $rental) {}
 
@@ -31,5 +29,10 @@ class SendRentalRequestedEmailJob implements ShouldQueue
         if ($staff->isNotEmpty()) {
             Mail::to($staff)->send(new RentalRequestedMail($this->rental));
         }
+    }
+
+    protected function failureContext(): string
+    {
+        return 'Aviso de nueva solicitud (reserva #' . $this->rental->id . ') al personal de la sucursal';
     }
 }

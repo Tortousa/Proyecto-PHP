@@ -63,6 +63,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/cars/{car}/rentals', [RentalController::class, 'store'])->name('rentals.store');
     Route::patch('/rentals/{rental}/cancel', [RentalController::class, 'cancel'])->name('rentals.cancel');
 
+    // PDFs de una reserva (cliente propio o personal que la gestiona; RentalPolicy::view)
+    // GET /rentals/{rental}/contract.pdf → contrato firmado en la entrega
+    // GET /rentals/{rental}/invoice.pdf  → factura tras la devolución
+    Route::get('/rentals/{rental}/contract.pdf', [PdfController::class, 'contract'])->name('rentals.contract.pdf');
+    Route::get('/rentals/{rental}/invoice.pdf', [PdfController::class, 'invoice'])->name('rentals.invoice.pdf');
+
+    // ── Informes (Livewire ReportsPanel + PDF; BranchPolicy::viewReports) ──
+    // GET /reports            → panel: admin todas las sucursales, gerente la suya
+    // GET /reports/branch.pdf → informe de actividad en PDF (?branch=&from=&to=)
+    Route::view('/reports', 'reports.index')->name('reports.index')
+        ->middleware('can:viewAnyReports,' . \App\Models\Branch::class);
+    Route::get('/reports/branch.pdf', [PdfController::class, 'branchReport'])->name('reports.branch.pdf');
+
     // ═══════════════════════════════════════════════════════════
     // 3. PERSONAL DE SUCURSAL
     // ═══════════════════════════════════════════════════════════
@@ -129,6 +142,10 @@ Route::middleware(['auth', 'verified', 'rol:admin'])->prefix('admin')->name('adm
 
     // Ejecuta al momento una tarea programada (stats | expire | reminders) con Artisan::call
     Route::post('/tools/{tool}', [AdminToolsController::class, 'run'])->name('tools.run');
+
+    // Envíos en cola que han fallado (tabla failed_jobs): reintentar o descartar
+    Route::post('/failed-jobs/{uuid}/retry', [AdminToolsController::class, 'retryFailed'])->name('failed-jobs.retry');
+    Route::delete('/failed-jobs/{uuid}', [AdminToolsController::class, 'forgetFailed'])->name('failed-jobs.forget');
 });
 
 require __DIR__.'/auth.php';

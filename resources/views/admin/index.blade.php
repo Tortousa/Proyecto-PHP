@@ -69,6 +69,43 @@
     @endif
 </div>
 
+{{-- Envíos en cola que agotaron sus reintentos (tabla failed_jobs) --}}
+<div class="card p-5 mb-7">
+    <div class="flex items-center justify-between">
+        <h2 class="font-bold text-gray-900">Envíos fallidos</h2>
+        <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $failedJobs->isEmpty() ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+            {{ $failedJobs->count() }}
+        </span>
+    </div>
+    @if($failedJobs->isEmpty())
+        <p class="text-sm text-gray-500 mt-2">No hay envíos fallidos.</p>
+    @else
+        <p class="text-xs text-gray-500 mt-0.5">Emails que no se pudieron enviar tras 3 intentos. Reintenta cuando el correo vuelva a funcionar.</p>
+        <div class="mt-4 divide-y divide-gray-100">
+            @foreach($failedJobs as $failed)
+                <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-gray-900">{{ $failed->job }}</p>
+                        <p class="text-xs text-red-700 truncate" title="{{ $failed->error }}">{{ $failed->error }}</p>
+                        <p class="text-xs text-gray-400">{{ $failed->failed_at->format('d/m/Y H:i') }}</p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <form action="{{ route('admin.failed-jobs.retry', $failed->uuid) }}" method="POST">
+                            @csrf
+                            <button class="btn-secondary-sm font-semibold text-xs">Reintentar</button>
+                        </form>
+                        <form action="{{ route('admin.failed-jobs.forget', $failed->uuid) }}" method="POST"
+                              onsubmit="return confirm('¿Descartar este envío? No se volverá a intentar.')">
+                            @csrf @method('DELETE')
+                            <button class="text-xs font-semibold text-red-600 hover:text-red-800 px-2">Descartar</button>
+                        </form>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @endif
+</div>
+
 {{-- Users table --}}
 <div class="card overflow-hidden">
     <livewire:admin-users />

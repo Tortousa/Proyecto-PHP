@@ -37,16 +37,13 @@ class CarSearch extends Component
             return;
         }
 
-        $user = auth()->user();
-
-        if (in_array($carId, $this->favouriteIds, true)) {
-            $user->favouriteCars()->detach($carId);
-        } else {
-            $user->favouriteCars()->attach($carId, ['notes' => null, 'added_at' => now()]);
+        // El estado real sale de la BD (no de $favouriteIds, que viene del navegador)
+        // y el coche se revalida: si no existe o no se puede ver, no se hace nada
+        if (auth()->user()->toggleFavourite($carId) !== null) {
+            $this->dispatch('favouriteToggled');
         }
 
         $this->loadFavourites();
-        $this->dispatch('favouriteToggled');
     }
 
     public function updatingSearch(): void   { $this->resetPage(); }

@@ -43,6 +43,23 @@ class PdfService
         return file_exists($path) ? 'data:image/png;base64,' . base64_encode(file_get_contents($path)) : null;
     }
 
+    // Respuesta de descarga para un PDF ya generado (bytes de output(), invoice() o contract())
+    public function downloadResponse(string $pdf, string $name): \Symfony\Component\HttpFoundation\Response
+    {
+        return response($pdf, 200, [
+            'Content-Type'        => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . $name . '"',
+        ]);
+    }
+
+    // Contrato de alquiler firmado en la entrega (y la devolución, si ya se ha hecho)
+    public function contract(\App\Models\Rental $rental): string
+    {
+        $rental->loadMissing(['car.maker', 'car.model', 'car.carType', 'car.fuelType', 'customer', 'pickupBranch.city', 'returnBranch', 'insurance', 'extras']);
+
+        return $this->output('pdfs.contract', ['rental' => $rental, 'logoBase64' => $this->logo()]);
+    }
+
     // Factura de una reserva: se usa al descargarla y al adjuntarla al email de devolución
     public function invoice(\App\Models\Invoice $invoice): string
     {

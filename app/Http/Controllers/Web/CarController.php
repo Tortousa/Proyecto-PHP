@@ -53,8 +53,10 @@ class CarController extends Controller
     }
 
     // Detalle público del vehículo
-    public function show(Car $car)
+    public function show(Request $request, Car $car)
     {
+        abort_unless($car->isVisibleTo($request->user()), 404);
+
         $car->load(['maker', 'model', 'carType', 'fuelType', 'branch.city', 'features', 'images']);
 
         return view('cars.show', compact('car'));

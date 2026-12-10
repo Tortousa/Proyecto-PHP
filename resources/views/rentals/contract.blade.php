@@ -8,7 +8,7 @@
             <h1 class="text-2xl font-bold text-white">Contrato de alquiler</h1>
             <p class="text-gray-400 text-sm mt-1">{{ $rental->contract_number }}</p>
         </div>
-        <button type="button" onclick="window.print()" class="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-bold text-gray-900">Imprimir</button>
+        <div class="flex gap-2"><a href="{{ route('rentals.contract.pdf', $rental) }}" class="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-bold text-gray-900">{{ __('Download PDF') }}</a><button type="button" onclick="window.print()" class="rounded-lg bg-gray-700 px-4 py-2 text-sm font-bold text-white">Imprimir</button></div>
     </div>
 @endsection
 

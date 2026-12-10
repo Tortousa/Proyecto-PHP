@@ -26,7 +26,13 @@
                             <p class="text-xs text-gray-500 mt-1">Cliente: {{ $rental->customer->name }}</p>
                         @endif
                         @if($rental->contract_number)
-                            <a href="{{ route('rentals.contract', $rental) }}" class="text-xs text-yellow-700 hover:text-yellow-900 font-semibold mt-1 inline-block">Contrato {{ $rental->contract_number }}</a>
+                            <div class="flex flex-wrap gap-x-3 mt-1 text-xs font-semibold">
+                                <a href="{{ route('rentals.contract', $rental) }}" class="text-yellow-700 hover:text-yellow-900">{{ __('Contract') }} {{ $rental->contract_number }}</a>
+                                <a href="{{ route('rentals.contract.pdf', $rental) }}" class="text-yellow-700 hover:text-yellow-900">{{ __('Contract (PDF)') }}</a>
+                                @if($rental->invoice)
+                                    <a href="{{ route('rentals.invoice.pdf', $rental) }}" class="text-yellow-700 hover:text-yellow-900">{{ __('Invoice') }} {{ $rental->invoice->number }} (PDF)</a>
+                                @endif
+                            </div>
                         @endif
                     </div>
                     <span class="inline-flex w-fit px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold">

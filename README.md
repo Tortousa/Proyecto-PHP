@@ -50,6 +50,9 @@
 | **Eventos y colas** | Cada paso de la reserva lanza un evento (solicitud, confirmación/rechazo, devolución) y sus avisos se envían por email desde jobs en cola; la factura va en PDF adjunto |
 | **Tareas programadas** | Caducar solicitudes sin confirmar, recordatorios de recogida e informe diario; también se lanzan desde el panel de admin |
 | **Sucursales (Livewire)** | CRUD en tiempo real: el admin gestiona todas y el gerente edita contacto y horario de la suya |
+| **Informes (Livewire + PDF)** | Reservas por estado, ingresos facturados, ocupación de la flota, coches más alquilados y taller por sucursal y periodo; el mismo informe en PDF |
+| **Contrato y factura en PDF** | Descargables desde la lista de reservas por el cliente y por el personal de la sucursal |
+| **Envíos fallidos** | Los emails en cola se reintentan 3 veces; si fallan se avisa al admin y quedan en el panel para reintentarlos o descartarlos |
 | **Multiidioma** | Interfaz en español e inglés con selector dinámico |
 | **Cobertura de tests** | 85.58 % de líneas cubiertas con Pest (145 tests) |
 
@@ -377,6 +380,21 @@ php artisan app:cars-stats
 ---
 
 ## 🧪 Tests
+
+Los tests usan **MySQL con una base de datos propia y desechable**, `laravel_coches_test`
+(configurada en `phpunit.xml`). Cada test se deshace al terminar, así que nunca toca la base de
+desarrollo. Hay que crearla vacía una sola vez:
+
+```sql
+CREATE DATABASE laravel_coches_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+> **¿Por qué MySQL y no SQLite?** Las restricciones `CHECK` de la base de datos (fechas no invertidas,
+> importes no negativos…) solo se crean en MySQL/MariaDB y PostgreSQL. Si se ejecutan los tests con
+> SQLite, los 4 que las comprueban se **omiten** con su motivo; el resto pasa igual.
+
+La cola es `sync` en los tests, salvo en `QueueProcessingTest`, que usa la cola `database` y el
+worker real (`queue:work`) para comprobar el envío, los reintentos y los envíos fallidos.
 
 ```bash
 # Ejecutar la suite completa

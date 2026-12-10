@@ -23,6 +23,15 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
+        <!--
+            Perfil de pruebas: MySQL con una base de datos propia y desechable (laravel_coches_test).
+            Cada test se ejecuta dentro de una transacción que se deshace (RefreshDatabase), así que
+            nunca toca la base de desarrollo (laravel_coches). Hay que crearla vacía una vez:
+                CREATE DATABASE laravel_coches_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+            Se usa MySQL (y no SQLite) porque las restricciones CHECK de la migración add_check_constraints
+            solo existen en MySQL/MariaDB y PostgreSQL. Con SQLite los 4 tests que las comprueban se omiten.
+            La cola es sync por defecto; QueueProcessingTest la cambia a database para probar el worker real.
+        -->
         <env name="DB_CONNECTION" value="mysql"/>
         <env name="DB_HOST" value="127.0.0.1"/>
         <env name="DB_PORT" value="3306"/>

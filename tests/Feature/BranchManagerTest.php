@@ -162,9 +162,8 @@ test('desactivar una sucursal saca sus coches del catálogo y no deja reservarlo
         ->toThrow(ValidationException::class);
 
     $this->getJson('/api/cars')->assertJsonMissing(['id' => $car->id]);
-    $this->actingAs($customer)->get(route('cars.show', $car))->assertOk()
-        ->assertSee(__('This vehicle is not available for rental.'))
-        ->assertDontSee('action="' . route('rentals.store', $car) . '"', false);
+    // Fuera del catálogo la ficha no existe para el cliente (CarVisibilityTest cubre el resto)
+    $this->actingAs($customer)->get(route('cars.show', $car))->assertNotFound();
 
     // El personal sigue gestionando su flota
     $this->actingAs($this->manager)->get(route('cars.index'))->assertOk()->assertSee($car->model->name);

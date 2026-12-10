@@ -88,16 +88,25 @@ test('pedir el detalle de un vehículo que no existe devuelve 404', function () 
 });
 
 test('el índice API filtra por marca, tarifa, combustible, sucursal y tipo', function () {
+    // Datos distintos en todo lo que se filtra, para que cada filtro deje uno dentro y otro fuera
+    // (no se comprueba el orden: el listado ordena por fecha y no forma parte del contrato del filtro)
     $other = Car::factory()->published()->create([
-        'branch_id' => Branch::factory()->create()->id, 'daily_rate' => 90,
-        'maker_id'  => Maker::factory()->create(['name' => 'Honda'])->id,
+        'branch_id'    => Branch::factory()->create()->id,
+        'daily_rate'   => 90,
+        'maker_id'     => Maker::factory()->create(['name' => 'Honda'])->id,
+        'fuel_type_id' => FuelType::factory()->create()->id,
+        'car_type_id'  => CarType::factory()->create()->id,
     ]);
 
-    $this->getJson('/api/cars?maker=Seat')->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $this->car->id);
-    $this->getJson('/api/cars?min_price=80&max_price=100')->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $other->id);
-    $this->getJson("/api/cars?fuel_type={$this->ref['fuelType']->id}")->assertJsonPath('data.0.id', $this->car->id);
-    $this->getJson("/api/cars?branch={$this->branch->id}")->assertJsonCount(1, 'data');
-    $this->getJson("/api/cars?car_type={$other->car_type_id}")->assertJsonFragment(['id' => $other->id]);
+    // IDs del listado para una consulta
+    $ids = fn (string $query) => collect($this->getJson("/api/cars?{$query}")->assertOk()->json('data'))->pluck('id');
+
+    expect($ids('maker=Seat'))->toContain($this->car->id)->not->toContain($other->id)
+        ->and($ids('min_price=80&max_price=100'))->toContain($other->id)->not->toContain($this->car->id)
+        ->and($ids("fuel_type={$this->ref['fuelType']->id}"))->toContain($this->car->id)->not->toContain($other->id)
+        ->and($ids("fuel_type={$other->fuel_type_id}"))->toContain($other->id)->not->toContain($this->car->id)
+        ->and($ids("branch={$this->branch->id}"))->toContain($this->car->id)->not->toContain($other->id)
+        ->and($ids("car_type={$other->car_type_id}"))->toContain($other->id)->not->toContain($this->car->id);
 });
 
 test('el índice API filtra por provincia usando scopeInState', function () {

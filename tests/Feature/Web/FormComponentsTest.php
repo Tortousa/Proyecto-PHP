@@ -64,6 +64,11 @@ test('x-form-select acepta modelos o un array valor => texto', function () {
         ->and($selectedValue($html))->toBe('agente_entrega');
 });
 
+test('x-form-date no se rompe con una fecha no válida: la muestra tal cual', function () {
+    $this->blade('<x-form-date name="from" label="Desde" selected="no-es-fecha" />')
+        ->assertSee('value="no-es-fecha"', false);
+});
+
 test('x-form-date formatea la fecha y x-form-checkbox respeta checked', function () {
     $this->blade('<x-form-date name="start_date" label="Inicio" :selected="$d" />', ['d' => now()->setDate(2026, 12, 24)])
         ->assertSee('value="2026-12-24"', false);

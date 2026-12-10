@@ -152,7 +152,7 @@ test('el PDF de la factura se genera con el desglose', function () {
     $invoice = Invoice::issueFor($rental);
 
     $html = view('pdfs.invoice', ['invoice' => $invoice, 'rental' => $rental, 'logoBase64' => null])->render();
-    expect($html)->toContain($invoice->number)->toContain('Base imponible')->toContain($this->customer->name);
+    expect($html)->toContain($invoice->number)->toContain('Base imponible')->toContain(e($this->customer->name)); // e(): sale escapado (apóstrofos)
 
     $pdf = app(\App\Services\PdfService::class)->invoice($invoice);
     expect(substr($pdf, 0, 4))->toBe('%PDF');

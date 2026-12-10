@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\ReportsFailure;
 use App\Mail\InvoiceMail;
 use App\Models\Invoice;
 use Illuminate\Bus\Queueable;
@@ -12,18 +13,20 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Mail;
 
 // Job en cola: envía la factura al cliente con el PDF adjunto.
-// Lo usan el listener SendInvoiceToCustomer (al devolver el coche) y el comando invoices:resend.
+// Lo usan el listener SendInvoiceToCustomer (al devolver el coche) y el comando app:resend-invoice.
 class SendInvoiceEmailJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public int $tries = 3;
-    public int $backoff = 60;
+    use Dispatchable, InteractsWithQueue, Queueable, ReportsFailure, SerializesModels;
 
     public function __construct(public Invoice $invoice) {}
 
     public function handle(): void
     {
         Mail::to($this->invoice->rental->customer)->send(new InvoiceMail($this->invoice));
+    }
+
+    protected function failureContext(): string
+    {
+        return 'Factura ' . $this->invoice->number . ' para ' . $this->invoice->rental?->customer?->email;
     }
 }

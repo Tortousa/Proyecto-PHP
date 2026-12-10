@@ -17,8 +17,9 @@ class UserController extends Controller
     public function index(): View
     {
         $users = User::with('branch')->withCount('rentals')->latest()->paginate(15);
+        $failedJobs = AdminToolsController::recentFailures();
 
-        return view('admin.index', compact('users'));
+        return view('admin.index', compact('users', 'failedJobs'));
     }
 
     // Muestra el perfil de un usuario con sus reservas y vehículos guardados

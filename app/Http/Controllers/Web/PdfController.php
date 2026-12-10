@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Branch;
 use App\Models\Car;
+use App\Models\Rental;
 use App\Services\CarImageService;
 use App\Services\PdfService;
+use App\Services\ReportService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 // Controlador encargado de generar y descargar los PDFs de la aplicación.
@@ -17,8 +21,10 @@ class PdfController extends Controller
 
     // PDF simple: ficha de un coche concreto con todos sus datos.
     // Cualquier visitante puede descargarla desde el detalle del vehículo.
-    public function carDetail(Car $car)
+    public function carDetail(Request $request, Car $car)
     {
+        abort_unless($car->isVisibleTo($request->user()), 404);
+
         $car->load(['maker', 'model', 'carType', 'fuelType', 'branch', 'city', 'primaryImage']);
 
         $imagenBase64 = null;
@@ -75,5 +81,43 @@ class PdfController extends Controller
         $datos = compact('cars', 'totalCoches', 'precioMedio', 'precioMin', 'precioMax', 'porMarca');
 
         return $this->pdfService->download('pdfs.cars-report', $datos, 'informe-flota.pdf');
+    }
+
+    // PDF complejo: contrato de alquiler (partes, vehículo, condiciones, extras del pivote, firmas).
+    // Lo descargan el cliente de la reserva y el personal que la gestiona (RentalPolicy::view).
+    public function contract(Rental $rental)
+    {
+        abort_unless($rental->contract_number, 404);
+        $this->authorize('view', $rental);
+
+        return $this->pdfService->downloadResponse($this->pdfService->contract($rental), $rental->contract_number . '.pdf');
+    }
+
+    // PDF complejo: factura de una reserva terminada (la misma que llega adjunta por email)
+    public function invoice(Rental $rental)
+    {
+        abort_unless($rental->invoice, 404);
+        $this->authorize('view', $rental);
+
+        return $this->pdfService->downloadResponse($this->pdfService->invoice($rental->invoice), $rental->invoice->number . '.pdf');
+    }
+
+    // PDF complejo: informe de actividad de una sucursal (o de todas) en un periodo.
+    // Mismas cifras que el panel de informes (ReportService). Permisos en BranchPolicy::viewReports.
+    public function branchReport(Request $request, ReportService $reports)
+    {
+        $data = $request->validate([
+            'branch' => ['nullable', 'integer', 'exists:branches,id'],
+            'from'   => ['required', 'date'],
+            'to'     => ['required', 'date', 'after_or_equal:from', 'before_or_equal:' . ReportService::maxEndDate($request->input('from'))],
+        ]);
+
+        $branch = isset($data['branch']) ? Branch::find($data['branch']) : null;
+        $this->authorize('viewReports', [Branch::class, $branch]);
+
+        $report = $reports->branchActivity($branch, Carbon::parse($data['from']), Carbon::parse($data['to']));
+        $name   = 'informe-' . ($branch->code ?? 'todas') . '-' . $data['from'] . '_' . $data['to'] . '.pdf';
+
+        return $this->pdfService->download('pdfs.branch-report', ['report' => $report, 'logoBase64' => $this->pdfService->logo()], $name);
     }
 }

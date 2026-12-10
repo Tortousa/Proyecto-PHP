@@ -54,6 +54,22 @@ class BranchPolicy
             : Response::allow();
     }
 
+    // Informes de actividad (panel de informes y PDF):
+    // el admin ve cualquier sucursal y el global (sin sucursal); el gerente, solo la suya.
+    public function viewAnyReports(User $user): bool
+    {
+        return $user->isAdmin() || ($user->hasRole(User::MANAGER) && $user->branch_id !== null);
+    }
+
+    public function viewReports(User $user, ?Branch $branch = null): bool
+    {
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return $branch !== null && $user->hasRole(User::MANAGER) && $user->worksAt($branch);
+    }
+
     public function manageStaff(User $user, Branch $branch): bool
     {
         return $user->hasRole(User::MANAGER) && $user->worksAt($branch);
