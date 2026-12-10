@@ -27,7 +27,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
         @foreach($features as $feature)
             <x-form-checkbox name="features[]" :id="'feature_' . $feature->id" :value="$feature->id"
-                             :label="$feature->name" :checked="$selectedFeatures->contains($feature->id)" />
+                             :label="__($feature->name)" :checked="$selectedFeatures->contains($feature->id)" />
         @endforeach
     </div>
     <x-form-error name="features" />

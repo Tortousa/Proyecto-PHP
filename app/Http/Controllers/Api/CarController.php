@@ -96,7 +96,7 @@ class CarController extends Controller
         }
 
         // data → coche recién creado, meta → mensaje confirmación, 201 → HTTP Created
-        return $this->success(new CarResource($car), ['message' => 'Vehículo añadido a la flota.'], 201);
+        return $this->success(new CarResource($car), ['message' => __('Vehicle added to the fleet')], 201);
     }
 
     public function update(UpdateCarRequest $request, Car $car): JsonResponse
@@ -132,6 +132,6 @@ class CarController extends Controller
         $car->delete();
 
         // data → null porque el coche ya no existe; meta → confirmación del borrado
-        return $this->success(null, ['message' => 'Vehículo dado de baja correctamente.']);
+        return $this->success(null, ['message' => __('Vehicle removed from the fleet')]);
     }
 }

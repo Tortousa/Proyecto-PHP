@@ -23,7 +23,7 @@
             <span>{{ number_format($car->mileage) }} km</span>
             @if($car->fuelType)
                 <span class="text-gray-700">·</span>
-                <span>{{ $car->fuelType->name }}</span>
+                <span>{{ __($car->fuelType->name) }}</span>
             @endif
             @if($car->city)
                 <span class="text-gray-700">·</span>
@@ -71,8 +71,8 @@
                     [__('Model'),     $car->model->name ?? '—'],
                     [__('Year'),      $car->year],
                     [__('Mileage'),   number_format($car->mileage) . ' km'],
-                    [__('Fuel type'), $car->fuelType->name ?? '—'],
-                    [__('Vehicle type'), $car->carType->name ?? '—'],
+                    [__('Fuel type'), __($car->fuelType->name ?? '—')],
+                    [__('Vehicle type'), __($car->carType->name ?? '—')],
                 ] as [$label, $value])
                 <div class="data-cell">
                     <p class="data-label">{{ $label }}</p>
@@ -90,7 +90,7 @@
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
                 @foreach($car->features as $feature)
                     <li class="flex items-center gap-2">
-                        <span class="text-yellow-500">✓</span> {{ $feature->name }}
+                        <span class="text-yellow-500">✓</span> {{ __($feature->name) }}
                     </li>
                 @endforeach
             </ul>

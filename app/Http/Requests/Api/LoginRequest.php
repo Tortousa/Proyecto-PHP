@@ -26,11 +26,11 @@ class LoginRequest extends FormRequest
     {
         return [
             'email' => [
-                'description' => 'Correo electrónico de la cuenta.',
+                'description' => 'Account email.',
                 'example'     => 'iker@example.com',
             ],
             'password' => [
-                'description' => 'Contraseña de la cuenta.',
+                'description' => 'Account password.',
                 'example'     => 'Password123',
             ],
         ];

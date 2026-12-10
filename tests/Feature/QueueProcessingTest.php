@@ -95,7 +95,7 @@ test('la solicitud queda en la cola y el worker envía el aviso a la sucursal co
         ->and(sentEmails())->toHaveCount(1);
 
     $email = sentEmails()->first();
-    expect($email->getOriginalMessage()->getSubject())->toStartWith('Nueva solicitud de reserva')
+    expect($email->getOriginalMessage()->getSubject())->toStartWith('New rental request')
         ->and(recipientsOf($email))->toContain($this->manager->email, $this->agent->email)
         ->and(recipientsOf($email))->not->toContain($this->mechanic->email)
         ->and(recipientsOf($email))->not->toContain($this->remoteAgent->email)
@@ -131,7 +131,7 @@ test('si el correo falla el job se reintenta, queda fallido y se recupera desde 
 
     // El admin lo ve en el panel con su error
     $this->actingAs($this->admin)->get(route('admin.users.index'))
-        ->assertSee('Envíos fallidos')
+        ->assertSee('Failed deliveries')
         ->assertSee('SendRentalRequestedEmailJob')
         ->assertSee('Servidor de correo caído');
 
@@ -147,7 +147,7 @@ test('si el correo falla el job se reintenta, queda fallido y se recupera desde 
 
     expect(DB::table('jobs')->count())->toBe(0)
         ->and(sentEmails())->toHaveCount(1)
-        ->and(sentEmails()->first()->getOriginalMessage()->getSubject())->toStartWith('Nueva solicitud de reserva');
+        ->and(sentEmails()->first()->getOriginalMessage()->getSubject())->toStartWith('New rental request');
 });
 
 test('un envío fallido también se puede descartar desde el panel', function () {
@@ -195,18 +195,18 @@ test('el aviso de coche publicado llega solo a los gerentes de su sucursal', fun
 
     $email = sentEmails()->first();
     expect(sentEmails())->toHaveCount(1)
-        ->and($email->getOriginalMessage()->getSubject())->toStartWith('Nuevo vehículo en el catálogo')
+        ->and($email->getOriginalMessage()->getSubject())->toStartWith('New vehicle in the catalogue')
         ->and(recipientsOf($email))->toBe([$this->manager->email]);
 });
 
 // ── Herramientas del panel: código de salida ──────────────────────────────────
 
-test('si un comando del panel falla no se muestra "hecho"', function () {
+test('si un comando del panel falla no se muestra "done"', function () {
     // Sustituimos el comando por uno que termina con código de salida 1 (error)
     \Illuminate\Support\Facades\Artisan::command('app:expire-rental-requests', fn () => 1);
 
     $this->actingAs($this->admin)
         ->post(route('admin.tools.run', 'expire'))
-        ->assertSessionHas('error', fn ($msg) => str_contains($msg, 'ha fallado'))
+        ->assertSessionHas('error', fn ($msg) => str_contains($msg, 'failed'))
         ->assertSessionMissing('success');
 });

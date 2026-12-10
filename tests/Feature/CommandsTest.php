@@ -29,15 +29,15 @@ test('caduca las solicitudes sin confirmar cuya recogida ya ha llegado', functio
     $future  = Rental::factory()->between(now()->addDays(5)->toDateString(), now()->addDays(6)->toDateString())->create(['car_id' => $this->car->id]);
     $handled = Rental::factory()->status('confirmed')->between(now()->subDay()->toDateString(), now()->addDay()->toDateString())->create(['car_id' => Car::factory()->create()->id]);
 
-    $this->artisan('app:expire-rental-requests --dry-run')->expectsOutputToContain('1 solicitudes caducarían')->assertSuccessful();
+    $this->artisan('app:expire-rental-requests --dry-run')->expectsOutputToContain('1 requests would expire')->assertSuccessful();
     expect($stale->fresh()->status)->toBe('requested');
 
-    $this->artisan('app:expire-rental-requests')->expectsOutputToContain('1 solicitudes canceladas')->assertSuccessful();
+    $this->artisan('app:expire-rental-requests')->expectsOutputToContain('1 requests cancelled')->assertSuccessful();
     expect($stale->fresh()->status)->toBe('cancelled')
         ->and($future->fresh()->status)->toBe('requested')
         ->and($handled->fresh()->status)->toBe('confirmed');
 
-    $this->artisan('app:expire-rental-requests')->expectsOutput('No hay solicitudes caducadas.');
+    $this->artisan('app:expire-rental-requests')->expectsOutput('There are no expired requests.');
 });
 
 // ── app:send-rental-reminders ─────────────────────────────────────────────────
@@ -59,15 +59,15 @@ test('encola un recordatorio para cada cliente que recoge mañana', function () 
 test('lista las devoluciones vencidas', function () {
     Rental::factory()->status('active')->between(now()->subDays(5)->toDateString(), now()->subDays(2)->toDateString())->create(['car_id' => $this->car->id]);
 
-    $this->artisan('app:overdue-returns')->expectsOutputToContain('1 devoluciones vencidas')->assertSuccessful();
-    $this->artisan('app:overdue-returns --branch=MAD99')->expectsOutput('No hay devoluciones vencidas.');
+    $this->artisan('app:overdue-returns')->expectsOutputToContain('1 overdue returns')->assertSuccessful();
+    $this->artisan('app:overdue-returns --branch=MAD99')->expectsOutput('There are no overdue returns.');
 });
 
 test('lista las órdenes de taller retrasadas', function () {
     WorkOrder::factory()->create(['car_id' => $this->car->id, 'start_date' => now()->subDays(5), 'end_date' => now()->subDay()]);
     WorkOrder::factory()->completed()->create(['car_id' => $this->car->id, 'start_date' => now()->subDays(5), 'end_date' => now()->subDay()]);
 
-    $this->artisan('app:overdue-work-orders')->expectsOutputToContain('1 órdenes retrasadas')->assertSuccessful();
+    $this->artisan('app:overdue-work-orders')->expectsOutputToContain('1 overdue work orders')->assertSuccessful();
 });
 
 // ── app:resend-invoice ────────────────────────────────────────────────────────
@@ -89,7 +89,7 @@ test('muestra la disponibilidad de la flota por sucursal', function () {
     Rental::factory()->between('2027-09-10', '2027-09-12')->create(['car_id' => $this->car->id]);
 
     $this->artisan('app:fleet-availability 2027-09-11 2027-09-11')
-        ->expectsTable(['Código', 'Sucursal', 'En catálogo', 'Libres', 'Ocupados'], [['VLC01', $this->branch->name, 2, 1, 1]])
+        ->expectsTable(['Code', 'Branch', 'In catalogue', 'Free', 'Booked'], [['VLC01', $this->branch->name, 2, 1, 1]])
         ->assertSuccessful();
 
     $this->artisan('app:fleet-availability 2027-09-11 2027-09-01')->assertExitCode(2);
@@ -116,7 +116,7 @@ test('el admin lanza las tareas desde el panel (Artisan::call)', function () {
     $this->actingAs($admin)->from(route('admin.users.index'))
         ->post(route('admin.tools.run', 'expire'))
         ->assertRedirect(route('admin.users.index'))
-        ->assertSessionHas('tool_output', fn ($out) => str_contains($out, '1 solicitudes canceladas'));
+        ->assertSessionHas('tool_output', fn ($out) => str_contains($out, '1 requests cancelled'));
     expect($stale->fresh()->status)->toBe('cancelled');
 
     $this->actingAs($admin)->post(route('admin.tools.run', 'stats'))->assertRedirect();

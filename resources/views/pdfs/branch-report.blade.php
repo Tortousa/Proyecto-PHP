@@ -109,7 +109,7 @@
                     <h2>{{ __('Workshop') }}</h2>
                     <table class="data">
                         <tr><td>{{ __('Work orders opened') }}</td><td class="num">{{ $report['workshop']['opened'] }}</td></tr>
-                        <tr><td>{{ __('Completed') }}</td><td class="num">{{ $report['workshop']['completed'] }}</td></tr>
+                        <tr><td>{{ __('Completed orders') }}</td><td class="num">{{ $report['workshop']['completed'] }}</td></tr>
                         <tr><td>{{ __('Cost') }}</td><td class="num">{{ $eur($report['workshop']['cost']) }}</td></tr>
                     </table>
                 </td>

@@ -11,18 +11,18 @@
                     {{-- Overlay de acciones: visible al hacer hover --}}
                     <div class="absolute inset-0 hidden group-hover:flex flex-col items-end justify-between p-1 gap-1">
                         <button type="button" wire:click="delete({{ $image->id }})"
-                                wire:confirm="¿Eliminar esta imagen?"
+                                wire:confirm="{{ __('Delete this image?') }}"
                                 class="bg-red-600 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">
                             ✕
                         </button>
                         @if($image->position !== 0)
                         <button type="button" wire:click="setPrimary({{ $image->id }})"
-                                title="Marcar como imagen principal"
+                                title="{{ __('Set as main image') }}"
                                 class="bg-yellow-400 text-gray-900 rounded-full w-6 h-6 text-xs flex items-center justify-center font-bold">
                             ★
                         </button>
                         @else
-                        <span class="bg-yellow-400 text-gray-900 rounded-full w-6 h-6 text-xs flex items-center justify-center font-bold" title="Imagen principal">
+                        <span class="bg-yellow-400 text-gray-900 rounded-full w-6 h-6 text-xs flex items-center justify-center font-bold" title="{{ __('Main image') }}">
                             ★
                         </span>
                         @endif
@@ -31,7 +31,7 @@
             @endforeach
         </div>
     @else
-        <p class="text-sm text-gray-400">Sin imágenes todavía.</p>
+        <p class="text-sm text-gray-400">{{ __('No images yet.') }}</p>
     @endif
 
     {{-- Dropzone: arrastra o haz clic para seleccionar una imagen --}}
@@ -41,7 +41,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-300 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
         </svg>
-        <span id="lw-dropzone-label" class="text-xs text-gray-400">Arrastra una imagen aquí o haz clic</span>
+        <span id="lw-dropzone-label" class="text-xs text-gray-400">{{ __('Drag an image here or click') }}</span>
     </div>
 
     {{-- Input real vinculado a Livewire — oculto, se activa desde el dropzone --}}
@@ -54,14 +54,14 @@
 
     <button type="button" wire:click="uploadImage"
             class="w-full mt-2 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition">
-        Subir imagen
+        {{ __('Upload image') }}
     </button>
 
     @error('newImage')
         <p class="text-red-500 text-xs">{{ $message }}</p>
     @enderror
 
-    <div wire:loading wire:target="uploadImage, newImage" class="text-sm text-gray-400 text-center">Subiendo...</div>
+    <div wire:loading wire:target="uploadImage, newImage" class="text-sm text-gray-400 text-center">{{ __('Uploading...') }}</div>
 
     <script>
         (function () {
@@ -86,7 +86,7 @@
             // Cuando Livewire termina de procesar el upload, limpia el preview
             document.addEventListener('livewire:update', () => {
                 preview.classList.add('hidden');
-                label.textContent = 'Arrastra una imagen aquí o haz clic';
+                label.textContent = @js(__('Drag an image here or click'));
             });
 
             // Selección mediante explorador de archivos

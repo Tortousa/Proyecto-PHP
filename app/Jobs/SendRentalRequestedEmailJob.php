@@ -33,6 +33,6 @@ class SendRentalRequestedEmailJob implements ShouldQueue
 
     protected function failureContext(): string
     {
-        return 'Aviso de nueva solicitud (reserva #' . $this->rental->id . ') al personal de la sucursal';
+        return __('New request notice (rental #:id) to the branch staff', ['id' => $this->rental->id]);
     }
 }

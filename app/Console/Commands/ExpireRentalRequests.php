@@ -10,8 +10,8 @@ use Illuminate\Console\Command;
 // Se ejecuta cada noche (routes/console.php) y también desde el panel de administración.
 class ExpireRentalRequests extends Command
 {
-    protected $signature = 'app:expire-rental-requests {--dry-run : Muestra cuáles caducarían sin cambiarlas}';
-    protected $description = 'Cancela las solicitudes de reserva sin confirmar cuya fecha de recogida ya ha llegado';
+    protected $signature = 'app:expire-rental-requests {--dry-run : Show which ones would expire without changing them}';
+    protected $description = 'Cancels unconfirmed rental requests whose pickup date has already arrived';
 
     public function handle(): int
     {
@@ -22,23 +22,23 @@ class ExpireRentalRequests extends Command
             ->get();
 
         if ($expired->isEmpty()) {
-            $this->info('No hay solicitudes caducadas.');
+            $this->info(__('There are no expired requests.'));
 
             return self::SUCCESS;
         }
 
-        $this->table(['Reserva', 'Cliente', 'Vehículo', 'Recogida'], $expired->map(fn (Rental $r) => [
+        $this->table([__('Rental'), __('Customer'), __('Vehicle'), __('Pickup')], $expired->map(fn (Rental $r) => [
             $r->id, $r->customer->name, $r->car->maker->name . ' ' . $r->car->model->name, $r->start_date->format('d/m/Y'),
         ]));
 
         if ($this->option('dry-run')) {
-            $this->warn("{$expired->count()} solicitudes caducarían (no se ha cambiado nada).");
+            $this->warn(__(':count requests would expire (nothing has been changed).', ['count' => $expired->count()]));
 
             return self::SUCCESS;
         }
 
         Rental::whereKey($expired->modelKeys())->update(['status' => 'cancelled']);
-        $this->info("{$expired->count()} solicitudes canceladas.");
+        $this->info(__(':count requests cancelled.', ['count' => $expired->count()]));
 
         return self::SUCCESS;
     }

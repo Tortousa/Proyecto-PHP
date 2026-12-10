@@ -19,7 +19,7 @@ class RentalRequestedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nueva solicitud de reserva — ' . $this->rental->car->maker->name . ' ' . $this->rental->car->model->name,
+            subject: __('New rental request') . ' — ' . $this->rental->car->maker->name . ' ' . $this->rental->car->model->name,
         );
     }
 

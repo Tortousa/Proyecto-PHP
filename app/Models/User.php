@@ -26,11 +26,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public const MECHANIC = 'mecanico_taller';
 
     public const ROLES = [
-        self::CUSTOMER => 'Cliente',
-        self::ADMIN    => 'Administrador',
-        self::MANAGER  => 'Gerente de sucursal',
-        self::AGENT    => 'Agente de entrega',
-        self::MECHANIC => 'Mecánico / Taller',
+        self::CUSTOMER => 'Customer',
+        self::ADMIN    => 'Administrator',
+        self::MANAGER  => 'Branch manager',
+        self::AGENT    => 'Delivery agent',
+        self::MECHANIC => 'Mechanic / Workshop',
     ];
 
     // Roles que trabajan en una sucursal concreta (branch_id obligatorio)

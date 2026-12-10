@@ -39,7 +39,7 @@
                 <option value="">{{ __('All') }}</option>
                 @foreach($fuelTypes as $fuelType)
                     <option value="{{ $fuelType->id }}" {{ request('fuel_type') == $fuelType->id ? 'selected' : '' }}>
-                        {{ $fuelType->name }}
+                        {{ __($fuelType->name) }}
                     </option>
                 @endforeach
             </select>

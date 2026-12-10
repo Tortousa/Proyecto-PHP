@@ -20,8 +20,8 @@ class RentalDecisionMail extends Mailable
     {
         return new Envelope(
             subject: $this->rental->status === 'confirmed'
-                ? 'Tu reserva está confirmada — ' . $this->rental->car->maker->name . ' ' . $this->rental->car->model->name
-                : 'Tu solicitud de reserva no se ha podido confirmar',
+                ? __('Your rental is confirmed') . ' — ' . $this->rental->car->maker->name . ' ' . $this->rental->car->model->name
+                : __('Your rental request could not be confirmed'),
         );
     }
 

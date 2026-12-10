@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <style>
@@ -47,7 +47,7 @@
                     <div class="tagline">{{ __('Vehicle rental') }}</div>
                 </td>
                 <td class="number">
-                    <span>FACTURA</span>{{ $invoice->number }}
+                    <span>{{ __('INVOICE') }}</span>{{ $invoice->number }}
                 </td>
             </tr>
         </table>
@@ -58,25 +58,25 @@
         <table class="parties">
             <tr>
                 <td>
-                    <h2>Emisor</h2>
+                    <h2>{{ __('Issuer') }}</h2>
                     <strong>Segunda Marcha</strong><br>
                     {{ $rental->pickupBranch?->name }}<br>
                     {{ $rental->pickupBranch?->address }}@if($rental->pickupBranch?->city), {{ $rental->pickupBranch->city->name }}@endif<br>
-                    Tel. {{ $rental->pickupBranch?->phone }}
+                    {{ __('Phone') }}: {{ $rental->pickupBranch?->phone }}
                 </td>
                 <td>
-                    <h2>Cliente</h2>
+                    <h2>{{ __('Customer') }}</h2>
                     <strong>{{ $rental->customer->name }}</strong><br>
                     {{ $rental->customer->email }}<br>
-                    @if($rental->customer->phone)Tel. {{ $rental->customer->phone }}<br>@endif
-                    Fecha de emisión: {{ $invoice->issued_at->format('d/m/Y') }}
+                    @if($rental->customer->phone){{ __('Phone') }}: {{ $rental->customer->phone }}<br>@endif
+                    {{ __('Issue date') }}: {{ $invoice->issued_at->format('d/m/Y') }}
                 </td>
             </tr>
         </table>
 
-        <h2>Alquiler</h2>
+        <h2>{{ __('Rental') }}</h2>
         <table class="lines">
-            <tr><th>Vehículo</th><th>Contrato</th><th>Recogida</th><th>Devolución</th><th class="num">Km</th></tr>
+            <tr><th>{{ __('Vehicle') }}</th><th>{{ __('Contract') }}</th><th>{{ __('Pickup') }}</th><th>{{ __('Return') }}</th><th class="num">Km</th></tr>
             <tr>
                 <td>{{ $rental->car->maker->name }} {{ $rental->car->model->name }} · {{ $rental->car->plate }}</td>
                 <td>{{ $rental->contract_number ?? '—' }}</td>
@@ -90,47 +90,47 @@
             </tr>
         </table>
 
-        <h2>Conceptos</h2>
+        <h2>{{ __('Concepts') }}</h2>
         <table class="lines">
-            <tr><th>Concepto</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Importe</th></tr>
+            <tr><th>{{ __('Concept') }}</th><th class="num">{{ __('Quantity') }}</th><th class="num">{{ __('Price') }}</th><th class="num">{{ __('Amount') }}</th></tr>
             <tr>
-                <td>Alquiler ({{ $rental->days }} {{ $rental->days === 1 ? 'día' : 'días' }})</td>
+                <td>{{ __('Rental') }} ({{ trans_choice(':count day|:count days', $rental->days) }})</td>
                 <td class="num">{{ $rental->days }}</td>
-                <td class="num">{{ $eur($rental->daily_rate) }}/día</td>
+                <td class="num">{{ $eur($rental->daily_rate) }}/{{ __('day') }}</td>
                 <td class="num">{{ $eur($rental->base_amount) }}</td>
             </tr>
             @if($rental->insurance)
                 <tr>
-                    <td>Seguro {{ $rental->insurance->name }} (franquicia {{ $eur($rental->insurance_deductible) }})</td>
+                    <td>{{ __('Insurance') }} {{ __($rental->insurance->name) }} ({{ __('excess') }} {{ $eur($rental->insurance_deductible) }})</td>
                     <td class="num">{{ $rental->days }}</td>
-                    <td class="num">{{ $eur($rental->insurance_daily_rate) }}/día</td>
+                    <td class="num">{{ $eur($rental->insurance_daily_rate) }}/{{ __('day') }}</td>
                     <td class="num">{{ $eur($rental->insurance_amount) }}</td>
                 </tr>
             @endif
             @foreach($rental->extras as $extra)
                 <tr>
-                    <td>{{ $extra->name }}</td>
+                    <td>{{ __($extra->name) }}</td>
                     <td class="num">{{ $extra->pivot->quantity }}</td>
-                    <td class="num">{{ $eur($extra->pivot->unit_price) }}{{ $extra->pivot->pricing_type === 'per_day' ? '/día' : '' }}</td>
+                    <td class="num">{{ $eur($extra->pivot->unit_price) }}{{ $extra->pivot->pricing_type === 'per_day' ? '/' . __('day') : '' }}</td>
                     <td class="num">{{ $eur($extra->pivot->subtotal) }}</td>
                 </tr>
             @endforeach
         </table>
 
         <table class="totals">
-            <tr><td>Base imponible</td><td class="num">{{ $eur($invoice->base_amount) }}</td></tr>
-            <tr><td>IVA ({{ rtrim(rtrim(number_format((float) $invoice->tax_rate, 2, ',', ''), '0'), ',') }} %)</td><td class="num">{{ $eur($invoice->tax_amount) }}</td></tr>
-            <tr class="grand"><td>Total</td><td class="num">{{ $eur($invoice->total) }}</td></tr>
+            <tr><td>{{ __('Taxable base') }}</td><td class="num">{{ $eur($invoice->base_amount) }}</td></tr>
+            <tr><td>{{ __('VAT') }} ({{ rtrim(rtrim(number_format((float) $invoice->tax_rate, 2, ',', ''), '0'), ',') }} %)</td><td class="num">{{ $eur($invoice->tax_amount) }}</td></tr>
+            <tr class="grand"><td>{{ __('Total') }}</td><td class="num">{{ $eur($invoice->total) }}</td></tr>
         </table>
 
         <div class="note">
-            La fianza de {{ $eur($rental->deposit_amount) }} no forma parte de la factura:
-            {{ $rental->deposit_status === 'returned' ? 'se ha devuelto al cerrar el alquiler.' : 'se gestiona aparte.' }}
-            @if($invoice->paid_at) Pagada el {{ $invoice->paid_at->format('d/m/Y') }}. @else Pendiente de pago. @endif
+            {{ __('The deposit of :amount is not part of the invoice:', ['amount' => $eur($rental->deposit_amount)]) }}
+            {{ $rental->deposit_status === 'returned' ? __('it was refunded when the rental was closed.') : __('it is handled separately.') }}
+            @if($invoice->paid_at) {{ __('Paid on :date.', ['date' => $invoice->paid_at->format('d/m/Y')]) }} @else {{ __('Pending payment.') }} @endif
         </div>
 
         <div class="footer">
-            Segunda Marcha · Factura {{ $invoice->number }} · Generada el {{ now()->format('d/m/Y H:i') }}
+            Segunda Marcha · {{ __('Invoice') }} {{ $invoice->number }} · {{ __('Generated on') }} {{ now()->format('d/m/Y H:i') }}
         </div>
     </div>
 </body>

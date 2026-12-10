@@ -252,7 +252,7 @@ test('mecánico registra una orden de trabajo de su sucursal, pero no de otra', 
         ])
         ->assertSessionHasNoErrors();
 
-    $this->get(route('work-orders.index'))->assertOk()->assertSee('Taller y mantenimiento');
+    $this->get(route('work-orders.index'))->assertOk()->assertSee('Workshop and maintenance');
 
     $order = WorkOrder::firstOrFail();
     expect($order->assigned_to_id)->toBe($mechanic->id)

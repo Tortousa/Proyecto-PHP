@@ -26,6 +26,6 @@ class SendRentalDecisionEmailJob implements ShouldQueue
 
     protected function failureContext(): string
     {
-        return 'Respuesta a la solicitud (reserva #' . $this->rental->id . ') para ' . $this->rental->customer?->email;
+        return __('Answer to the request (rental #:id) for :email', ['id' => $this->rental->id, 'email' => $this->rental->customer?->email]);
     }
 }

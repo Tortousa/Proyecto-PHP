@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\Mail;
 // Los emails se encolan (Mail::queue) para no bloquear el comando con el servidor de correo.
 class SendRentalReminders extends Command
 {
-    protected $signature = 'app:send-rental-reminders {--date= : Día de recogida (Y-m-d); por defecto, mañana}';
-    protected $description = 'Envía un recordatorio por email a los clientes que recogen el coche al día siguiente';
+    protected $signature = 'app:send-rental-reminders {--date= : Pickup day (Y-m-d); tomorrow by default}';
+    protected $description = 'Emails a reminder to customers who pick up their vehicle the next day';
 
     public function handle(): int
     {
@@ -28,7 +28,7 @@ class SendRentalReminders extends Command
             Mail::to($rental->customer)->queue(new RentalReminderMail($rental));
         }
 
-        $this->info("Recordatorios encolados para el {$day->format('d/m/Y')}: {$rentals->count()}.");
+        $this->info(__('Reminders queued for :date: :count.', ['date' => $day->format('d/m/Y'), 'count' => $rentals->count()]));
 
         return self::SUCCESS;
     }

@@ -13,17 +13,17 @@ return new class extends Migration
     // columna antigua => [nombre visible, categoría]
     private const LEGACY = [
         'abs'                    => ['ABS', 'seguridad'],
-        'air_conditioning'       => ['Aire acondicionado', 'confort'],
-        'power_windows'          => ['Elevalunas eléctricos', 'confort'],
-        'power_door_locks'       => ['Cierre centralizado', 'seguridad'],
-        'cruise_control'         => ['Control de crucero', 'conduccion'],
+        'air_conditioning'       => ['Air conditioning', 'confort'],
+        'power_windows'          => ['Power windows', 'confort'],
+        'power_door_locks'       => ['Central locking', 'seguridad'],
+        'cruise_control'         => ['Cruise control', 'conduccion'],
         'bluetooth_connectivity' => ['Bluetooth', 'multimedia'],
-        'remote_start'           => ['Arranque remoto', 'confort'],
-        'gps_navigation'         => ['Navegador GPS integrado', 'multimedia'],
-        'heated_seats'           => ['Asientos calefactables', 'confort'],
-        'climate_control'        => ['Climatizador', 'confort'],
-        'rear_parking_sensors'   => ['Sensores de aparcamiento', 'seguridad'],
-        'leather_seats'          => ['Asientos de cuero', 'confort'],
+        'remote_start'           => ['Remote start', 'confort'],
+        'gps_navigation'         => ['Built-in GPS navigation', 'multimedia'],
+        'heated_seats'           => ['Heated seats', 'confort'],
+        'climate_control'        => ['Climate control', 'confort'],
+        'rear_parking_sensors'   => ['Parking sensors', 'seguridad'],
+        'leather_seats'          => ['Leather seats', 'confort'],
     ];
 
     public function up(): void

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <style>
@@ -46,39 +46,39 @@
     <div class="content">
 
     @if($imagenBase64)
-        <img src="{{ $imagenBase64 }}" class="car-img" alt="Foto del vehículo">
+        <img src="{{ $imagenBase64 }}" class="car-img" alt="{{ __('Vehicle photo') }}">
     @endif
 
     <h1>{{ $car->maker->name }} {{ $car->model->name }}</h1>
     <span class="badge">{{ $car->year }}</span>
 
-    <h2>Datos del vehículo</h2>
+    <h2>{{ __('Vehicle details') }}</h2>
     <table>
-        <tr><td>Marca</td><td>{{ $car->maker->name }}</td></tr>
-        <tr><td>Modelo</td><td>{{ $car->model->name }}</td></tr>
-        <tr><td>Año</td><td>{{ $car->year }}</td></tr>
-        <tr><td>Kilómetros</td><td>{{ number_format($car->mileage, 0, ',', '.') }} km</td></tr>
-        <tr><td>Combustible</td><td>{{ $car->fuelType->name }}</td></tr>
-        <tr><td>Tipo</td><td>{{ $car->carType->name }}</td></tr>
+        <tr><td>{{ __('Make') }}</td><td>{{ $car->maker->name }}</td></tr>
+        <tr><td>{{ __('Model') }}</td><td>{{ $car->model->name }}</td></tr>
+        <tr><td>{{ __('Year') }}</td><td>{{ $car->year }}</td></tr>
+        <tr><td>{{ __('Mileage') }}</td><td>{{ number_format($car->mileage, 0, ',', '.') }} km</td></tr>
+        <tr><td>{{ __('Fuel') }}</td><td>{{ __($car->fuelType->name) }}</td></tr>
+        <tr><td>{{ __('Type') }}</td><td>{{ __($car->carType->name) }}</td></tr>
         <tr><td>VIN</td><td>{{ $car->vin }}</td></tr>
     </table>
 
     <h2>{{ __('Rate and branch') }}</h2>
     <table>
-        <tr><td>Tarifa diaria</td><td>{{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}</td></tr>
-        <tr><td>Fianza</td><td>{{ number_format($car->deposit, 0, ',', '.') }} €</td></tr>
-        <tr><td>Sucursal</td><td>{{ $car->branch->name }}</td></tr>
-        <tr><td>Dirección</td><td>{{ $car->branch->address }} ({{ $car->city->name }})</td></tr>
-        <tr><td>Teléfono</td><td>{{ $car->branch->phone }}</td></tr>
+        <tr><td>{{ __('Daily rate') }}</td><td>{{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}</td></tr>
+        <tr><td>{{ __('Deposit') }}</td><td>{{ number_format($car->deposit, 0, ',', '.') }} €</td></tr>
+        <tr><td>{{ __('Branch') }}</td><td>{{ $car->branch->name }}</td></tr>
+        <tr><td>{{ __('Address') }}</td><td>{{ $car->branch->address }} ({{ $car->city->name }})</td></tr>
+        <tr><td>{{ __('Phone') }}</td><td>{{ $car->branch->phone }}</td></tr>
     </table>
 
     @if($car->description)
-        <h2 class="h2-desc">Descripción</h2>
+        <h2 class="h2-desc">{{ __('Description') }}</h2>
         <p>{{ $car->description }}</p>
     @endif
 
     <div class="footer">
-        Generado el {{ now()->format('d/m/Y H:i') }} — {{ config('app.name') }}
+        {{ __('Generated on') }} {{ now()->format('d/m/Y H:i') }} — {{ config('app.name') }}
     </div>
 
     </div>{{-- .content --}}

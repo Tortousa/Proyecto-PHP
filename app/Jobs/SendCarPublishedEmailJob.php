@@ -32,6 +32,6 @@ class SendCarPublishedEmailJob implements ShouldQueue
 
     protected function failureContext(): string
     {
-        return 'Aviso de coche publicado (vehículo #' . $this->car->id . ') a los gerentes de su sucursal';
+        return __('Published vehicle notice (vehicle #:id) to its branch managers', ['id' => $this->car->id]);
     }
 }

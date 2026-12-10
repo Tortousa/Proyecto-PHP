@@ -15,6 +15,8 @@
     'required' => false,
     'parentField' => null,
     'placeholder' => null,
+    // translate: pasa el texto de cada opción por __() (catálogos guardados en inglés: combustible, tipo...)
+    'translate' => false,
     'id' => null,
     'bag' => 'default',
 ])
@@ -44,6 +46,7 @@
                 $isModel = is_object($option) || is_array($option);
                 $value = $isModel ? data_get($option, 'id') : $key;
                 $text = $isModel ? data_get($option, $displayField) : $option;
+                $text = $translate ? __((string) $text) : $text;
             @endphp
             <option
                 value="{{ $value }}"

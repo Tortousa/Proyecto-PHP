@@ -17,9 +17,9 @@ use Illuminate\Support\Str;
 class AdminToolsController extends Controller
 {
     public const TOOLS = [
-        'stats'     => ['command' => 'app:cars-stats',             'label' => 'Enviar informe de estadísticas'],
-        'expire'    => ['command' => 'app:expire-rental-requests', 'label' => 'Caducar solicitudes vencidas'],
-        'reminders' => ['command' => 'app:send-rental-reminders',  'label' => 'Enviar recordatorios de mañana'],
+        'stats'     => ['command' => 'app:cars-stats',             'label' => 'Send statistics report'],
+        'expire'    => ['command' => 'app:expire-rental-requests', 'label' => 'Expire overdue requests'],
+        'reminders' => ['command' => 'app:send-rental-reminders',  'label' => "Send tomorrow's reminders"],
     ];
 
     public function run(string $tool): RedirectResponse
@@ -34,7 +34,7 @@ class AdminToolsController extends Controller
     {
         $this->ensureFailedJobExists($uuid);
 
-        return $this->call('queue:retry', ['id' => [$uuid]], 'Reintentar envío');
+        return $this->call('queue:retry', ['id' => [$uuid]], 'Retry delivery');
     }
 
     // Descarta definitivamente un envío fallido (queue:forget)
@@ -42,7 +42,7 @@ class AdminToolsController extends Controller
     {
         $this->ensureFailedJobExists($uuid);
 
-        return $this->call('queue:forget', ['id' => $uuid], 'Descartar envío');
+        return $this->call('queue:forget', ['id' => $uuid], 'Discard delivery');
     }
 
     // Últimos envíos fallidos para el panel: qué job, qué error y cuándo
@@ -63,8 +63,8 @@ class AdminToolsController extends Controller
         $output   = trim(Artisan::output());
 
         return $exitCode === 0
-            ? back()->with('success', "{$label}: hecho.")->with('tool_output', $output)
-            : back()->with('error', "{$label}: ha fallado (código {$exitCode}).")->with('tool_output', $output);
+            ? back()->with('success', __(':label: done.', ['label' => __($label)]))->with('tool_output', $output)
+            : back()->with('error', __(':label: failed (code :code).', ['label' => __($label), 'code' => $exitCode]))->with('tool_output', $output);
     }
 
     private function ensureFailedJobExists(string $uuid): void

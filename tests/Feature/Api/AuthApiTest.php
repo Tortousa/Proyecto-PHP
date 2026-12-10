@@ -96,7 +96,7 @@ test('un usuario autenticado puede hacer logout', function () {
     $this->withToken($token)
          ->postJson('/api/auth/logout')
          ->assertStatus(200)
-         ->assertJsonPath('meta.message', 'Sesión cerrada correctamente.');
+         ->assertJsonPath('meta.message', 'Logged out successfully.');
 });
 
 test('no se puede hacer logout sin autenticación', function () {

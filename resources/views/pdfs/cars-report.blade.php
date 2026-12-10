@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <style>
@@ -30,40 +30,40 @@
 </head>
 <body>
 
-    <h1>Informe de la flota</h1>
-    <p class="subtitle">Generado el {{ now()->format('d/m/Y H:i') }}</p>
+    <h1>{{ __('Fleet report') }}</h1>
+    <p class="subtitle">{{ __('Generated on') }} {{ now()->format('d/m/Y H:i') }}</p>
 
     {{-- Estadísticas generales --}}
-    <h2>Resumen general</h2>
+    <h2>{{ __('Overview') }}</h2>
     <table class="stats">
         <tr>
             <td>
                 <div class="num">{{ $totalCoches }}</div>
-                <div class="label">Vehículos en catálogo</div>
+                <div class="label">{{ __('Vehicles in the catalogue') }}</div>
             </td>
             <td>
                 <div class="num">{{ number_format($precioMedio, 0, ',', '.') }} €</div>
-                <div class="label">Tarifa media</div>
+                <div class="label">{{ __('Average rate') }}</div>
             </td>
             <td>
                 <div class="num">{{ number_format($precioMin, 0, ',', '.') }} €</div>
-                <div class="label">Tarifa mínima</div>
+                <div class="label">{{ __('Minimum rate') }}</div>
             </td>
             <td>
                 <div class="num">{{ number_format($precioMax, 0, ',', '.') }} €</div>
-                <div class="label">Tarifa máxima</div>
+                <div class="label">{{ __('Maximum rate') }}</div>
             </td>
         </tr>
     </table>
 
     {{-- Marcas más publicadas --}}
-    <h2>Marcas más publicadas</h2>
+    <h2>{{ __('Makes with most vehicles') }}</h2>
     <table class="makers-table">
         <thead>
             <tr>
-                <th>Marca</th>
-                <th>Vehículos</th>
-                <th>Tarifa media</th>
+                <th>{{ __('Make') }}</th>
+                <th>{{ __('Vehicles') }}</th>
+                <th>{{ __('Average rate') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -78,18 +78,18 @@
     </table>
 
     {{-- Listado completo --}}
-    <h2>Listado de vehículos</h2>
+    <h2>{{ __('Vehicle list') }}</h2>
     <table class="cars-table">
         <thead>
             <tr>
                 <th>#</th>
-                <th>Vehículo</th>
-                <th>Año</th>
+                <th>{{ __('Vehicle') }}</th>
+                <th>{{ __('Year') }}</th>
                 <th>Km</th>
-                <th>Combustible</th>
-                <th>Sucursal</th>
-                <th>Tarifa</th>
-                <th>Matrícula</th>
+                <th>{{ __('Fuel') }}</th>
+                <th>{{ __('Branch') }}</th>
+                <th>{{ __('Rate') }}</th>
+                <th>{{ __('Plate') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -99,7 +99,7 @@
                 <td>{{ $car->maker->name }} {{ $car->model->name }}</td>
                 <td>{{ $car->year }}</td>
                 <td>{{ number_format($car->mileage, 0, ',', '.') }}</td>
-                <td>{{ $car->fuelType->name }}</td>
+                <td>{{ __($car->fuelType->name) }}</td>
                 <td>{{ $car->branch->name }}</td>
                 <td>{{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}</td>
                 <td>{{ $car->plate }}</td>
@@ -109,7 +109,7 @@
     </table>
 
     <div class="footer">
-        {{ config('app.name') }} — Informe generado automáticamente
+        {{ config('app.name') }} — {{ __('Report generated automatically') }}
     </div>
 
 </body>

@@ -108,7 +108,7 @@
                     <h3 class="font-bold text-gray-900 mb-3">{{ __('Workshop') }}</h3>
                     <dl class="text-sm space-y-1.5">
                         <div class="flex justify-between"><dt class="text-gray-600">{{ __('Work orders opened') }}</dt><dd class="tabular-nums">{{ $report['workshop']['opened'] }}</dd></div>
-                        <div class="flex justify-between"><dt class="text-gray-600">{{ __('Completed') }}</dt><dd class="tabular-nums">{{ $report['workshop']['completed'] }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-600">{{ __('Completed orders') }}</dt><dd class="tabular-nums">{{ $report['workshop']['completed'] }}</dd></div>
                         <div class="flex justify-between"><dt class="text-gray-600">{{ __('Cost') }}</dt><dd class="tabular-nums">{{ $eur($report['workshop']['cost']) }}</dd></div>
                     </dl>
                 </div>

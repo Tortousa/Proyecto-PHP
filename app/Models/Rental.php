@@ -19,28 +19,28 @@ class Rental extends Model
     use HasFactory;
 
     public const STATUSES = [
-        'requested' => 'Solicitado',
-        'confirmed' => 'Confirmado',
-        'rejected'  => 'Rechazado',
-        'active'    => 'En curso',
-        'completed' => 'Completado',
-        'cancelled' => 'Cancelado',
+        'requested' => 'Requested',
+        'confirmed' => 'Confirmed',
+        'rejected'  => 'Rejected',
+        'active'    => 'In progress',
+        'completed' => 'Completed',
+        'cancelled' => 'Cancelled',
     ];
 
     // Estados que ocupan el vehículo en su intervalo de fechas
     public const BLOCKING_STATUSES = ['requested', 'confirmed', 'active'];
 
     public const PAYMENT_STATUSES = [
-        'unpaid'   => 'Pendiente de pago',
-        'paid'     => 'Pagado',
-        'refunded' => 'Reembolsado',
+        'unpaid'   => 'Unpaid',
+        'paid'     => 'Paid',
+        'refunded' => 'Reimbursed',
     ];
 
     public const DEPOSIT_STATUSES = [
-        'pending'  => 'Pendiente',
-        'held'     => 'Retenida',
-        'returned' => 'Devuelta',
-        'retained' => 'Ejecutada',
+        'pending'  => 'Pending',
+        'held'     => 'Held',
+        'returned' => 'Refunded',
+        'retained' => 'Retained',
     ];
 
     protected $fillable = [
@@ -173,10 +173,10 @@ class Rental extends Model
     public function addExtra(Extra $extra, int $quantity = 1): void
     {
         if (!$extra->is_active) {
-            throw new InvalidArgumentException("El extra {$extra->code} no está disponible.");
+            throw new InvalidArgumentException("Extra {$extra->code} is not available.");
         }
         if ($quantity < 1 || $quantity > $extra->max_quantity) {
-            throw new InvalidArgumentException("Cantidad no válida para {$extra->code}: máximo {$extra->max_quantity}.");
+            throw new InvalidArgumentException("Invalid quantity for {$extra->code}: maximum {$extra->max_quantity}.");
         }
 
         $agreed      = $this->extras()->whereKey($extra->id)->first()?->pivot;

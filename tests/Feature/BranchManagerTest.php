@@ -104,7 +104,7 @@ test('al cambiar de provincia se vacía la ciudad', function () {
 
 test('el gerente no puede dar de alta sucursales', function () {
     Livewire::actingAs($this->manager)->test(BranchManager::class)
-        ->assertDontSee('+ Nueva sucursal')
+        ->assertDontSee('+ New branch')
         ->call('create')
         ->assertForbidden();
 });
@@ -175,7 +175,7 @@ test('desactivar una sucursal saca sus coches del catálogo y no deja reservarlo
 
 test('el gerente no puede activar ni desactivar su sucursal', function () {
     Livewire::actingAs($this->manager)->test(BranchManager::class)
-        ->assertDontSee('Desactivar')
+        ->assertDontSee('Deactivate')
         ->call('toggleActive', $this->branch->id)
         ->assertForbidden();
 });

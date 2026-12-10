@@ -1,11 +1,11 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Editar usuario — ' . $user->name)
+@section('title', __('Edit user') . ' — ' . $user->name)
 
 @section('header')
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-2xl font-bold text-white">Editar usuario</h1>
+            <h1 class="text-2xl font-bold text-white">{{ __('Edit user') }}</h1>
             <p class="text-gray-400 text-sm mt-0.5">{{ $user->name }}</p>
         </div>
         <a href="{{ route('admin.users.show', $user) }}"
@@ -23,28 +23,28 @@
             <form action="{{ route('admin.users.update', $user) }}" method="POST" class="space-y-5">
                 @csrf @method('PATCH')
 
-                <x-form-input name="name" label="Nombre" :value="$user->name" :required="true" />
-                <x-form-input name="email" label="Email" type="email" :value="$user->email" :required="true" />
-                <x-form-input name="phone" label="Teléfono" :value="$user->phone" />
+                <x-form-input name="name" :label="__('Name')" :value="$user->name" :required="true" />
+                <x-form-input name="email" :label="__('Email')" type="email" :value="$user->email" :required="true" />
+                <x-form-input name="phone" :label="__('Phone')" :value="$user->phone" />
 
-                <x-form-select name="rol" label="Rol" :placeholder="false" :selected="$user->rol"
+                <x-form-select name="rol" :label="__('Role')" :placeholder="false" :selected="$user->rol"
                     :options="collect(\App\Models\User::ROLES)->map(fn ($label) => __($label))" />
 
-                <x-form-select name="branch_id" label="Sucursal (obligatoria para el personal)" placeholder="Sin sucursal"
+                <x-form-select name="branch_id" :label="__('Branch (required for staff)')" :placeholder="__('No branch')"
                     :options="$branches" :selected="$user->branch_id" />
 
                 <div class="border-t border-gray-100 pt-5">
-                    <p class="text-xs text-gray-400 mb-4">Deja en blanco para mantener la contraseña actual.</p>
+                    <p class="text-xs text-gray-400 mb-4">{{ __('Leave blank to keep the current password.') }}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <x-form-input name="password" label="Nueva contraseña" type="password" autocomplete="new-password" />
-                        <x-form-input name="password_confirmation" label="Confirmar contraseña" type="password" autocomplete="new-password" />
+                        <x-form-input name="password" :label="__('New password')" type="password" autocomplete="new-password" />
+                        <x-form-input name="password_confirmation" :label="__('Confirm password')" type="password" autocomplete="new-password" />
                     </div>
                 </div>
 
                 <div class="pt-2">
                     <button type="submit"
                             class="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-black rounded-xl transition">
-                        Guardar cambios
+                        {{ __('Save changes') }}
                     </button>
                 </div>
 

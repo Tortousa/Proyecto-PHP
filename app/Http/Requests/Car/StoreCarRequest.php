@@ -66,22 +66,22 @@ class StoreCarRequest extends FormRequest
     public function bodyParameters(): array
     {
         return [
-            'branch_id'    => ['description' => 'Sucursal a la que pertenece el vehículo (obligatorio para admin).', 'example' => 1],
-            'maker_id'     => ['description' => 'ID de la marca.', 'example' => 1],
-            'model_id'     => ['description' => 'ID del modelo (debe ser de la marca indicada).', 'example' => 1],
-            'car_type_id'  => ['description' => 'ID del tipo de vehículo (turismo, SUV, furgoneta, moto).', 'example' => 1],
-            'fuel_type_id' => ['description' => 'ID del tipo de combustible.', 'example' => 1],
-            'year'         => ['description' => 'Año de matriculación.', 'example' => 2023],
-            'plate'        => ['description' => 'Matrícula (única).', 'example' => '1234KLM'],
-            'vin'          => ['description' => 'Número de bastidor (17 caracteres).', 'example' => 'WVWZZZ1KZAW000001'],
-            'mileage'      => ['description' => 'Kilometraje actual.', 'example' => 25000],
-            'daily_rate'   => ['description' => 'Tarifa diaria en euros.', 'example' => 45],
-            'deposit'      => ['description' => 'Fianza en euros (no es ingreso, se devuelve).', 'example' => 300],
-            'description'  => ['description' => 'Descripción del vehículo.', 'example' => 'Turismo compacto, ideal para ciudad.'],
-            'published'    => ['description' => 'Si es visible en el catálogo público.', 'example' => true],
-            'features'     => ['description' => 'IDs del equipamiento de serie.', 'example' => [1, 2]],
-            'images'       => ['description' => 'Listado de imágenes del vehículo (opcional).'],
-            'images.*'     => ['description' => 'Cada imagen: jpg, jpeg, png, gif o webp (máx. 5 MB).'],
+            'branch_id'    => ['description' => 'Branch the vehicle belongs to (required for admin).', 'example' => 1],
+            'maker_id'     => ['description' => 'Make ID.', 'example' => 1],
+            'model_id'     => ['description' => 'Model ID (must belong to the given make).', 'example' => 1],
+            'car_type_id'  => ['description' => 'Vehicle type ID (car, SUV, van, motorbike).', 'example' => 1],
+            'fuel_type_id' => ['description' => 'Fuel type ID.', 'example' => 1],
+            'year'         => ['description' => 'Registration year.', 'example' => 2023],
+            'plate'        => ['description' => 'Plate (unique).', 'example' => '1234KLM'],
+            'vin'          => ['description' => 'VIN (17 characters).', 'example' => 'WVWZZZ1KZAW000001'],
+            'mileage'      => ['description' => 'Current mileage.', 'example' => 25000],
+            'daily_rate'   => ['description' => 'Daily rate in euros.', 'example' => 45],
+            'deposit'      => ['description' => 'Deposit in euros (not revenue, it is refunded).', 'example' => 300],
+            'description'  => ['description' => 'Vehicle description.', 'example' => 'Compact car, ideal for the city.'],
+            'published'    => ['description' => 'Whether it is visible in the public catalogue.', 'example' => true],
+            'features'     => ['description' => 'IDs of the standard equipment.', 'example' => [1, 2]],
+            'images'       => ['description' => 'Vehicle images (optional).'],
+            'images.*'     => ['description' => 'Each image: jpg, jpeg, png, gif or webp (max 5 MB).'],
         ];
     }
 }

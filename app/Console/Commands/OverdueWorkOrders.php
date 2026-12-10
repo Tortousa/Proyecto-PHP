@@ -10,7 +10,7 @@ use Illuminate\Console\Command;
 class OverdueWorkOrders extends Command
 {
     protected $signature = 'app:overdue-work-orders';
-    protected $description = 'Lista las órdenes de taller sin cerrar que han pasado su fecha prevista';
+    protected $description = 'Lists open work orders that have passed their expected end date';
 
     public function handle(): int
     {
@@ -22,21 +22,21 @@ class OverdueWorkOrders extends Command
             ->get();
 
         if ($orders->isEmpty()) {
-            $this->info('No hay órdenes de taller retrasadas.');
+            $this->info(__('There are no overdue work orders.'));
 
             return self::SUCCESS;
         }
 
-        $this->table(['Orden', 'Vehículo', 'Sucursal', 'Tipo', 'Estado', 'Fin previsto', 'Mecánico'], $orders->map(fn (WorkOrder $o) => [
+        $this->table([__('Order'), __('Vehicle'), __('Branch'), __('Type'), __('Status'), __('Expected end'), __('Mechanic')], $orders->map(fn (WorkOrder $o) => [
             $o->id,
             $o->car->maker->name . ' ' . $o->car->model->name . ' · ' . $o->car->plate,
             $o->car->branch?->code,
-            WorkOrder::TYPES[$o->type] ?? $o->type,
-            WorkOrder::STATUSES[$o->status] ?? $o->status,
+            __(WorkOrder::TYPES[$o->type] ?? $o->type),
+            __(WorkOrder::STATUSES[$o->status] ?? $o->status),
             $o->end_date->format('d/m/Y'),
-            $o->mechanic?->name ?? 'Sin asignar',
+            $o->mechanic?->name ?? __('Unassigned'),
         ]));
-        $this->warn("{$orders->count()} órdenes retrasadas.");
+        $this->warn(__(':count overdue work orders.', ['count' => $orders->count()]));
 
         return self::SUCCESS;
     }

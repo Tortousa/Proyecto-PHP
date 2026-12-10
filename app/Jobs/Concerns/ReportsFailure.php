@@ -21,9 +21,9 @@ trait ReportsFailure
     public function failed(?Throwable $exception): void
     {
         $job     = class_basename(static::class);
-        $message = $exception?->getMessage() ?? 'Error desconocido';
+        $message = $exception?->getMessage() ?? 'Unknown error';
 
-        Log::error("Job {$job} fallido tras {$this->tries} intentos: {$message}", ['context' => $this->failureContext()]);
+        Log::error("Job {$job} failed after {$this->tries} attempts: {$message}", ['context' => $this->failureContext()]);
 
         $admins = User::where('rol', User::ADMIN)->get();
         if ($admins->isEmpty()) {
@@ -33,7 +33,7 @@ trait ReportsFailure
         try {
             Mail::to($admins)->send(new JobFailedMail($job, $message, $this->failureContext()));
         } catch (Throwable $mailError) {
-            Log::warning("No se pudo avisar por email del fallo de {$job}: {$mailError->getMessage()}");
+            Log::warning("Could not email the failure of {$job}: {$mailError->getMessage()}");
         }
     }
 

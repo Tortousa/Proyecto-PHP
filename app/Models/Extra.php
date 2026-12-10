@@ -14,8 +14,8 @@ class Extra extends Model
     use HasFactory;
 
     public const PRICING_TYPES = [
-        'per_day'    => 'Por día',
-        'per_rental' => 'Por alquiler',
+        'per_day'    => 'Per day',
+        'per_rental' => 'Per rental',
     ];
 
     protected $fillable = [

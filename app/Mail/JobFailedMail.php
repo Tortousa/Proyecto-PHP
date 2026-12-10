@@ -23,7 +23,7 @@ class JobFailedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Envío fallido: ' . $this->job,
+            subject: __('Failed delivery: :job', ['job' => $this->job]),
         );
     }
 

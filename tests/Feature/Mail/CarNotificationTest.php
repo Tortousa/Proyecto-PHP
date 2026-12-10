@@ -44,7 +44,7 @@ test('CarPublishedMail tiene el asunto con marca y modelo y usa su vista', funct
 
     $mail = new CarPublishedMail($car);
 
-    $mail->assertHasSubject('Nuevo vehículo en el catálogo — ' . $car->maker->name . ' ' . $car->model->name);
+    $mail->assertHasSubject('New vehicle in the catalogue — ' . $car->maker->name . ' ' . $car->model->name);
     expect($mail->content()->view)->toBe('emails.car-published');
 });
 
@@ -58,7 +58,7 @@ test('StatsReportMail expone las estadísticas y usa su vista', function () {
         ->and($mail->drafts)->toBe(3)
         ->and($mail->users)->toBe(4)
         ->and($mail->content()->view)->toBe('emails.stats-report');
-    $mail->assertHasSubject('Informe de estadísticas — ' . now()->format('d/m/Y H:i'));
+    $mail->assertHasSubject('Statistics report — ' . now()->format('d/m/Y H:i'));
 });
 
 // ── SendCarPublishedEmailJob ──────────────────────────────────────────────────

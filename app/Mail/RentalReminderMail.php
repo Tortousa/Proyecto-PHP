@@ -19,7 +19,7 @@ class RentalReminderMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Mañana recoges tu ' . $this->rental->car->maker->name . ' ' . $this->rental->car->model->name,
+            subject: __('Tomorrow you pick up your :car', ['car' => $this->rental->car->maker->name . ' ' . $this->rental->car->model->name]),
         );
     }
 

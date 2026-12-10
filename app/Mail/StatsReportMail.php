@@ -21,7 +21,7 @@ class StatsReportMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Informe de estadísticas — ' . now()->format('d/m/Y H:i'),
+            subject: __('Statistics report') . ' — ' . now()->format('d/m/Y H:i'),
         );
     }
 

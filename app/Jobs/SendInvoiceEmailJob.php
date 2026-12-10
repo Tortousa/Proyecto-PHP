@@ -27,6 +27,6 @@ class SendInvoiceEmailJob implements ShouldQueue
 
     protected function failureContext(): string
     {
-        return 'Factura ' . $this->invoice->number . ' para ' . $this->invoice->rental?->customer?->email;
+        return __('Invoice :number for :email', ['number' => $this->invoice->number, 'email' => $this->invoice->rental?->customer?->email]);
     }
 }

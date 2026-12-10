@@ -114,8 +114,8 @@ test('el cliente recibe la confirmación o el rechazo', function (string $status
         return $mail->hasTo($this->customer->email) && str_contains($mail->envelope()->subject, $subject);
     });
 })->with([
-    'confirmada' => ['confirmed', 'Tu reserva está confirmada'],
-    'rechazada'  => ['rejected', 'no se ha podido confirmar'],
+    'confirmada' => ['confirmed', 'Your rental is confirmed'],
+    'rechazada'  => ['rejected', 'could not be confirmed'],
 ]);
 
 test('al devolver el coche el cliente recibe la factura con el PDF adjunto', function () {
@@ -140,7 +140,7 @@ test('los emails se pintan con los datos de la reserva', function () {
     $rental = Rental::factory()->status('confirmed')->create(['car_id' => $this->car->id, 'customer_id' => $this->customer->id]);
 
     (new RentalRequestedMail($rental))->assertSeeInHtml($this->customer->name)->assertSeeInHtml($this->car->plate);
-    (new RentalDecisionMail($rental))->assertSeeInHtml('Tu reserva está confirmada')->assertSeeInHtml($this->branch->name);
+    (new RentalDecisionMail($rental))->assertSeeInHtml('Your rental is confirmed')->assertSeeInHtml($this->branch->name);
 
     $rental->update(['status' => 'completed']);
     $invoice = Invoice::issueFor($rental->fresh());
@@ -152,7 +152,7 @@ test('el PDF de la factura se genera con el desglose', function () {
     $invoice = Invoice::issueFor($rental);
 
     $html = view('pdfs.invoice', ['invoice' => $invoice, 'rental' => $rental, 'logoBase64' => null])->render();
-    expect($html)->toContain($invoice->number)->toContain('Base imponible')->toContain(e($this->customer->name)); // e(): sale escapado (apóstrofos)
+    expect($html)->toContain($invoice->number)->toContain('Taxable base')->toContain(e($this->customer->name)); // e(): sale escapado (apóstrofos)
 
     $pdf = app(\App\Services\PdfService::class)->invoice($invoice);
     expect(substr($pdf, 0, 4))->toBe('%PDF');

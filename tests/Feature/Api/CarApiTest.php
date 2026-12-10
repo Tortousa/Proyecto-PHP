@@ -65,7 +65,7 @@ test('el listado público devuelve los vehículos publicados con tarifa y sucurs
         ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.tarifa_dia', 40)
-        ->assertJsonPath('data.0.sucursal', $this->branch->name);
+        ->assertJsonPath('data.0.branch', $this->branch->name);
 });
 
 test('el listado no incluye vehículos fuera de catálogo', function () {
@@ -79,7 +79,7 @@ test('se puede ver el detalle de un vehículo con tarifa, fianza y equipamiento'
         ->assertOk()
         ->assertJsonPath('data.id', $this->car->id)
         ->assertJsonPath('data.tarifa.daily_rate', 40)
-        ->assertJsonPath('data.sucursal.code', $this->branch->code)
+        ->assertJsonPath('data.branch.code', $this->branch->code)
         ->assertJsonStructure(['data' => ['equipamiento', 'imagenes']]);
 });
 
@@ -127,7 +127,7 @@ test('un gerente da de alta un vehículo en su sucursal', function () {
         ->postJson('/api/cars', apiCarPayload($this->ref))
         ->assertCreated()
         ->assertJsonPath('data.plate', '4321KLM')
-        ->assertJsonPath('data.sucursal.id', $this->branch->id);
+        ->assertJsonPath('data.branch.id', $this->branch->id);
 
     Event::assertDispatched(\App\Events\CarPublished::class);
 });

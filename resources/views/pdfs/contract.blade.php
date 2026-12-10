@@ -76,7 +76,7 @@
         <table class="data">
             <tr><td class="label">{{ __('Make and model') }}</td><td>{{ $car->maker->name }} {{ $car->model->name }} ({{ $car->year }})</td></tr>
             <tr><td class="label">{{ __('Plate') }} · VIN</td><td>{{ $car->plate ?? '—' }} · {{ $car->vin }}</td></tr>
-            <tr><td class="label">{{ __('Type') }} · {{ __('Fuel') }}</td><td>{{ $car->carType?->name }} · {{ $car->fuelType?->name }}</td></tr>
+            <tr><td class="label">{{ __('Type') }} · {{ __('Fuel') }}</td><td>{{ __($car->carType?->name ?? '') }} · {{ __($car->fuelType?->name ?? '') }}</td></tr>
         </table>
 
         <h2>{{ __('Rental period') }}</h2>
@@ -101,7 +101,7 @@
             </tr>
             @if($rental->insurance)
                 <tr>
-                    <td>{{ __('Insurance') }} {{ $rental->insurance->name }} ({{ __('excess') }} {{ $eur($rental->insurance_deductible) }})</td>
+                    <td>{{ __('Insurance') }} {{ __($rental->insurance->name) }} ({{ __('excess') }} {{ $eur($rental->insurance_deductible) }})</td>
                     <td class="num">{{ $rental->days }}</td>
                     <td class="num">{{ $eur($rental->insurance_daily_rate) }}/{{ __('day') }}</td>
                     <td class="num">{{ $eur($rental->insurance_amount) }}</td>
@@ -109,7 +109,7 @@
             @endif
             @foreach($rental->extras as $extra)
                 <tr>
-                    <td>{{ $extra->name }}</td>
+                    <td>{{ __($extra->name) }}</td>
                     <td class="num">{{ $extra->pivot->quantity }}</td>
                     <td class="num">{{ $eur($extra->pivot->unit_price) }}{{ $extra->pivot->pricing_type === 'per_day' ? '/' . __('day') : '' }}</td>
                     <td class="num">{{ $eur($extra->pivot->subtotal) }}</td>

@@ -15,10 +15,10 @@ class Feature extends Model
     public $timestamps = false;
 
     public const CATEGORIES = [
-        'seguridad'  => 'Seguridad',
-        'confort'    => 'Confort',
+        'seguridad'  => 'Safety',
+        'confort'    => 'Comfort',
         'multimedia' => 'Multimedia',
-        'conduccion' => 'Conducción',
+        'conduccion' => 'Driving',
     ];
 
     protected $fillable = ['slug', 'name', 'category'];

@@ -29,21 +29,21 @@ class DatabaseSeeder extends Seeder
 
     // tipo => [tarifa diaria mínima, máxima, fianza]
     private const TYPES = [
-        'Turismo'   => [29, 55, 300],
+        'Car'       => [29, 55, 300],
         'SUV'       => [49, 89, 500],
-        'Furgoneta' => [59, 99, 600],
-        'Moto'      => [25, 45, 200],
+        'Van'       => [59, 99, 600],
+        'Motorbike' => [25, 45, 200],
     ];
 
     // marca => [modelo => tipo]
     private const MODELS = [
-        'Seat'       => ['Ibiza' => 'Turismo', 'León' => 'Turismo', 'Ateca' => 'SUV'],
-        'Toyota'     => ['Yaris' => 'Turismo', 'Corolla' => 'Turismo', 'C-HR' => 'SUV'],
-        'Renault'    => ['Clio' => 'Turismo', 'Kangoo' => 'Furgoneta', 'Trafic' => 'Furgoneta'],
-        'Volkswagen' => ['Golf' => 'Turismo', 'T-Roc' => 'SUV', 'Transporter' => 'Furgoneta'],
-        'Ford'       => ['Transit Custom' => 'Furgoneta', 'Puma' => 'SUV'],
-        'Yamaha'     => ['NMAX 125' => 'Moto', 'MT-07' => 'Moto'],
-        'Honda'      => ['PCX 125' => 'Moto', 'CB500X' => 'Moto'],
+        'Seat'       => ['Ibiza' => 'Car', 'León' => 'Car', 'Ateca' => 'SUV'],
+        'Toyota'     => ['Yaris' => 'Car', 'Corolla' => 'Car', 'C-HR' => 'SUV'],
+        'Renault'    => ['Clio' => 'Car', 'Kangoo' => 'Van', 'Trafic' => 'Van'],
+        'Volkswagen' => ['Golf' => 'Car', 'T-Roc' => 'SUV', 'Transporter' => 'Van'],
+        'Ford'       => ['Transit Custom' => 'Van', 'Puma' => 'SUV'],
+        'Yamaha'     => ['NMAX 125' => 'Motorbike', 'MT-07' => 'Motorbike'],
+        'Honda'      => ['PCX 125' => 'Motorbike', 'CB500X' => 'Motorbike'],
     ];
 
     // provincia => [ciudad => [[código, nombre, dirección, teléfono], ...]]
@@ -99,7 +99,7 @@ class DatabaseSeeder extends Seeder
             CarType::create(['name' => $type]);
         }
 
-        foreach (['Gasolina', 'Diésel', 'Eléctrico', 'Híbrido'] as $fuel) {
+        foreach (['Petrol', 'Diesel', 'Electric', 'Hybrid'] as $fuel) {
             FuelType::create(['name' => $fuel]);
         }
 
@@ -112,24 +112,24 @@ class DatabaseSeeder extends Seeder
 
         // El equipamiento base (ABS, climatizador...) lo crea la migración de features
         Feature::firstOrCreate(['slug' => 'apple_carplay'], ['name' => 'Apple CarPlay / Android Auto', 'category' => 'multimedia']);
-        Feature::firstOrCreate(['slug' => 'rear_camera'], ['name' => 'Cámara trasera', 'category' => 'seguridad']);
+        Feature::firstOrCreate(['slug' => 'rear_camera'], ['name' => 'Rear camera', 'category' => 'seguridad']);
 
         $extras = [
-            ['GPS', 'Navegador GPS', 'per_day', 5, 1],
-            ['CHILD_SEAT', 'Silla infantil', 'per_day', 6, 2],
-            ['EXTRA_DRIVER', 'Conductor adicional', 'per_day', 8, 2],
-            ['SNOW_CHAINS', 'Cadenas para nieve', 'per_rental', 15, 1],
-            ['WIFI', 'Router wifi portátil', 'per_day', 4, 1],
-            ['HELMET', 'Casco adicional (motos)', 'per_rental', 10, 1],
+            ['GPS', 'GPS navigator', 'per_day', 5, 1],
+            ['CHILD_SEAT', 'Child seat', 'per_day', 6, 2],
+            ['EXTRA_DRIVER', 'Additional driver', 'per_day', 8, 2],
+            ['SNOW_CHAINS', 'Snow chains', 'per_rental', 15, 1],
+            ['WIFI', 'Portable wifi router', 'per_day', 4, 1],
+            ['HELMET', 'Extra helmet (motorbikes)', 'per_rental', 10, 1],
         ];
         foreach ($extras as [$code, $name, $type, $price, $max]) {
             Extra::create(['code' => $code, 'name' => $name, 'pricing_type' => $type, 'price' => $price, 'max_quantity' => $max]);
         }
 
         $insurances = [
-            ['BASIC', 'Básico', 'Responsabilidad civil obligatoria.', 0, 1000],
-            ['PLUS', 'Plus', 'Daños propios con franquicia reducida.', 12, 400],
-            ['PREMIUM', 'Premium', 'Cobertura total sin franquicia, lunas y neumáticos.', 22, 0],
+            ['BASIC', 'Basic', 'Compulsory third-party liability.', 0, 1000],
+            ['PLUS', 'Plus', 'Own damage with reduced excess.', 12, 400],
+            ['PREMIUM', 'Premium', 'Full cover with no excess, glass and tyres included.', 22, 0],
         ];
         foreach ($insurances as [$code, $name, $description, $daily, $deductible]) {
             Insurance::create(compact('code', 'name', 'description') + ['daily_price' => $daily, 'deductible' => $deductible]);
@@ -210,12 +210,12 @@ class DatabaseSeeder extends Seeder
                     'maker_id'     => $model->maker_id,
                     'model_id'     => $model->id,
                     'car_type_id'  => $types[$typeName],
-                    'fuel_type_id' => $typeName === 'Moto' ? $fuels['Gasolina'] : $this->faker->randomElement($fuels->all()),
+                    'fuel_type_id' => $typeName === 'Motorbike' ? $fuels['Petrol'] : $this->faker->randomElement($fuels->all()),
                     'daily_rate'   => $this->faker->numberBetween($min, $max),
                     'deposit'      => $deposit,
                 ]);
 
-                if ($typeName !== 'Moto') {
+                if ($typeName !== 'Motorbike') {
                     $car->features()->sync($this->faker->randomElements($features->all(), $this->faker->numberBetween(4, 8)));
                 }
             }

@@ -29,23 +29,23 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => [
-                'description' => 'Nombre completo del usuario.',
+                'description' => 'User full name.',
                 'example'     => 'Iker Martínez',
             ],
             'email' => [
-                'description' => 'Correo electrónico único. Se guarda en minúsculas.',
+                'description' => 'Unique email. Stored in lowercase.',
                 'example'     => 'iker@example.com',
             ],
             'phone' => [
-                'description' => 'Teléfono de contacto del usuario.',
+                'description' => 'User contact phone.',
                 'example'     => '600123456',
             ],
             'password' => [
-                'description' => 'Contraseña. Debe cumplir las reglas mínimas de seguridad.',
+                'description' => 'Password. It must meet the minimum security rules.',
                 'example'     => 'Password123',
             ],
             'password_confirmation' => [
-                'description' => 'Confirmación de la contraseña. Debe coincidir con password.',
+                'description' => 'Password confirmation. It must match password.',
                 'example'     => 'Password123',
             ],
         ];

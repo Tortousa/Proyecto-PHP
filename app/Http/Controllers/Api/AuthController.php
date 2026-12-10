@@ -39,7 +39,7 @@ class AuthController extends Controller
         // 201  → HTTP Created (recurso creado correctamente)
         return $this->success(
             ['user' => new UserResource($user), 'token' => $token],
-            ['message' => 'Usuario registrado correctamente.'],
+            ['message' => __('User registered successfully.')],
             201
         );
     }
@@ -65,7 +65,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         // data → null porque al cerrar sesión no hay recurso que devolver
-        return $this->success(null, ['message' => 'Sesión cerrada correctamente.']);
+        return $this->success(null, ['message' => __('Logged out successfully.')]);
     }
 
     public function user(Request $request): JsonResponse

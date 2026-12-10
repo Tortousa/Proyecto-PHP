@@ -21,7 +21,7 @@ class InvoiceMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Tu factura ' . $this->invoice->number . ' — Segunda Marcha',
+            subject: __('Your invoice :number', ['number' => $this->invoice->number]) . ' — Segunda Marcha',
         );
     }
 

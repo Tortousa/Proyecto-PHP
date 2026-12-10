@@ -8,8 +8,8 @@ use Illuminate\Console\Command;
 // Alquileres en curso cuya fecha de devolución ya ha pasado y el coche no se ha devuelto.
 class OverdueReturns extends Command
 {
-    protected $signature = 'app:overdue-returns {--branch= : Código de sucursal (p. ej. VLC01)}';
-    protected $description = 'Lista los alquileres en curso con la devolución vencida';
+    protected $signature = 'app:overdue-returns {--branch= : Branch code (e.g. VLC01)}';
+    protected $description = 'Lists active rentals whose return date has passed';
 
     public function handle(): int
     {
@@ -21,12 +21,12 @@ class OverdueReturns extends Command
             ->get();
 
         if ($rentals->isEmpty()) {
-            $this->info('No hay devoluciones vencidas.');
+            $this->info(__('There are no overdue returns.'));
 
             return self::SUCCESS;
         }
 
-        $this->table(['Reserva', 'Cliente', 'Teléfono', 'Vehículo', 'Debía volver', 'Días de retraso', 'Sucursal'], $rentals->map(fn (Rental $r) => [
+        $this->table([__('Rental'), __('Customer'), __('Phone'), __('Vehicle'), __('Due back'), __('Days late'), __('Branch')], $rentals->map(fn (Rental $r) => [
             $r->id,
             $r->customer->name,
             $r->customer->phone ?? '—',
@@ -35,7 +35,7 @@ class OverdueReturns extends Command
             (int) $r->end_date->diffInDays(now()->startOfDay()),
             $r->returnBranch?->code,
         ]));
-        $this->warn("{$rentals->count()} devoluciones vencidas.");
+        $this->warn(__(':count overdue returns.', ['count' => $rentals->count()]));
 
         return self::SUCCESS;
     }

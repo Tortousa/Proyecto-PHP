@@ -31,7 +31,7 @@ class CarResource extends JsonResource
                 'fuel_type' => $this->fuelType->name,
             ],
 
-            'sucursal'         => new BranchResource($this->whenLoaded('branch')),
+            'branch'           => new BranchResource($this->whenLoaded('branch')),
             'equipamiento'     => $this->whenLoaded('features', fn () => $this->features->pluck('name')),
             'imagen_principal' => $this->primaryImage?->url,
             'imagenes'         => CarImageResource::collection($this->whenLoaded('images')),

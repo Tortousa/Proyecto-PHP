@@ -3,7 +3,7 @@
      El corazón cambia de color según el estado $isFavourite. --}}
 <div>
     <button wire:click="toggle"
-            title="{{ $isFavourite ? 'Quitar de favoritos' : 'Añadir a favoritos' }}"
+            title="{{ $isFavourite ? __('Remove from favourites') : __('Add to favourites') }}"
             class="p-1.5 rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:scale-110 transition-transform">
         <svg xmlns="http://www.w3.org/2000/svg"
              class="h-5 w-5 transition-colors {{ $isFavourite ? 'text-red-500 fill-red-500' : 'text-gray-400' }}"

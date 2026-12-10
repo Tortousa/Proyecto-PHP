@@ -22,7 +22,7 @@ class CarSummaryResource extends JsonResource
                 'car_type' => $this->carType->name,
             ],
 
-            'sucursal'         => $this->branch?->name,
+            'branch'           => $this->branch?->name,
             'ubicacion'        => $this->branch?->city?->name,
             'imagen_principal' => $this->primaryImage?->url,
         ];

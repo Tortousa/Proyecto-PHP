@@ -5,30 +5,32 @@
 </head>
 <body style="font-family: sans-serif; color: #333; padding: 24px;">
 
-    <h2>Nuevo vehículo en el catálogo</h2>
+    <h2>{{ __('New vehicle in the catalogue') }}</h2>
 
-    <p>Hola,</p>
+    <p>{{ __('Hello,') }}</p>
 
-    <p>El vehículo <strong>{{ $car->maker->name }} {{ $car->model->name }} ({{ $car->year }})</strong>
-    de la sucursal <strong>{{ $car->branch->name }}</strong> ya está visible en el catálogo público.</p>
+    <p>{!! __('The vehicle :car from branch :branch is now visible in the public catalogue.', [
+        'car'    => '<strong>' . e($car->maker->name . ' ' . $car->model->name . ' (' . $car->year . ')') . '</strong>',
+        'branch' => '<strong>' . e($car->branch->name) . '</strong>',
+    ]) !!}</p>
 
     <table style="margin-top: 16px; border-collapse: collapse; width: 100%; max-width: 400px;">
         <tr>
-            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Tarifa diaria</td>
+            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">{{ __('Daily rate') }}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}</td>
         </tr>
         <tr>
-            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Kilómetros</td>
+            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">{{ __('Mileage') }}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ number_format($car->mileage, 0, ',', '.') }} km</td>
         </tr>
         <tr>
-            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">Sucursal</td>
+            <td style="padding: 8px; border: 1px solid #ddd; background: #f9f9f9;">{{ __('Branch') }}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ $car->branch->name }} ({{ $car->city->name }})</td>
         </tr>
     </table>
 
     <p style="margin-top: 32px; color: #888; font-size: 13px;">
-        Recibes este email porque gestionas esta sucursal de Segunda Marcha.
+        {{ __('You receive this email because you manage this Segunda Marcha branch.') }}
     </p>
 
 </body>

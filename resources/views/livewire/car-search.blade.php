@@ -30,7 +30,7 @@
                                transition-all duration-200 cursor-pointer focus:bg-white">
                     <option value="">{{ __('All fuel types') }}</option>
                     @foreach($fuelTypes as $ft)
-                        <option value="{{ $ft->id }}">{{ $ft->name }}</option>
+                        <option value="{{ $ft->id }}">{{ __($ft->name) }}</option>
                     @endforeach
                 </select>
 
@@ -93,7 +93,7 @@
                            focus:ring-2 focus:ring-yellow-400 outline-none w-full cursor-pointer">
                 <option value="">{{ __('All fuel types') }}</option>
                 @foreach($fuelTypes as $ft)
-                    <option value="{{ $ft->id }}">{{ $ft->name }}</option>
+                    <option value="{{ $ft->id }}">{{ __($ft->name) }}</option>
                 @endforeach
             </select>
 
@@ -183,7 +183,7 @@
                         {{-- Fuel badge --}}
                         @if($car->fuelType)
                             <span class="absolute bottom-2 left-2 badge-dark text-xs">
-                                {{ $car->fuelType->name }}
+                                {{ __($car->fuelType->name) }}
                             </span>
                         @endif
                     </div>

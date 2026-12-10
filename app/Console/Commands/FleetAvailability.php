@@ -11,8 +11,8 @@ use Illuminate\Support\Carbon;
 // (usa el scope Car::availableBetween: sin reservas ni taller en esas fechas).
 class FleetAvailability extends Command
 {
-    protected $signature = 'app:fleet-availability {start : Fecha de inicio (Y-m-d)} {end : Fecha de fin (Y-m-d)}';
-    protected $description = 'Muestra cuántos vehículos del catálogo están libres en cada sucursal entre dos fechas';
+    protected $signature = 'app:fleet-availability {start : Start date (Y-m-d)} {end : End date (Y-m-d)}';
+    protected $description = 'Shows how many catalogue vehicles are free at each branch between two dates';
 
     public function handle(): int
     {
@@ -20,13 +20,13 @@ class FleetAvailability extends Command
             $start = Carbon::parse($this->argument('start'))->toDateString();
             $end   = Carbon::parse($this->argument('end'))->toDateString();
         } catch (\Throwable) {
-            $this->error('Las fechas deben tener el formato Y-m-d.');
+            $this->error(__('Dates must use the Y-m-d format.'));
 
             return self::INVALID;
         }
 
         if ($end < $start) {
-            $this->error('La fecha de fin no puede ser anterior a la de inicio.');
+            $this->error(__('The end date cannot be earlier than the start date.'));
 
             return self::INVALID;
         }
@@ -38,8 +38,8 @@ class FleetAvailability extends Command
             return [$branch->code, $branch->name, $total, $free, $total - $free];
         });
 
-        $this->table(['Código', 'Sucursal', 'En catálogo', 'Libres', 'Ocupados'], $rows);
-        $this->info("Libres del {$start} al {$end}: {$rows->sum(3)} de {$rows->sum(2)}.");
+        $this->table([__('Code'), __('Branch'), __('In catalogue'), __('Free'), __('Booked')], $rows);
+        $this->info(__('Free from :start to :end: :free of :total.', ['start' => $start, 'end' => $end, 'free' => $rows->sum(3), 'total' => $rows->sum(2)]));
 
         return self::SUCCESS;
     }

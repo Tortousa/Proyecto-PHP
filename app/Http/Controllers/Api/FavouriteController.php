@@ -43,7 +43,7 @@ class FavouriteController extends Controller
             ->where('car_id', $car->id)
             ->first();
 
-        abort_unless($pivot, 404, 'Este coche no está en tus favoritos.');
+        abort_unless($pivot, 404, __('This vehicle is not in your favourites.'));
 
         return $this->success([
             'id'       => $car->id,
@@ -60,7 +60,7 @@ class FavouriteController extends Controller
         $user = $request->user();
 
         if ($user->favouriteCars()->where('car_id', $car->id)->exists()) {
-            return $this->success([], ['message' => 'Ya está en favoritos.'], 409);
+            return $this->success([], ['message' => __('It is already in your favourites.')], 409);
         }
 
         $request->validate(['notes' => 'nullable|string|max:500']);
@@ -72,7 +72,7 @@ class FavouriteController extends Controller
 
         return $this->success(
             ['favourite' => true, 'notes' => $request->input('notes'), 'added_at' => now()->toDateTimeString()],
-            ['message' => 'Añadido a favoritos.'],
+            ['message' => __('Added to favourites.')],
             201
         );
     }
@@ -84,7 +84,7 @@ class FavouriteController extends Controller
         abort_unless(
             $user->favouriteCars()->where('car_id', $car->id)->exists(),
             404,
-            'Este coche no está en tus favoritos.'
+            __('This vehicle is not in your favourites.')
         );
 
         $request->validate(['notes' => 'nullable|string|max:500']);
@@ -106,7 +106,7 @@ class FavouriteController extends Controller
         abort_unless(
             $user->favouriteCars()->where('car_id', $car->id)->exists(),
             404,
-            'Este coche no está en tus favoritos.'
+            __('This vehicle is not in your favourites.')
         );
 
         $user->favouriteCars()->detach($car->id);
@@ -131,7 +131,7 @@ class FavouriteController extends Controller
 
         return $this->success(
             ['favourite' => true, 'notes' => $request->input('notes'), 'added_at' => now()->toDateTimeString()],
-            ['message' => 'Añadido a favoritos.']
+            ['message' => __('Added to favourites.')]
         );
     }
 }

@@ -27,7 +27,7 @@
 
             @if($car->fuelType)
                 <span class="absolute bottom-2 left-2 badge-dark text-xs">
-                    {{ $car->fuelType->name }}
+                    {{ __($car->fuelType->name) }}
                 </span>
             @endif
         </div>

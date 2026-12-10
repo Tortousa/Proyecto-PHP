@@ -50,9 +50,9 @@ class BranchForm extends Form
     public function validationAttributes(): array
     {
         return [
-            'code' => 'código', 'name' => 'nombre', 'state_id' => 'provincia', 'city_id' => 'ciudad',
-            'address' => 'dirección', 'phone' => 'teléfono', 'email' => 'email',
-            'opens_at' => 'hora de apertura', 'closes_at' => 'hora de cierre',
+            'code' => __('code'), 'name' => __('name'), 'state_id' => __('province'), 'city_id' => __('city'),
+            'address' => __('address'), 'phone' => __('phone'), 'email' => __('email'),
+            'opens_at' => __('opening time'), 'closes_at' => __('closing time'),
         ];
     }
 

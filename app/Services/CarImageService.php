@@ -14,10 +14,10 @@ class CarImageService
 
     // Color de fondo según el tipo de vehículo [R, G, B]
     private const TYPE_COLORS = [
-        'turismo'   => [30, 58, 95],
+        'car'       => [30, 58, 95],
         'suv'       => [22, 78, 60],
-        'furgoneta' => [120, 63, 18],
-        'moto'      => [110, 26, 36],
+        'van'       => [120, 63, 18],
+        'motorbike' => [110, 26, 36],
     ];
 
     // Guarda cada archivo subido en storage y crea su registro en la BD.

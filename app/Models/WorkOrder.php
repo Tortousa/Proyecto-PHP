@@ -14,15 +14,15 @@ class WorkOrder extends Model
     use HasFactory;
 
     public const TYPES = [
-        'breakdown'   => 'Avería',
-        'maintenance' => 'Revisión',
-        'inspection'  => 'Inspección',
+        'breakdown'   => 'Breakdown',
+        'maintenance' => 'Service',
+        'inspection'  => 'Inspection',
     ];
 
     public const STATUSES = [
-        'open'        => 'Abierta',
-        'in_progress' => 'En curso',
-        'completed'   => 'Completada',
+        'open'        => 'Open',
+        'in_progress' => 'In progress',
+        'completed'   => 'Completed',
     ];
 
     public const BLOCKING_STATUSES = ['open', 'in_progress'];
