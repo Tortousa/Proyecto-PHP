@@ -1,3 +1,7 @@
 # Authenticating requests
 
-This API is not authenticated.
+To authenticate requests, include an **`Authorization`** header with the value **`"Bearer {YOUR_TOKEN}"`**.
+
+All authenticated endpoints are marked with a `requires authentication` badge in the documentation below.
+
+Get a token with <code>POST /api/auth/login</code> (or register) and send it as <code>Authorization: Bearer {token}</code>.

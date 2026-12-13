@@ -6,12 +6,14 @@ use App\Events\CarPublished;
 use App\Events\RentalDecided;
 use App\Events\RentalRequested;
 use App\Events\RentalReturned;
+use App\Events\StaffAccountCreated;
 use App\Events\UserRegistered;
 use App\Listeners\NotifyBranchOfRentalRequest;
 use App\Listeners\NotifyCarPublished;
 use App\Listeners\NotifyCustomerOfRentalDecision;
 use App\Listeners\SendInvoiceToCustomer;
 use App\Listeners\SendEmailVerification;
+use App\Listeners\SendStaffInvitation;
 use App\Listeners\SendWelcomeMail;
 use App\Models\Branch;
 use App\Models\Car;
@@ -42,6 +44,7 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(RentalRequested::class, NotifyBranchOfRentalRequest::class);
         Event::listen(RentalDecided::class, NotifyCustomerOfRentalDecision::class);
         Event::listen(RentalReturned::class, SendInvoiceToCustomer::class);
+        Event::listen(StaffAccountCreated::class, SendStaffInvitation::class);
 
         // Registramos las políticas de acceso
         Gate::policy(Car::class, CarPolicy::class);

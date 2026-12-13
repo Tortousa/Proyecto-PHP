@@ -139,7 +139,7 @@
             </button>
         </div>
     @else
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+        <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
              wire:loading.class="opacity-50 pointer-events-none">
 
             @foreach($cars as $car)
@@ -147,7 +147,7 @@
 
                 {{-- Favourite --}}
                 @auth
-                <div class="absolute top-3 right-3 z-10">
+                <div class="absolute top-2 right-2 sm:top-3 sm:right-3 z-10">
                     <button wire:click="toggleFavourite({{ $car->id }})"
                             class="w-8 h-8 rounded-full glass flex items-center justify-center
                                    hover:scale-110 transition-transform duration-150 shadow-sm">
@@ -189,7 +189,7 @@
                     </div>
 
                     {{-- Info --}}
-                    <div class="p-4">
+                    <div class="p-3 sm:p-4">
                         <h3 class="font-bold text-gray-900 text-sm truncate leading-snug">
                             {{ $car->maker->name ?? '—' }} {{ $car->model->name ?? '—' }}
                         </h3>
@@ -203,11 +203,11 @@
                             @endif
                         </p>
                         <div class="flex items-center justify-between mt-3.5 pt-3.5 border-t border-gray-50">
-                            <span class="price-tag text-xl">
+                            <span class="price-tag text-base sm:text-xl">
                                 {{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}
                             </span>
                             <span class="text-xs text-gray-400 group-hover:text-yellow-500
-                                         transition-colors duration-150 font-medium flex items-center gap-0.5">
+                                         transition-colors duration-150 font-medium hidden sm:flex items-center gap-0.5">
                                 {{ __('View') }}
                                 <svg class="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5"
                                      fill="none" stroke="currentColor" viewBox="0 0 24 24">

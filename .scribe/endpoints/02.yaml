@@ -1,0 +1,440 @@
+name: Branches
+description: 'Active branches (public). Admin manages everything; a branch manager only edits contact details and opening hours of their own branch.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/branches
+    metadata:
+      custom: []
+      groupName: Branches
+      groupDescription: 'Active branches (public). Admin manages everything; a branch manager only edits contact details and opening hours of their own branch.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":[{"id":2,"code":"VLC02","name":"Segunda Marcha Aeropuerto de Valencia","city":"Valencia","address":"Carretera del Aeropuerto s\/n, Manises","phone":"963000102","email":"vlc02@segundamarcha.test","opens_at":"09:00","closes_at":"20:00","is_active":true},{"id":3,"code":"ALC01","name":"Segunda Marcha Alicante Estaci\u00f3n","city":"Alicante","address":"Avenida de Salamanca 2","phone":"965000201","email":"alc01@segundamarcha.test","opens_at":"09:00","closes_at":"20:00","is_active":true},{"id":5,"code":"BCN01","name":"Segunda Marcha Barcelona Sants","city":"Barcelona","address":"Pla\u00e7a dels Pa\u00efsos Catalans 1","phone":"930000401","email":"bcn01@segundamarcha.test","opens_at":"09:00","closes_at":"20:00","is_active":true},{"id":4,"code":"MAD01","name":"Segunda Marcha Madrid Atocha","city":"Madrid","address":"Plaza del Emperador Carlos V 5","phone":"910000301","email":"mad01@segundamarcha.test","opens_at":"09:00","closes_at":"20:00","is_active":true},{"id":1,"code":"VLC01","name":"Segunda Marcha Valencia Centro","city":"Valencia","address":"Calle de Col\u00f3n 20","phone":"963000101","email":"vlc01@segundamarcha.test","opens_at":"09:00","closes_at":"20:00","is_active":true}],"meta":{"total":5}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/branches/{branch_id}'
+    metadata:
+      custom: []
+      groupName: Branches
+      groupDescription: 'Active branches (public). Admin manages everything; a branch manager only edits contact details and opening hours of their own branch.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      branch_id:
+        custom: []
+        name: branch_id
+        description: 'The ID of the branch.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      branch_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":{"id":1,"code":"VLC01","name":"Segunda Marcha Valencia Centro","city":"Valencia","address":"Calle de Col\u00f3n 20","phone":"963000101","email":"vlc01@segundamarcha.test","opens_at":"09:00","closes_at":"20:00","is_active":true},"meta":[]}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/branches
+    metadata:
+      custom: []
+      groupName: Branches
+      groupDescription: 'Active branches (public). Admin manages everything; a branch manager only edits contact details and opening hours of their own branch.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      code:
+        custom: []
+        name: code
+        description: 'Unique alphanumeric code (stored in upper case). Must contain only letters and numbers. Must not be greater than 10 characters.'
+        required: true
+        example: VLC2
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      name:
+        custom: []
+        name: name
+        description: 'Branch name. Must not be greater than 255 characters.'
+        required: true
+        example: 'Valencia Port'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      city_id:
+        custom: []
+        name: city_id
+        description: 'City ID (see the cities table). Must match an existing stored value.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      address:
+        custom: []
+        name: address
+        description: 'Street address. Must not be greater than 255 characters.'
+        required: true
+        example: 'Av. del Puerto 12'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Contact phone. Must not be greater than 45 characters.'
+        required: true
+        example: '963000000'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Contact email. Must be a valid email address. Must not be greater than 255 characters.'
+        required: false
+        example: port@segundamarcha.test
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      opens_at:
+        custom: []
+        name: opens_at
+        description: 'Opening time (HH:MM). Must be a valid date in the format <code>H:i</code>.'
+        required: true
+        example: '09:00'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      closes_at:
+        custom: []
+        name: closes_at
+        description: 'Closing time (HH:MM), after the opening time. Must be a valid date in the format <code>H:i</code>. Must be a date after <code>opens_at</code>.'
+        required: true
+        example: '20:00'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      is_active:
+        custom: []
+        name: is_active
+        description: 'Whether the branch is open for rentals. Admin only.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      code: VLC2
+      name: 'Valencia Port'
+      city_id: 1
+      address: 'Av. del Puerto 12'
+      phone: '963000000'
+      email: port@segundamarcha.test
+      opens_at: '09:00'
+      closes_at: '20:00'
+      is_active: true
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3V5EgbkvZcDPa166h8fd4ae'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/branches/{branch_id}'
+    metadata:
+      custom: []
+      groupName: Branches
+      groupDescription: 'Active branches (public). Admin manages everything; a branch manager only edits contact details and opening hours of their own branch.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      branch_id:
+        custom: []
+        name: branch_id
+        description: 'The ID of the branch.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      branch_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      code:
+        custom: []
+        name: code
+        description: 'Unique alphanumeric code (stored in upper case). Must contain only letters and numbers. Must not be greater than 10 characters.'
+        required: false
+        example: VLC2
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      name:
+        custom: []
+        name: name
+        description: 'Branch name. Must not be greater than 255 characters.'
+        required: false
+        example: 'Valencia Port'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      city_id:
+        custom: []
+        name: city_id
+        description: 'City ID (see the cities table). Must match an existing stored value.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      address:
+        custom: []
+        name: address
+        description: 'Street address. Must not be greater than 255 characters.'
+        required: false
+        example: 'Av. del Puerto 12'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Contact phone. Must not be greater than 45 characters.'
+        required: false
+        example: '963000000'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Contact email. Must be a valid email address. Must not be greater than 255 characters.'
+        required: false
+        example: port@segundamarcha.test
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      opens_at:
+        custom: []
+        name: opens_at
+        description: 'Opening time (HH:MM). Must be a valid date in the format <code>H:i</code>.'
+        required: false
+        example: '09:00'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      closes_at:
+        custom: []
+        name: closes_at
+        description: 'Closing time (HH:MM), after the opening time. Must be a valid date in the format <code>H:i</code>. Must be a date after <code>opens_at</code>.'
+        required: false
+        example: '20:00'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      is_active:
+        custom: []
+        name: is_active
+        description: 'Whether the branch is open for rentals. Admin only.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      code: VLC2
+      name: 'Valencia Port'
+      city_id: 1
+      address: 'Av. del Puerto 12'
+      phone: '963000000'
+      email: port@segundamarcha.test
+      opens_at: '09:00'
+      closes_at: '20:00'
+      is_active: true
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3V5EgbkvZcDPa166h8fd4ae'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/branches/{branch_id}'
+    metadata:
+      custom: []
+      groupName: Branches
+      groupDescription: 'Active branches (public). Admin manages everything; a branch manager only edits contact details and opening hours of their own branch.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      branch_id:
+        custom: []
+        name: branch_id
+        description: 'The ID of the branch.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      branch_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3V5EgbkvZcDPa166h8fd4ae'
+    controller: null
+    method: null
+    route: null

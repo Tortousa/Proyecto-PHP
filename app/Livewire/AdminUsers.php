@@ -2,79 +2,115 @@
 
 namespace App\Livewire;
 
-use App\Models\User;
+use App\Events\StaffAccountCreated;
+use App\Livewire\Forms\UserForm;
 use App\Models\Branch;
+use App\Models\User;
+use App\Services\AccountService;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-// Componente Livewire para el panel de administración de usuarios.
-// Permite buscar, editar nombre/email/rol y eliminar usuarios en tiempo real.
-// Solo accesible desde rutas protegidas con middleware rol:admin.
+// Panel de usuarios del admin (CRUD completo):
+// - Crear: alta de personal; el empleado recibe un correo para elegir su contraseña.
+// - Leer: listado con buscador.
+// - Editar: nombre, email, rol y sucursal.
+// - Borrar: cierra la cuenta; si tiene historial se anonimiza (AccountService).
+// Cada acción se comprueba con UserPolicy, no solo con el middleware de la página.
 class AdminUsers extends Component
 {
     use WithPagination;
 
+    public UserForm $form;
+
     public string $search = '';
+
+    // null = sin formulario abierto; 0 = alta; id = edición
     public ?int $editingId = null;
-    public string $editName = '';
-    public string $editEmail = '';
-    public string $editRol = 'user';
-    public ?int $editBranchId = null;
 
     public function updatingSearch(): void
     {
         $this->resetPage();
     }
 
+    public function create(): void
+    {
+        $this->authorize('create', User::class);
+
+        $this->form->reset();
+        $this->form->resetValidation();
+        $this->editingId = 0;
+    }
+
     public function edit(int $userId): void
     {
         $user = User::findOrFail($userId);
-        $this->editingId  = $userId;
-        $this->editName   = $user->name;
-        $this->editEmail  = $user->email;
-        $this->editRol    = $user->rol;
-        $this->editBranchId = $user->branch_id;
+        $this->authorize('update', $user);
+
+        $this->form->resetValidation();
+        $this->form->load($user);
+        $this->editingId = $user->id;
     }
 
     public function save(): void
     {
-        $this->validate([
-            'editName'  => 'required|string|max:255',
-            'editEmail' => 'required|email|max:255|unique:users,email,' . $this->editingId,
-            'editRol'   => ['required', 'in:' . implode(',', array_keys(User::ROLES))],
-            'editBranchId' => ['required_if:editRol,' . implode(',', User::BRANCH_ROLES), 'nullable', 'integer', 'exists:branches,id'],
-        ]);
+        if ($this->form->user) {
+            $this->authorize('update', $this->form->user);
+        } else {
+            $this->authorize('create', User::class);
+        }
 
-        User::findOrFail($this->editingId)->update([
-            'name' => $this->editName,
-            'email' => $this->editEmail,
-            'rol' => $this->editRol,
-            'branch_id' => in_array($this->editRol, User::BRANCH_ROLES, true) ? $this->editBranchId : null,
-        ]);
+        $isNew = !$this->form->user;
+        $user  = $this->form->save();
 
-        $this->editingId = null;
+        if ($isNew) {
+            StaffAccountCreated::dispatch($user);
+            session()->flash('users_success', __('User created. An email has been sent to :email to choose a password.', ['email' => $user->email]));
+        } else {
+            session()->flash('users_success', __('User saved: :name', ['name' => $user->name]));
+        }
+
+        $this->cancel();
     }
 
     public function cancel(): void
     {
         $this->editingId = null;
+        $this->form->reset();
+        $this->form->resetValidation();
     }
 
-    public function delete(int $userId): void
+    public function delete(int $userId, AccountService $accounts): void
     {
-        abort_unless(auth()->user()?->hasRole('admin'), 403);
-        User::findOrFail($userId)->delete();
+        $user = User::findOrFail($userId);
+        $this->authorize('remove', $user);
+
+        try {
+            $result = $accounts->close($user);
+        } catch (ValidationException $e) {
+            session()->flash('users_error', $e->errors()['account'][0]);
+
+            return;
+        }
+
+        session()->flash('users_success', $result === AccountService::ANONYMIZED
+            ? __('The user had rentals or workshop orders: their personal data has been removed and the history kept.')
+            : __('User deleted.'));
     }
 
     public function render()
     {
-        $users = User::with('branch')->withCount('rentals')->when($this->search, fn($q) =>
-            $q->where('name', 'like', "%{$this->search}%")
-              ->orWhere('email', 'like', "%{$this->search}%")
-        )->paginate(10);
+        $users = User::with('branch')->withCount('rentals')
+            ->when($this->search, fn ($q) => $q->where(fn ($q) => $q
+                ->where('name', 'like', "%{$this->search}%")
+                ->orWhere('email', 'like', "%{$this->search}%")))
+            ->orderByRaw('anonymized_at is not null') // las cuentas cerradas, al final
+            ->orderBy('name')
+            ->paginate(10);
 
-        $branches = Branch::orderBy('name')->get();
-
-        return view('livewire.admin-users', compact('users', 'branches'));
+        return view('livewire.admin-users', [
+            'users'    => $users,
+            'branches' => Branch::orderBy('name')->get(),
+        ]);
     }
 }

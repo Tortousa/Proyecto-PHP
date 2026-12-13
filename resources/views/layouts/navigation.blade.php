@@ -3,16 +3,16 @@
         <div class="flex items-center justify-between h-15 py-3">
 
             {{-- Logo + main links --}}
-            <div class="flex items-center gap-8">
+            <div class="flex items-center gap-4 xl:gap-8 min-w-0">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
                     <img src="{{ asset('images/logo.png') }}" alt="Segunda Marcha"
                          class="h-8 w-auto transition-transform duration-200 group-hover:scale-105">
-                    <span class="text-white font-bold text-base hidden sm:block tracking-tight">
+                    <span class="text-white font-bold text-base hidden xl:block tracking-tight">
                         Segunda<span class="text-yellow-400"> Marcha</span>
                     </span>
                 </a>
 
-                <div class="hidden sm:flex items-center gap-0.5">
+                <div class="hidden lg:flex items-center gap-0.5">
                     <a href="{{ route('dashboard') }}"
                        class="px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150
                               {{ request()->routeIs('dashboard') ? 'nav-link-active' : 'nav-link-idle' }}">
@@ -77,7 +77,7 @@
             </div>
 
             {{-- Right side --}}
-            <div class="hidden sm:flex items-center gap-2">
+            <div class="hidden lg:flex items-center gap-2 shrink-0">
 
                 {{-- Language switcher --}}
                 <div class="flex items-center rounded-lg border border-gray-700 overflow-hidden">
@@ -85,14 +85,14 @@
                        class="px-2.5 py-1.5 text-xs font-semibold transition-all duration-150
                               {{ app()->getLocale() === 'es'
                                  ? 'bg-yellow-400 text-gray-900'
-                                 : 'text-gray-400 hover:text-white hover:bg-gray-800' }}">
+                                 : 'nav-link-idle' }}">
                         ES
                     </a>
                     <a href="{{ route('lang.switch', 'en') }}"
                        class="px-2.5 py-1.5 text-xs font-semibold transition-all duration-150
                               {{ app()->getLocale() === 'en'
                                  ? 'bg-yellow-400 text-gray-900'
-                                 : 'text-gray-400 hover:text-white hover:bg-gray-800' }}">
+                                 : 'nav-link-idle' }}">
                         EN
                     </a>
                 </div>
@@ -116,7 +116,7 @@
                                         text-gray-900 font-black text-xs shrink-0">
                                 {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                             </div>
-                            <span class="hidden lg:block max-w-32 truncate text-sm font-medium">
+                            <span class="hidden xl:block max-w-32 truncate text-sm font-medium">
                                 {{ Auth::user()->name }}
                             </span>
                             <svg class="h-3.5 w-3.5 text-gray-500 group-hover:text-gray-300 transition-colors"
@@ -159,7 +159,7 @@
 
             {{-- Mobile hamburger --}}
             <button @click="open = !open"
-                    class="sm:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-all">
+                    class="lg:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-all">
                 <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                     <path :class="{'hidden': open, 'inline-flex': !open}" class="inline-flex"
                           stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -171,7 +171,24 @@
     </div>
 
     {{-- Mobile menu --}}
-    <div :class="{'block': open, 'hidden': !open}" class="hidden sm:hidden bg-gray-800 border-t border-gray-700/60">
+    <div :class="{'block': open, 'hidden': !open}" class="hidden lg:hidden bg-gray-800 border-t border-gray-700/60">
+        {{-- Idioma y alta de vehículo (en escritorio están a la derecha de la barra) --}}
+        <div class="px-4 pt-3 flex items-center justify-between gap-3">
+            <div class="flex items-center rounded-lg border border-gray-700 overflow-hidden">
+                @foreach(['es' => 'ES', 'en' => 'EN'] as $locale => $label)
+                    <a href="{{ route('lang.switch', $locale) }}"
+                       class="px-3 py-1.5 text-xs font-semibold transition-all duration-150
+                              {{ app()->getLocale() === $locale ? 'bg-yellow-400 text-gray-900' : 'nav-link-idle' }}">
+                        {{ $label }}
+                    </a>
+                @endforeach
+            </div>
+            @auth
+                @can('create', \App\Models\Car::class)
+                    <a href="{{ route('cars.create') }}" class="btn-primary-sm text-xs font-bold px-4 py-2">{{ __('+ Vehicle') }}</a>
+                @endcan
+            @endauth
+        </div>
         @auth
         <div class="px-4 py-3 space-y-1">
             <a href="{{ route('dashboard') }}"

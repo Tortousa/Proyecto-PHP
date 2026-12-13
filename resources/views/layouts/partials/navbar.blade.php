@@ -35,14 +35,12 @@
                      :class="scrolled ? 'border-white/20' : 'border-gray-400'">
                     <a href="{{ route('lang.switch', 'es') }}"
                        class="px-2.5 py-1.5 text-xs font-semibold transition-all duration-150
-                              {{ app()->getLocale() === 'es' ? 'bg-yellow-400 text-gray-900' : 'hover:bg-white/10' }}"
-                       :class="scrolled ? '{{ app()->getLocale() === 'es' ? '' : 'text-gray-400 hover:text-white' }}' : '{{ app()->getLocale() === 'es' ? '' : 'text-gray-700 hover:text-gray-900' }}'">
+                              {{ app()->getLocale() === 'es' ? 'bg-yellow-400 text-gray-900' : 'text-gray-300 hover:text-white hover:bg-white/10' }}">
                         ES
                     </a>
                     <a href="{{ route('lang.switch', 'en') }}"
                        class="px-2.5 py-1.5 text-xs font-semibold transition-all duration-150
-                              {{ app()->getLocale() === 'en' ? 'bg-yellow-400 text-gray-900' : 'hover:bg-white/10' }}"
-                       :class="scrolled ? '{{ app()->getLocale() === 'en' ? '' : 'text-gray-400 hover:text-white' }}' : '{{ app()->getLocale() === 'en' ? '' : 'text-gray-700 hover:text-gray-900' }}'">
+                              {{ app()->getLocale() === 'en' ? 'bg-yellow-400 text-gray-900' : 'text-gray-300 hover:text-white hover:bg-white/10' }}">
                         EN
                     </a>
                 </div>

@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+// Cuentas cerradas que tenían historial (reservas, facturas, órdenes de taller):
+// en vez de borrarlas se anonimizan y se marca cuándo (AccountService::close).
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->timestamp('anonymized_at')->nullable()->after('email_verified_at');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('anonymized_at');
+        });
+    }
+};

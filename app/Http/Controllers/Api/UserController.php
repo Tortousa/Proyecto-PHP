@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Concerns\ApiResponses;
+use App\Http\Controllers\Controller;
 use App\Http\Resources\CarSummaryResource;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\Authenticated;
+use Knuckles\Scribe\Attributes\Group;
 
+#[Group('Users', 'Profile of the authenticated user and user list for admins.')]
+#[Authenticated]
 class UserController extends Controller
 {
     // Importa el método $this->success() que envuelve toda respuesta en {data, meta}

@@ -76,7 +76,7 @@
         @if($user->favouriteCars->isEmpty())
             <p class="text-center text-gray-400 py-8">{{ __('This user has no favourites.') }}</p>
         @else
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 @foreach($user->favouriteCars as $car)
                     <x-car-card :car="$car" />
                 @endforeach

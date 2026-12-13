@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>Laravel API Documentation</title>
+    <title>Segunda Marcha API Documentation</title>
 
     <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
 
@@ -26,7 +26,7 @@
             </style>
 
     <script>
-        var tryItOutBaseUrl = "http://localhost";
+        var tryItOutBaseUrl = "http://127.0.0.1:8000";
         var useCsrf = Boolean();
         var csrfUrl = "/sanctum/csrf-cookie";
     </script>
@@ -66,73 +66,167 @@
                     <a href="#authenticating-requests">Authenticating requests</a>
                 </li>
                             </ul>
-                    <ul id="tocify-header-endpoints" class="tocify-header">
-                <li class="tocify-item level-1" data-unique="endpoints">
-                    <a href="#endpoints">Endpoints</a>
+                    <ul id="tocify-header-auth" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="auth">
+                    <a href="#auth">Auth</a>
                 </li>
-                                    <ul id="tocify-subheader-endpoints" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="endpoints-POSTapi-auth-register">
-                                <a href="#endpoints-POSTapi-auth-register">POST api/auth/register</a>
+                                    <ul id="tocify-subheader-auth" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="auth-POSTapi-auth-register">
+                                <a href="#auth-POSTapi-auth-register">POST api/auth/register</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-auth-login">
-                                <a href="#endpoints-POSTapi-auth-login">POST api/auth/login</a>
+                                                                                <li class="tocify-item level-2" data-unique="auth-POSTapi-auth-login">
+                                <a href="#auth-POSTapi-auth-login">POST api/auth/login</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-cars">
-                                <a href="#endpoints-GETapi-cars">GET api/cars</a>
+                                                                                <li class="tocify-item level-2" data-unique="auth-POSTapi-auth-logout">
+                                <a href="#auth-POSTapi-auth-logout">POST api/auth/logout</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-cars--car_id-">
-                                <a href="#endpoints-GETapi-cars--car_id-">GET api/cars/{car_id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="auth-GETapi-auth-me">
+                                <a href="#auth-GETapi-auth-me">GET api/auth/me</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-catalog-makers">
-                                <a href="#endpoints-GETapi-catalog-makers">GET api/catalog/makers</a>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-cars" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="cars">
+                    <a href="#cars">Cars</a>
+                </li>
+                                    <ul id="tocify-subheader-cars" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="cars-GETapi-cars">
+                                <a href="#cars-GETapi-cars">GET api/cars</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-catalog-fuel-types">
-                                <a href="#endpoints-GETapi-catalog-fuel-types">GET api/catalog/fuel-types</a>
+                                                                                <li class="tocify-item level-2" data-unique="cars-GETapi-cars--car_id-">
+                                <a href="#cars-GETapi-cars--car_id-">GET api/cars/{car_id}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-catalog-car-types">
-                                <a href="#endpoints-GETapi-catalog-car-types">GET api/catalog/car-types</a>
+                                                                                <li class="tocify-item level-2" data-unique="cars-POSTapi-cars">
+                                <a href="#cars-POSTapi-cars">POST api/cars</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-admin-users">
-                                <a href="#endpoints-GETapi-admin-users">GET api/admin/users</a>
+                                                                                <li class="tocify-item level-2" data-unique="cars-PUTapi-cars--car_id-">
+                                <a href="#cars-PUTapi-cars--car_id-">PUT api/cars/{car_id}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-auth-logout">
-                                <a href="#endpoints-POSTapi-auth-logout">POST api/auth/logout</a>
+                                                                                <li class="tocify-item level-2" data-unique="cars-DELETEapi-cars--car_id-">
+                                <a href="#cars-DELETEapi-cars--car_id-">DELETE api/cars/{car_id}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-auth-me">
-                                <a href="#endpoints-GETapi-auth-me">GET api/auth/me</a>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-catalogue" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="catalogue">
+                    <a href="#catalogue">Catalogue</a>
+                </li>
+                                    <ul id="tocify-subheader-catalogue" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="catalogue-GETapi-catalog-makers">
+                                <a href="#catalogue-GETapi-catalog-makers">GET api/catalog/makers</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-user-me">
-                                <a href="#endpoints-GETapi-user-me">GET api/user/me</a>
+                                                                                <li class="tocify-item level-2" data-unique="catalogue-GETapi-catalog-fuel-types">
+                                <a href="#catalogue-GETapi-catalog-fuel-types">GET api/catalog/fuel-types</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-user-favourites">
-                                <a href="#endpoints-GETapi-user-favourites">GET api/user/favourites</a>
+                                                                                <li class="tocify-item level-2" data-unique="catalogue-GETapi-catalog-car-types">
+                                <a href="#catalogue-GETapi-catalog-car-types">GET api/catalog/car-types</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-cars">
-                                <a href="#endpoints-POSTapi-cars">POST api/cars</a>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-branches" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="branches">
+                    <a href="#branches">Branches</a>
+                </li>
+                                    <ul id="tocify-subheader-branches" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="branches-GETapi-branches">
+                                <a href="#branches-GETapi-branches">GET api/branches</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTapi-cars--car_id-">
-                                <a href="#endpoints-PUTapi-cars--car_id-">PUT api/cars/{car_id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="branches-GETapi-branches--branch_id-">
+                                <a href="#branches-GETapi-branches--branch_id-">GET api/branches/{branch_id}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEapi-cars--car_id-">
-                                <a href="#endpoints-DELETEapi-cars--car_id-">DELETE api/cars/{car_id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="branches-POSTapi-branches">
+                                <a href="#branches-POSTapi-branches">POST api/branches</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-cars--car_id--favourite">
-                                <a href="#endpoints-POSTapi-cars--car_id--favourite">POST api/cars/{car_id}/favourite</a>
+                                                                                <li class="tocify-item level-2" data-unique="branches-PUTapi-branches--branch_id-">
+                                <a href="#branches-PUTapi-branches--branch_id-">PUT api/branches/{branch_id}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-favourites">
-                                <a href="#endpoints-GETapi-favourites">GET api/favourites</a>
+                                                                                <li class="tocify-item level-2" data-unique="branches-DELETEapi-branches--branch_id-">
+                                <a href="#branches-DELETEapi-branches--branch_id-">DELETE api/branches/{branch_id}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-favourites--car_id-">
-                                <a href="#endpoints-GETapi-favourites--car_id-">GET api/favourites/{car_id}</a>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-extras" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="extras">
+                    <a href="#extras">Extras</a>
+                </li>
+                                    <ul id="tocify-subheader-extras" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="extras-GETapi-extras">
+                                <a href="#extras-GETapi-extras">GET api/extras</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-favourites--car_id-">
-                                <a href="#endpoints-POSTapi-favourites--car_id-">POST api/favourites/{car_id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="extras-GETapi-extras--extra_id-">
+                                <a href="#extras-GETapi-extras--extra_id-">GET api/extras/{extra_id}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTapi-favourites--car_id-">
-                                <a href="#endpoints-PUTapi-favourites--car_id-">PUT api/favourites/{car_id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="extras-POSTapi-extras">
+                                <a href="#extras-POSTapi-extras">POST api/extras</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEapi-favourites--car_id-">
-                                <a href="#endpoints-DELETEapi-favourites--car_id-">DELETE api/favourites/{car_id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="extras-PUTapi-extras--extra_id-">
+                                <a href="#extras-PUTapi-extras--extra_id-">PUT api/extras/{extra_id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="extras-DELETEapi-extras--extra_id-">
+                                <a href="#extras-DELETEapi-extras--extra_id-">DELETE api/extras/{extra_id}</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-insurances" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="insurances">
+                    <a href="#insurances">Insurances</a>
+                </li>
+                                    <ul id="tocify-subheader-insurances" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="insurances-GETapi-insurances">
+                                <a href="#insurances-GETapi-insurances">GET api/insurances</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="insurances-GETapi-insurances--insurance_id-">
+                                <a href="#insurances-GETapi-insurances--insurance_id-">GET api/insurances/{insurance_id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="insurances-POSTapi-insurances">
+                                <a href="#insurances-POSTapi-insurances">POST api/insurances</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="insurances-PUTapi-insurances--insurance_id-">
+                                <a href="#insurances-PUTapi-insurances--insurance_id-">PUT api/insurances/{insurance_id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="insurances-DELETEapi-insurances--insurance_id-">
+                                <a href="#insurances-DELETEapi-insurances--insurance_id-">DELETE api/insurances/{insurance_id}</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-favourites" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="favourites">
+                    <a href="#favourites">Favourites</a>
+                </li>
+                                    <ul id="tocify-subheader-favourites" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="favourites-POSTapi-cars--car_id--favourite">
+                                <a href="#favourites-POSTapi-cars--car_id--favourite">POST api/cars/{car_id}/favourite</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="favourites-GETapi-favourites">
+                                <a href="#favourites-GETapi-favourites">GET api/favourites</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="favourites-GETapi-favourites--car_id-">
+                                <a href="#favourites-GETapi-favourites--car_id-">GET api/favourites/{car_id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="favourites-POSTapi-favourites--car_id-">
+                                <a href="#favourites-POSTapi-favourites--car_id-">POST api/favourites/{car_id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="favourites-PUTapi-favourites--car_id-">
+                                <a href="#favourites-PUTapi-favourites--car_id-">PUT api/favourites/{car_id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="favourites-DELETEapi-favourites--car_id-">
+                                <a href="#favourites-DELETEapi-favourites--car_id-">DELETE api/favourites/{car_id}</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-users" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="users">
+                    <a href="#users">Users</a>
+                </li>
+                                    <ul id="tocify-subheader-users" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="users-GETapi-admin-users">
+                                <a href="#users-GETapi-admin-users">GET api/admin/users</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="users-GETapi-user-me">
+                                <a href="#users-GETapi-user-me">GET api/user/me</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="users-GETapi-user-favourites">
+                                <a href="#users-GETapi-user-favourites">GET api/user/favourites</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -145,7 +239,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: June 14, 2026</li>
+        <li>Last updated: December 13, 2026</li>
     </ul>
 </div>
 
@@ -153,22 +247,27 @@
     <div class="dark-box"></div>
     <div class="content">
         <h1 id="introduction">Introduction</h1>
+<p>REST API of Segunda Marcha, a car rental company with several branches: fleet catalogue, branches, extras, insurances and favourites.</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost</code>
+    <strong>Base URL</strong>: <code>http://127.0.0.1:8000</code>
 </aside>
-<pre><code>This documentation aims to provide all the information you need to work with our API.
+<pre><code>Public endpoints (catalogue, branches, extras, insurances) need no token. Endpoints marked **requires authentication** need a Sanctum token: get one with `POST /api/auth/register` or `POST /api/auth/login` and send it as `Authorization: Bearer &lt;token&gt;`.
+
+Every response uses the format `{ "data": ..., "meta": ... }`; paginated lists add `links`.
 
 &lt;aside&gt;As you scroll, you'll see code examples for working with the API in different programming languages in the dark area to the right (or as part of the content on mobile).
 You can switch the language used with the tabs at the top right (or from the nav menu at the top left on mobile).&lt;/aside&gt;</code></pre>
 
         <h1 id="authenticating-requests">Authenticating requests</h1>
-<p>This API is not authenticated.</p>
+<p>To authenticate requests, include an <strong><code>Authorization</code></strong> header with the value <strong><code>"Bearer {YOUR_TOKEN}"</code></strong>.</p>
+<p>All authenticated endpoints are marked with a <code>requires authentication</code> badge in the documentation below.</p>
+<p>Get a token with <code>POST /api/auth/login</code> (or register) and send it as <code>Authorization: Bearer {token}</code>.</p>
 
-        <h1 id="endpoints">Endpoints</h1>
+        <h1 id="auth">Auth</h1>
 
-    
+    <p>Register, log in and get a Sanctum token. Send it as <code>Authorization: Bearer &lt;token&gt;</code>.</p>
 
-                                <h2 id="endpoints-POSTapi-auth-register">POST api/auth/register</h2>
+                                <h2 id="auth-POSTapi-auth-register">POST api/auth/register</h2>
 
 <p>
 </p>
@@ -181,7 +280,7 @@ You can switch the language used with the tabs at the top right (or from the nav
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/auth/register" \
+    "http://127.0.0.1:8000/api/auth/register" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -195,7 +294,7 @@ You can switch the language used with the tabs at the top right (or from the nav
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/auth/register"
+    "http://127.0.0.1:8000/api/auth/register"
 );
 
 const headers = {
@@ -302,7 +401,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="Iker Martínez"
                data-component="body">
     <br>
-<p>Nombre completo del usuario. Must not be greater than 255 characters. Example: <code>Iker Martínez</code></p>
+<p>User full name. Must not be greater than 255 characters. Example: <code>Iker Martínez</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -314,7 +413,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="iker@example.com"
                data-component="body">
     <br>
-<p>Correo electrónico único. Se guarda en minúsculas. Must be a valid email address. Must not be greater than 255 characters. Example: <code>iker@example.com</code></p>
+<p>Unique email. Stored in lowercase. Must be a valid email address. Must not be greater than 255 characters. Example: <code>iker@example.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>phone</code></b>&nbsp;&nbsp;
@@ -326,7 +425,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="600123456"
                data-component="body">
     <br>
-<p>Teléfono de contacto del usuario. Must not be greater than 20 characters. Example: <code>600123456</code></p>
+<p>User contact phone. Must not be greater than 20 characters. Example: <code>600123456</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -338,11 +437,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="Password123"
                data-component="body">
     <br>
-<p>Contraseña. Debe cumplir las reglas mínimas de seguridad. Example: <code>Password123</code></p>
+<p>Password. It must meet the minimum security rules. Example: <code>Password123</code></p>
         </div>
         </form>
 
-                    <h2 id="endpoints-POSTapi-auth-login">POST api/auth/login</h2>
+                    <h2 id="auth-POSTapi-auth-login">POST api/auth/login</h2>
 
 <p>
 </p>
@@ -355,7 +454,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/auth/login" \
+    "http://127.0.0.1:8000/api/auth/login" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -367,7 +466,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/auth/login"
+    "http://127.0.0.1:8000/api/auth/login"
 );
 
 const headers = {
@@ -472,7 +571,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="iker@example.com"
                data-component="body">
     <br>
-<p>Correo electrónico de la cuenta. Must be a valid email address. Example: <code>iker@example.com</code></p>
+<p>Account email. Must be a valid email address. Example: <code>iker@example.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -484,11 +583,283 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="Password123"
                data-component="body">
     <br>
-<p>Contraseña de la cuenta. Example: <code>Password123</code></p>
+<p>Account password. Example: <code>Password123</code></p>
         </div>
         </form>
 
-                    <h2 id="endpoints-GETapi-cars">GET api/cars</h2>
+                    <h2 id="auth-POSTapi-auth-logout">POST api/auth/logout</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-auth-logout">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://127.0.0.1:8000/api/auth/logout" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/auth/logout"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "POST",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-auth-logout">
+</span>
+<span id="execution-results-POSTapi-auth-logout" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-auth-logout"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-auth-logout"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-auth-logout" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-auth-logout">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-auth-logout" data-method="POST"
+      data-path="api/auth/logout"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-auth-logout', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-auth-logout"
+                    onclick="tryItOut('POSTapi-auth-logout');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-auth-logout"
+                    onclick="cancelTryOut('POSTapi-auth-logout');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-auth-logout"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/auth/logout</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-auth-logout"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-auth-logout"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-auth-logout"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="auth-GETapi-auth-me">GET api/auth/me</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-auth-me">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/auth/me" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/auth/me"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-auth-me">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-auth-me" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-auth-me"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-auth-me"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-auth-me" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-auth-me">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-auth-me" data-method="GET"
+      data-path="api/auth/me"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-auth-me', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-auth-me"
+                    onclick="tryItOut('GETapi-auth-me');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-auth-me"
+                    onclick="cancelTryOut('GETapi-auth-me');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-auth-me"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/auth/me</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-auth-me"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-auth-me"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-auth-me"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                <h1 id="cars">Cars</h1>
+
+    <p>Fleet catalogue (public) and vehicle management (staff, token required).</p>
+
+                                <h2 id="cars-GETapi-cars">GET api/cars</h2>
 
 <p>
 </p>
@@ -501,14 +872,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/cars" \
+    --get "http://127.0.0.1:8000/api/cars" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/cars"
+    "http://127.0.0.1:8000/api/cars"
 );
 
 const headers = {
@@ -540,211 +911,226 @@ access-control-allow-origin: *
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 98,
-            &quot;precio&quot;: 7000,
-            &quot;anyo&quot;: 2024,
-            &quot;km&quot;: 13000,
+            &quot;id&quot;: 30,
+            &quot;tarifa_dia&quot;: 76,
+            &quot;anyo&quot;: 2023,
+            &quot;km&quot;: 103000,
             &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Ford&quot;,
-                &quot;model&quot;: &quot;Escape&quot;,
-                &quot;car_type&quot;: &quot;Hatchback&quot;
+                &quot;maker&quot;: &quot;Renault&quot;,
+                &quot;model&quot;: &quot;Kangoo&quot;,
+                &quot;car_type&quot;: &quot;Van&quot;
             },
-            &quot;ubicacion&quot;: &quot;Albany&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,ford?lock=98&quot;
+            &quot;branch&quot;: &quot;Segunda Marcha Alicante Estaci&oacute;n&quot;,
+            &quot;ubicacion&quot;: &quot;Alicante&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/30/placeholder.jpg&quot;
         },
         {
-            &quot;id&quot;: 97,
-            &quot;precio&quot;: 87000,
-            &quot;anyo&quot;: 2001,
-            &quot;km&quot;: 311000,
+            &quot;id&quot;: 31,
+            &quot;tarifa_dia&quot;: 29,
+            &quot;anyo&quot;: 2025,
+            &quot;km&quot;: 73000,
             &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Ford&quot;,
-                &quot;model&quot;: &quot;Escape&quot;,
-                &quot;car_type&quot;: &quot;Sedan&quot;
+                &quot;maker&quot;: &quot;Seat&quot;,
+                &quot;model&quot;: &quot;Ibiza&quot;,
+                &quot;car_type&quot;: &quot;Car&quot;
             },
-            &quot;ubicacion&quot;: &quot;San Francisco&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,ford?lock=97&quot;
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/31/placeholder.jpg&quot;
         },
         {
-            &quot;id&quot;: 96,
-            &quot;precio&quot;: 41000,
-            &quot;anyo&quot;: 1997,
-            &quot;km&quot;: 239000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Ford&quot;,
-                &quot;model&quot;: &quot;F-150&quot;,
-                &quot;car_type&quot;: &quot;Jeep&quot;
-            },
-            &quot;ubicacion&quot;: &quot;San Francisco&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,ford?lock=96&quot;
-        },
-        {
-            &quot;id&quot;: 94,
-            &quot;precio&quot;: 43000,
-            &quot;anyo&quot;: 1972,
-            &quot;km&quot;: 20000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;Corolla&quot;,
-                &quot;car_type&quot;: &quot;Hatchback&quot;
-            },
-            &quot;ubicacion&quot;: &quot;New York City&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=94&quot;
-        },
-        {
-            &quot;id&quot;: 91,
-            &quot;precio&quot;: 6000,
-            &quot;anyo&quot;: 1974,
-            &quot;km&quot;: 442000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Ford&quot;,
-                &quot;model&quot;: &quot;F-150&quot;,
-                &quot;car_type&quot;: &quot;Crossover&quot;
-            },
-            &quot;ubicacion&quot;: &quot;San Francisco&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,ford?lock=91&quot;
-        },
-        {
-            &quot;id&quot;: 90,
-            &quot;precio&quot;: 11000,
-            &quot;anyo&quot;: 1989,
-            &quot;km&quot;: 179000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;Corolla&quot;,
-                &quot;car_type&quot;: &quot;Coupe&quot;
-            },
-            &quot;ubicacion&quot;: &quot;San Diego&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=90&quot;
-        },
-        {
-            &quot;id&quot;: 87,
-            &quot;precio&quot;: 37000,
-            &quot;anyo&quot;: 2019,
-            &quot;km&quot;: 177000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;RAV4&quot;,
-                &quot;car_type&quot;: &quot;Crossover&quot;
-            },
-            &quot;ubicacion&quot;: &quot;San Diego&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=87&quot;
-        },
-        {
-            &quot;id&quot;: 86,
-            &quot;precio&quot;: 48000,
-            &quot;anyo&quot;: 1974,
-            &quot;km&quot;: 188000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;RAV4&quot;,
-                &quot;car_type&quot;: &quot;Hatchback&quot;
-            },
-            &quot;ubicacion&quot;: &quot;Albany&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=86&quot;
-        },
-        {
-            &quot;id&quot;: 85,
-            &quot;precio&quot;: 32000,
-            &quot;anyo&quot;: 1984,
-            &quot;km&quot;: 36000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;Camry&quot;,
-                &quot;car_type&quot;: &quot;Coupe&quot;
-            },
-            &quot;ubicacion&quot;: &quot;San Diego&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=85&quot;
-        },
-        {
-            &quot;id&quot;: 84,
-            &quot;precio&quot;: 54000,
-            &quot;anyo&quot;: 1979,
-            &quot;km&quot;: 360000,
-            &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;RAV4&quot;,
-                &quot;car_type&quot;: &quot;Pickup Truck&quot;
-            },
-            &quot;ubicacion&quot;: &quot;Buffalo&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=84&quot;
-        },
-        {
-            &quot;id&quot;: 83,
-            &quot;precio&quot;: 34000,
-            &quot;anyo&quot;: 2007,
+            &quot;id&quot;: 33,
+            &quot;tarifa_dia&quot;: 37,
+            &quot;anyo&quot;: 2023,
             &quot;km&quot;: 89000,
             &quot;vehiculo&quot;: {
                 &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;RAV4&quot;,
-                &quot;car_type&quot;: &quot;Sedan&quot;
+                &quot;model&quot;: &quot;Yaris&quot;,
+                &quot;car_type&quot;: &quot;Car&quot;
             },
-            &quot;ubicacion&quot;: &quot;Buffalo&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=83&quot;
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/33/placeholder.jpg&quot;
         },
         {
-            &quot;id&quot;: 82,
-            &quot;precio&quot;: 79000,
-            &quot;anyo&quot;: 1996,
-            &quot;km&quot;: 251000,
+            &quot;id&quot;: 35,
+            &quot;tarifa_dia&quot;: 46,
+            &quot;anyo&quot;: 2021,
+            &quot;km&quot;: 74000,
             &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;RAV4&quot;,
-                &quot;car_type&quot;: &quot;Sedan&quot;
+                &quot;maker&quot;: &quot;Renault&quot;,
+                &quot;model&quot;: &quot;Clio&quot;,
+                &quot;car_type&quot;: &quot;Car&quot;
             },
-            &quot;ubicacion&quot;: &quot;New York City&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=82&quot;
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/35/placeholder.jpg&quot;
         },
         {
-            &quot;id&quot;: 81,
-            &quot;precio&quot;: 23000,
-            &quot;anyo&quot;: 2009,
-            &quot;km&quot;: 180000,
+            &quot;id&quot;: 40,
+            &quot;tarifa_dia&quot;: 43,
+            &quot;anyo&quot;: 2024,
+            &quot;km&quot;: 129000,
             &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Toyota&quot;,
-                &quot;model&quot;: &quot;Camry&quot;,
-                &quot;car_type&quot;: &quot;Sports Car&quot;
+                &quot;maker&quot;: &quot;Volkswagen&quot;,
+                &quot;model&quot;: &quot;Golf&quot;,
+                &quot;car_type&quot;: &quot;Car&quot;
             },
-            &quot;ubicacion&quot;: &quot;Albany&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=81&quot;
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/40/placeholder.jpg&quot;
         },
         {
-            &quot;id&quot;: 80,
-            &quot;precio&quot;: 91000,
-            &quot;anyo&quot;: 2026,
-            &quot;km&quot;: 38000,
+            &quot;id&quot;: 32,
+            &quot;tarifa_dia&quot;: 73,
+            &quot;anyo&quot;: 2021,
+            &quot;km&quot;: 87000,
             &quot;vehiculo&quot;: {
-                &quot;maker&quot;: &quot;Ford&quot;,
-                &quot;model&quot;: &quot;Escape&quot;,
-                &quot;car_type&quot;: &quot;Hatchback&quot;
+                &quot;maker&quot;: &quot;Seat&quot;,
+                &quot;model&quot;: &quot;Ateca&quot;,
+                &quot;car_type&quot;: &quot;SUV&quot;
             },
-            &quot;ubicacion&quot;: &quot;Buffalo&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,ford?lock=80&quot;
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/32/placeholder.jpg&quot;
         },
         {
-            &quot;id&quot;: 77,
-            &quot;precio&quot;: 17000,
+            &quot;id&quot;: 34,
+            &quot;tarifa_dia&quot;: 79,
             &quot;anyo&quot;: 2019,
-            &quot;km&quot;: 304000,
+            &quot;km&quot;: 112000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Toyota&quot;,
+                &quot;model&quot;: &quot;C-HR&quot;,
+                &quot;car_type&quot;: &quot;SUV&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/34/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 37,
+            &quot;tarifa_dia&quot;: 94,
+            &quot;anyo&quot;: 2018,
+            &quot;km&quot;: 129000,
             &quot;vehiculo&quot;: {
                 &quot;maker&quot;: &quot;Ford&quot;,
-                &quot;model&quot;: &quot;Escape&quot;,
-                &quot;car_type&quot;: &quot;Minivan&quot;
+                &quot;model&quot;: &quot;Transit Custom&quot;,
+                &quot;car_type&quot;: &quot;Van&quot;
             },
-            &quot;ubicacion&quot;: &quot;San Francisco&quot;,
-            &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,ford?lock=77&quot;
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/37/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 36,
+            &quot;tarifa_dia&quot;: 33,
+            &quot;anyo&quot;: 2024,
+            &quot;km&quot;: 51000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Yamaha&quot;,
+                &quot;model&quot;: &quot;MT-07&quot;,
+                &quot;car_type&quot;: &quot;Motorbike&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/36/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 38,
+            &quot;tarifa_dia&quot;: 32,
+            &quot;anyo&quot;: 2019,
+            &quot;km&quot;: 45000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Yamaha&quot;,
+                &quot;model&quot;: &quot;NMAX 125&quot;,
+                &quot;car_type&quot;: &quot;Motorbike&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/38/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 39,
+            &quot;tarifa_dia&quot;: 30,
+            &quot;anyo&quot;: 2018,
+            &quot;km&quot;: 42000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Honda&quot;,
+                &quot;model&quot;: &quot;PCX 125&quot;,
+                &quot;car_type&quot;: &quot;Motorbike&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;ubicacion&quot;: &quot;Madrid&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/39/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 42,
+            &quot;tarifa_dia&quot;: 33,
+            &quot;anyo&quot;: 2022,
+            &quot;km&quot;: 103000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Toyota&quot;,
+                &quot;model&quot;: &quot;Corolla&quot;,
+                &quot;car_type&quot;: &quot;Car&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Barcelona Sants&quot;,
+            &quot;ubicacion&quot;: &quot;Barcelona&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/42/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 45,
+            &quot;tarifa_dia&quot;: 46,
+            &quot;anyo&quot;: 2018,
+            &quot;km&quot;: 47000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Toyota&quot;,
+                &quot;model&quot;: &quot;Yaris&quot;,
+                &quot;car_type&quot;: &quot;Car&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Barcelona Sants&quot;,
+            &quot;ubicacion&quot;: &quot;Barcelona&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/45/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 48,
+            &quot;tarifa_dia&quot;: 50,
+            &quot;anyo&quot;: 2026,
+            &quot;km&quot;: 130000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Volkswagen&quot;,
+                &quot;model&quot;: &quot;Golf&quot;,
+                &quot;car_type&quot;: &quot;Car&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Barcelona Sants&quot;,
+            &quot;ubicacion&quot;: &quot;Barcelona&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/48/placeholder.jpg&quot;
+        },
+        {
+            &quot;id&quot;: 46,
+            &quot;tarifa_dia&quot;: 65,
+            &quot;anyo&quot;: 2019,
+            &quot;km&quot;: 138000,
+            &quot;vehiculo&quot;: {
+                &quot;maker&quot;: &quot;Ford&quot;,
+                &quot;model&quot;: &quot;Puma&quot;,
+                &quot;car_type&quot;: &quot;SUV&quot;
+            },
+            &quot;branch&quot;: &quot;Segunda Marcha Barcelona Sants&quot;,
+            &quot;ubicacion&quot;: &quot;Barcelona&quot;,
+            &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/46/placeholder.jpg&quot;
         }
     ],
     &quot;links&quot;: {
-        &quot;first&quot;: &quot;http://localhost/api/cars?page=1&quot;,
-        &quot;last&quot;: &quot;http://localhost/api/cars?page=6&quot;,
+        &quot;first&quot;: &quot;http://127.0.0.1:8000/api/cars?page=1&quot;,
+        &quot;last&quot;: &quot;http://127.0.0.1:8000/api/cars?page=4&quot;,
         &quot;prev&quot;: null,
-        &quot;next&quot;: &quot;http://localhost/api/cars?page=2&quot;
+        &quot;next&quot;: &quot;http://127.0.0.1:8000/api/cars?page=2&quot;
     },
     &quot;meta&quot;: {
         &quot;current_page&quot;: 1,
         &quot;from&quot;: 1,
-        &quot;last_page&quot;: 6,
+        &quot;last_page&quot;: 4,
         &quot;links&quot;: [
             {
                 &quot;url&quot;: null,
@@ -753,52 +1139,40 @@ access-control-allow-origin: *
                 &quot;active&quot;: false
             },
             {
-                &quot;url&quot;: &quot;http://localhost/api/cars?page=1&quot;,
+                &quot;url&quot;: &quot;http://127.0.0.1:8000/api/cars?page=1&quot;,
                 &quot;label&quot;: &quot;1&quot;,
                 &quot;page&quot;: 1,
                 &quot;active&quot;: true
             },
             {
-                &quot;url&quot;: &quot;http://localhost/api/cars?page=2&quot;,
+                &quot;url&quot;: &quot;http://127.0.0.1:8000/api/cars?page=2&quot;,
                 &quot;label&quot;: &quot;2&quot;,
                 &quot;page&quot;: 2,
                 &quot;active&quot;: false
             },
             {
-                &quot;url&quot;: &quot;http://localhost/api/cars?page=3&quot;,
+                &quot;url&quot;: &quot;http://127.0.0.1:8000/api/cars?page=3&quot;,
                 &quot;label&quot;: &quot;3&quot;,
                 &quot;page&quot;: 3,
                 &quot;active&quot;: false
             },
             {
-                &quot;url&quot;: &quot;http://localhost/api/cars?page=4&quot;,
+                &quot;url&quot;: &quot;http://127.0.0.1:8000/api/cars?page=4&quot;,
                 &quot;label&quot;: &quot;4&quot;,
                 &quot;page&quot;: 4,
                 &quot;active&quot;: false
             },
             {
-                &quot;url&quot;: &quot;http://localhost/api/cars?page=5&quot;,
-                &quot;label&quot;: &quot;5&quot;,
-                &quot;page&quot;: 5,
-                &quot;active&quot;: false
-            },
-            {
-                &quot;url&quot;: &quot;http://localhost/api/cars?page=6&quot;,
-                &quot;label&quot;: &quot;6&quot;,
-                &quot;page&quot;: 6,
-                &quot;active&quot;: false
-            },
-            {
-                &quot;url&quot;: &quot;http://localhost/api/cars?page=2&quot;,
+                &quot;url&quot;: &quot;http://127.0.0.1:8000/api/cars?page=2&quot;,
                 &quot;label&quot;: &quot;Next &amp;raquo;&quot;,
                 &quot;page&quot;: 2,
                 &quot;active&quot;: false
             }
         ],
-        &quot;path&quot;: &quot;http://localhost/api/cars&quot;,
+        &quot;path&quot;: &quot;http://127.0.0.1:8000/api/cars&quot;,
         &quot;per_page&quot;: 15,
         &quot;to&quot;: 15,
-        &quot;total&quot;: 80
+        &quot;total&quot;: 50
     }
 }</code>
  </pre>
@@ -876,7 +1250,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-cars--car_id-">GET api/cars/{car_id}</h2>
+                    <h2 id="cars-GETapi-cars--car_id-">GET api/cars/{car_id}</h2>
 
 <p>
 </p>
@@ -889,14 +1263,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/cars/1" \
+    --get "http://127.0.0.1:8000/api/cars/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/cars/1"
+    "http://127.0.0.1:8000/api/cars/1"
 );
 
 const headers = {
@@ -928,69 +1302,53 @@ access-control-allow-origin: *
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
         &quot;id&quot;: 1,
-        &quot;price&quot;: 65000,
-        &quot;year&quot;: 2018,
-        &quot;mileage&quot;: 410000,
-        &quot;vin&quot;: &quot;DVG7XKCE6ZZBHPD7G&quot;,
-        &quot;description&quot;: &quot;Consectetur a totam at aut quos. Ea maxime necessitatibus sit quis cupiditate explicabo. Aspernatur rerum fugit velit ipsum eveniet. Magni est inventore eveniet. Velit error saepe sit et ut. Porro ipsum dolor harum atque. Eum assumenda cupiditate facilis architecto nihil aut eum. Dolorem provident id non non. Rerum molestiae labore vel dolorem praesentium illo. Explicabo hic nihil vel possimus tenetur. Et explicabo ipsa similique iste numquam deleniti repellendus. Doloribus rem laborum dicta. Et perspiciatis praesentium corrupti cumque nam minima aut. Harum aliquam sit aut dolor modi laboriosam sapiente. Molestiae minus doloribus et excepturi et. Dolorem tempora aperiam tenetur libero vel qui. Nisi omnis nostrum debitis necessitatibus corporis sint. Repudiandae nihil nihil quia iste quisquam. Explicabo impedit minus est dicta iste velit. Rerum voluptatem dolore reprehenderit velit aut. Laudantium voluptates possimus dignissimos ea repellat officiis sapiente. Esse quam ab aut ut quidem ut. Adipisci aut aut non ipsam suscipit magnam. Beatae nobis velit et impedit quis. Vitae iure possimus facilis aspernatur libero distinctio. Quo id aut nam aut voluptas est. Ad aliquid sed aut. Quod libero eligendi commodi recusandae. Necessitatibus quibusdam ipsum consequatur ut. Est nostrum consequatur neque voluptatum qui. Ut voluptatem cum omnis quas maxime delectus sed. Impedit esse est reiciendis est. Nihil at ut consectetur ut expedita ut sit. Eveniet debitis veniam doloribus esse perspiciatis molestiae est. Earum eos quia perferendis nesciunt voluptas ut voluptatem perspiciatis. Qui aperiam sunt quis illum id. Labore dolorum dolore necessitatibus quam esse. Aut quod consectetur blanditiis quidem. Non voluptate dolorem non et est possimus ut. Minus quia iste facere suscipit culpa. Et ipsum laudantium et voluptate numquam debitis exercitationem. Fugit sunt dolores doloribus voluptas rem. Corrupti voluptatem rem veniam beatae ut.&quot;,
-        &quot;published_at&quot;: &quot;2026-05-27 14:55:00&quot;,
+        &quot;plate&quot;: &quot;1381DUD&quot;,
+        &quot;year&quot;: 2024,
+        &quot;mileage&quot;: 11000,
+        &quot;vin&quot;: &quot;S9MAZV99FX0PEN5GL&quot;,
+        &quot;description&quot;: &quot;Qui consequatur minima delectus saepe ut quia. Doloribus unde ut ut asperiores. Dolore voluptate doloribus molestiae ut consequuntur qui quidem.&quot;,
+        &quot;published_at&quot;: &quot;2026-12-09T22:17:01.000000Z&quot;,
+        &quot;tarifa&quot;: {
+            &quot;daily_rate&quot;: 87,
+            &quot;deposit&quot;: 600
+        },
         &quot;vehiculo&quot;: {
-            &quot;maker&quot;: &quot;Toyota&quot;,
-            &quot;model&quot;: &quot;Camry&quot;,
-            &quot;car_type&quot;: &quot;Pickup Truck&quot;,
-            &quot;fuel_type&quot;: &quot;Hybrid&quot;
+            &quot;maker&quot;: &quot;Ford&quot;,
+            &quot;model&quot;: &quot;Transit Custom&quot;,
+            &quot;car_type&quot;: &quot;Van&quot;,
+            &quot;fuel_type&quot;: &quot;Electric&quot;
         },
-        &quot;contacto&quot;: {
-            &quot;phone&quot;: &quot;1-805-638-9303&quot;,
-            &quot;address&quot;: &quot;554 Virgie Turnpike\nBeierfort, NE 53930-1903&quot;,
-            &quot;city&quot;: &quot;New York City&quot;
+        &quot;branch&quot;: {
+            &quot;id&quot;: 1,
+            &quot;code&quot;: &quot;VLC01&quot;,
+            &quot;name&quot;: &quot;Segunda Marcha Valencia Centro&quot;,
+            &quot;city&quot;: &quot;Valencia&quot;,
+            &quot;address&quot;: &quot;Calle de Col&oacute;n 20&quot;,
+            &quot;phone&quot;: &quot;963000101&quot;,
+            &quot;email&quot;: &quot;vlc01@segundamarcha.test&quot;,
+            &quot;opens_at&quot;: &quot;09:00&quot;,
+            &quot;closes_at&quot;: &quot;20:00&quot;,
+            &quot;is_active&quot;: true
         },
-        &quot;owner&quot;: {
-            &quot;id&quot;: 4,
-            &quot;name&quot;: &quot;Miss Beryl Volkman II&quot;,
-            &quot;email&quot;: &quot;alysa52@example.net&quot;,
-            &quot;phone&quot;: &quot;9099613374&quot;,
-            &quot;rol&quot;: &quot;user&quot;,
-            &quot;estadisticas&quot;: {
-                &quot;total_coches&quot;: 50,
-                &quot;total_favoritos&quot;: 0
-            },
-            &quot;created_at&quot;: &quot;2026-06-12&quot;
-        },
-        &quot;imagen_principal&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=1&quot;,
+        &quot;equipamiento&quot;: [
+            &quot;ABS&quot;,
+            &quot;Central locking&quot;,
+            &quot;Cruise control&quot;,
+            &quot;Built-in GPS navigation&quot;,
+            &quot;Heated seats&quot;,
+            &quot;Parking sensors&quot;,
+            &quot;Leather seats&quot;,
+            &quot;Rear camera&quot;
+        ],
+        &quot;imagen_principal&quot;: &quot;http://127.0.0.1:8000/cars/1/placeholder.jpg&quot;,
         &quot;imagenes&quot;: [
             {
                 &quot;id&quot;: 1,
-                &quot;url&quot;: &quot;https://loremflickr.com/800/600/car?lock=510&quot;,
+                &quot;url&quot;: &quot;http://127.0.0.1:8000/cars/1/placeholder.jpg&quot;,
                 &quot;position&quot;: 1
-            },
-            {
-                &quot;id&quot;: 251,
-                &quot;url&quot;: &quot;https://loremflickr.com/800/600/car,toyota?lock=1&quot;,
-                &quot;position&quot;: 1
-            },
-            {
-                &quot;id&quot;: 2,
-                &quot;url&quot;: &quot;https://loremflickr.com/800/600/car?lock=378&quot;,
-                &quot;position&quot;: 2
-            },
-            {
-                &quot;id&quot;: 3,
-                &quot;url&quot;: &quot;https://loremflickr.com/800/600/car?lock=630&quot;,
-                &quot;position&quot;: 3
-            },
-            {
-                &quot;id&quot;: 4,
-                &quot;url&quot;: &quot;https://loremflickr.com/800/600/car?lock=837&quot;,
-                &quot;position&quot;: 4
-            },
-            {
-                &quot;id&quot;: 5,
-                &quot;url&quot;: &quot;https://loremflickr.com/800/600/car?lock=983&quot;,
-                &quot;position&quot;: 5
             }
         ],
-        &quot;created_at&quot;: &quot;2026-06-12&quot;
+        &quot;created_at&quot;: &quot;2026-12-10&quot;
     },
     &quot;meta&quot;: []
 }</code>
@@ -1082,7 +1440,869 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
-                    <h2 id="endpoints-GETapi-catalog-makers">GET api/catalog/makers</h2>
+                    <h2 id="cars-POSTapi-cars">POST api/cars</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-cars">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://127.0.0.1:8000/api/cars" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: multipart/form-data" \
+    --header "Accept: application/json" \
+    --form "branch_id=1"\
+    --form "maker_id=1"\
+    --form "model_id=1"\
+    --form "car_type_id=1"\
+    --form "fuel_type_id=1"\
+    --form "year=2023"\
+    --form "plate=1234KLM"\
+    --form "vin=WVWZZZ1KZAW000001"\
+    --form "mileage=25000"\
+    --form "daily_rate=45"\
+    --form "deposit=300"\
+    --form "description=Compact car, ideal for the city."\
+    --form "published=1"\
+    --form "features[]=17"\
+    --form "images[]=@C:\Users\TORTOSA\AppData\Local\Temp\phpF389.tmp" </code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/cars"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "multipart/form-data",
+    "Accept": "application/json",
+};
+
+const body = new FormData();
+body.append('branch_id', '1');
+body.append('maker_id', '1');
+body.append('model_id', '1');
+body.append('car_type_id', '1');
+body.append('fuel_type_id', '1');
+body.append('year', '2023');
+body.append('plate', '1234KLM');
+body.append('vin', 'WVWZZZ1KZAW000001');
+body.append('mileage', '25000');
+body.append('daily_rate', '45');
+body.append('deposit', '300');
+body.append('description', 'Compact car, ideal for the city.');
+body.append('published', '1');
+body.append('features[]', '17');
+body.append('images[]', document.querySelector('input[name="images[]"]').files[0]);
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-cars">
+</span>
+<span id="execution-results-POSTapi-cars" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-cars"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-cars"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-cars" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-cars">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-cars" data-method="POST"
+      data-path="api/cars"
+      data-authed="1"
+      data-hasfiles="1"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-cars', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-cars"
+                    onclick="tryItOut('POSTapi-cars');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-cars"
+                    onclick="cancelTryOut('POSTapi-cars');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-cars"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/cars</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-cars"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-cars"
+               value="multipart/form-data"
+               data-component="header">
+    <br>
+<p>Example: <code>multipart/form-data</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-cars"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>branch_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="branch_id"                data-endpoint="POSTapi-cars"
+               value="1"
+               data-component="body">
+    <br>
+<p>Branch the vehicle belongs to (required for admin). Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>maker_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="maker_id"                data-endpoint="POSTapi-cars"
+               value="1"
+               data-component="body">
+    <br>
+<p>Make ID. Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>model_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="model_id"                data-endpoint="POSTapi-cars"
+               value="1"
+               data-component="body">
+    <br>
+<p>Model ID (must belong to the given make). Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>car_type_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="car_type_id"                data-endpoint="POSTapi-cars"
+               value="1"
+               data-component="body">
+    <br>
+<p>Vehicle type ID (car, SUV, van, motorbike). Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>fuel_type_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="fuel_type_id"                data-endpoint="POSTapi-cars"
+               value="1"
+               data-component="body">
+    <br>
+<p>Fuel type ID. Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>year</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="year"                data-endpoint="POSTapi-cars"
+               value="2023"
+               data-component="body">
+    <br>
+<p>Registration year. Must be at least 1990. Must not be greater than 2027. Example: <code>2023</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>plate</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="plate"                data-endpoint="POSTapi-cars"
+               value="1234KLM"
+               data-component="body">
+    <br>
+<p>Plate (unique). Must not be greater than 10 characters. Example: <code>1234KLM</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>vin</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="vin"                data-endpoint="POSTapi-cars"
+               value="WVWZZZ1KZAW000001"
+               data-component="body">
+    <br>
+<p>VIN (17 characters). Must be 17 characters. Example: <code>WVWZZZ1KZAW000001</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>mileage</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="mileage"                data-endpoint="POSTapi-cars"
+               value="25000"
+               data-component="body">
+    <br>
+<p>Current mileage. Must be at least 0. Example: <code>25000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>daily_rate</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="daily_rate"                data-endpoint="POSTapi-cars"
+               value="45"
+               data-component="body">
+    <br>
+<p>Daily rate in euros. Must not be greater than 9999. Example: <code>45</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>deposit</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="deposit"                data-endpoint="POSTapi-cars"
+               value="300"
+               data-component="body">
+    <br>
+<p>Deposit in euros (not revenue, it is refunded). Must be at least 0. Must not be greater than 99999. Example: <code>300</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="POSTapi-cars"
+               value="Compact car, ideal for the city."
+               data-component="body">
+    <br>
+<p>Vehicle description. Must not be greater than 5000 characters. Example: <code>Compact car, ideal for the city.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>published</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-cars" style="display: none">
+            <input type="radio" name="published"
+                   value="true"
+                   data-endpoint="POSTapi-cars"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-cars" style="display: none">
+            <input type="radio" name="published"
+                   value="false"
+                   data-endpoint="POSTapi-cars"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether it is visible in the public catalogue. Example: <code>true</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>features</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="features[0]"                data-endpoint="POSTapi-cars"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="features[1]"                data-endpoint="POSTapi-cars"
+               data-component="body">
+    <br>
+<p>Must match an existing stored value.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>images</code></b>&nbsp;&nbsp;
+<small>file[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="file" style="display: none"
+                              name="images[0]"                data-endpoint="POSTapi-cars"
+               data-component="body">
+        <input type="file" style="display: none"
+               name="images[1]"                data-endpoint="POSTapi-cars"
+               data-component="body">
+    <br>
+<p>Each image: jpg, jpeg, png, gif or webp (max 5 MB). Must be an image. Must not be greater than 5120 kilobytes.</p>
+        </div>
+        </form>
+
+                    <h2 id="cars-PUTapi-cars--car_id-">PUT api/cars/{car_id}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-cars--car_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://127.0.0.1:8000/api/cars/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: multipart/form-data" \
+    --header "Accept: application/json" \
+    --form "branch_id=1"\
+    --form "maker_id=1"\
+    --form "model_id=1"\
+    --form "car_type_id=1"\
+    --form "fuel_type_id=1"\
+    --form "year=2023"\
+    --form "plate=1234KLM"\
+    --form "vin=WVWZZZ1KZAW000001"\
+    --form "mileage=25000"\
+    --form "daily_rate=45"\
+    --form "deposit=300"\
+    --form "description=Compact car, ideal for the city."\
+    --form "published=1"\
+    --form "features[]=17"\
+    --form "images[]=@C:\Users\TORTOSA\AppData\Local\Temp\phpF3F8.tmp" </code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/cars/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "multipart/form-data",
+    "Accept": "application/json",
+};
+
+const body = new FormData();
+body.append('branch_id', '1');
+body.append('maker_id', '1');
+body.append('model_id', '1');
+body.append('car_type_id', '1');
+body.append('fuel_type_id', '1');
+body.append('year', '2023');
+body.append('plate', '1234KLM');
+body.append('vin', 'WVWZZZ1KZAW000001');
+body.append('mileage', '25000');
+body.append('daily_rate', '45');
+body.append('deposit', '300');
+body.append('description', 'Compact car, ideal for the city.');
+body.append('published', '1');
+body.append('features[]', '17');
+body.append('images[]', document.querySelector('input[name="images[]"]').files[0]);
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-cars--car_id-">
+</span>
+<span id="execution-results-PUTapi-cars--car_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-cars--car_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-cars--car_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-cars--car_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-cars--car_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-cars--car_id-" data-method="PUT"
+      data-path="api/cars/{car_id}"
+      data-authed="1"
+      data-hasfiles="1"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-cars--car_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-cars--car_id-"
+                    onclick="tryItOut('PUTapi-cars--car_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-cars--car_id-"
+                    onclick="cancelTryOut('PUTapi-cars--car_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-cars--car_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/cars/{car_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-cars--car_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-cars--car_id-"
+               value="multipart/form-data"
+               data-component="header">
+    <br>
+<p>Example: <code>multipart/form-data</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-cars--car_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>car_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="car_id"                data-endpoint="PUTapi-cars--car_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the car. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>branch_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="branch_id"                data-endpoint="PUTapi-cars--car_id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>Branch the vehicle belongs to (required for admin). Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>maker_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="maker_id"                data-endpoint="PUTapi-cars--car_id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>Make ID. Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>model_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="model_id"                data-endpoint="PUTapi-cars--car_id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>Model ID (must belong to the given make). Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>car_type_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="car_type_id"                data-endpoint="PUTapi-cars--car_id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>Vehicle type ID (car, SUV, van, motorbike). Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>fuel_type_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="fuel_type_id"                data-endpoint="PUTapi-cars--car_id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>Fuel type ID. Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>year</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="year"                data-endpoint="PUTapi-cars--car_id-"
+               value="2023"
+               data-component="body">
+    <br>
+<p>Registration year. Must be at least 1990. Must not be greater than 2027. Example: <code>2023</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>plate</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="plate"                data-endpoint="PUTapi-cars--car_id-"
+               value="1234KLM"
+               data-component="body">
+    <br>
+<p>Plate (unique). Must not be greater than 10 characters. Example: <code>1234KLM</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>vin</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="vin"                data-endpoint="PUTapi-cars--car_id-"
+               value="WVWZZZ1KZAW000001"
+               data-component="body">
+    <br>
+<p>VIN (17 characters). Must be 17 characters. Example: <code>WVWZZZ1KZAW000001</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>mileage</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="mileage"                data-endpoint="PUTapi-cars--car_id-"
+               value="25000"
+               data-component="body">
+    <br>
+<p>Current mileage. Must be at least 0. Example: <code>25000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>daily_rate</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="daily_rate"                data-endpoint="PUTapi-cars--car_id-"
+               value="45"
+               data-component="body">
+    <br>
+<p>Daily rate in euros. Must not be greater than 9999. Example: <code>45</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>deposit</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="deposit"                data-endpoint="PUTapi-cars--car_id-"
+               value="300"
+               data-component="body">
+    <br>
+<p>Deposit in euros (not revenue, it is refunded). Must be at least 0. Must not be greater than 99999. Example: <code>300</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PUTapi-cars--car_id-"
+               value="Compact car, ideal for the city."
+               data-component="body">
+    <br>
+<p>Vehicle description. Must not be greater than 5000 characters. Example: <code>Compact car, ideal for the city.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>published</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-cars--car_id-" style="display: none">
+            <input type="radio" name="published"
+                   value="true"
+                   data-endpoint="PUTapi-cars--car_id-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-cars--car_id-" style="display: none">
+            <input type="radio" name="published"
+                   value="false"
+                   data-endpoint="PUTapi-cars--car_id-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether it is visible in the public catalogue. Example: <code>true</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>features</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="features[0]"                data-endpoint="PUTapi-cars--car_id-"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="features[1]"                data-endpoint="PUTapi-cars--car_id-"
+               data-component="body">
+    <br>
+<p>Must match an existing stored value.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>images</code></b>&nbsp;&nbsp;
+<small>file[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="file" style="display: none"
+                              name="images[0]"                data-endpoint="PUTapi-cars--car_id-"
+               data-component="body">
+        <input type="file" style="display: none"
+               name="images[1]"                data-endpoint="PUTapi-cars--car_id-"
+               data-component="body">
+    <br>
+<p>Each image: jpg, jpeg, png, gif or webp (max 5 MB). Must be an image. Must not be greater than 5120 kilobytes.</p>
+        </div>
+        </form>
+
+                    <h2 id="cars-DELETEapi-cars--car_id-">DELETE api/cars/{car_id}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-DELETEapi-cars--car_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://127.0.0.1:8000/api/cars/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/cars/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-cars--car_id-">
+</span>
+<span id="execution-results-DELETEapi-cars--car_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-cars--car_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-cars--car_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-cars--car_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-cars--car_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-cars--car_id-" data-method="DELETE"
+      data-path="api/cars/{car_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-cars--car_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-cars--car_id-"
+                    onclick="tryItOut('DELETEapi-cars--car_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-cars--car_id-"
+                    onclick="cancelTryOut('DELETEapi-cars--car_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-cars--car_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/cars/{car_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-cars--car_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-cars--car_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-cars--car_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>car_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="car_id"                data-endpoint="DELETEapi-cars--car_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the car. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                <h1 id="catalogue">Catalogue</h1>
+
+    <p>Reference lists used by the filters: makers, fuel types and vehicle types.</p>
+
+                                <h2 id="catalogue-GETapi-catalog-makers">GET api/catalog/makers</h2>
 
 <p>
 </p>
@@ -1095,14 +2315,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/catalog/makers" \
+    --get "http://127.0.0.1:8000/api/catalog/makers" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/catalog/makers"
+    "http://127.0.0.1:8000/api/catalog/makers"
 );
 
 const headers = {
@@ -1134,16 +2354,36 @@ access-control-allow-origin: *
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 2,
+            &quot;id&quot;: 5,
             &quot;name&quot;: &quot;Ford&quot;
         },
         {
+            &quot;id&quot;: 7,
+            &quot;name&quot;: &quot;Honda&quot;
+        },
+        {
+            &quot;id&quot;: 3,
+            &quot;name&quot;: &quot;Renault&quot;
+        },
+        {
             &quot;id&quot;: 1,
+            &quot;name&quot;: &quot;Seat&quot;
+        },
+        {
+            &quot;id&quot;: 2,
             &quot;name&quot;: &quot;Toyota&quot;
+        },
+        {
+            &quot;id&quot;: 4,
+            &quot;name&quot;: &quot;Volkswagen&quot;
+        },
+        {
+            &quot;id&quot;: 6,
+            &quot;name&quot;: &quot;Yamaha&quot;
         }
     ],
     &quot;meta&quot;: {
-        &quot;total&quot;: 2
+        &quot;total&quot;: 7
     }
 }</code>
  </pre>
@@ -1221,7 +2461,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-catalog-fuel-types">GET api/catalog/fuel-types</h2>
+                    <h2 id="catalogue-GETapi-catalog-fuel-types">GET api/catalog/fuel-types</h2>
 
 <p>
 </p>
@@ -1234,14 +2474,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/catalog/fuel-types" \
+    --get "http://127.0.0.1:8000/api/catalog/fuel-types" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/catalog/fuel-types"
+    "http://127.0.0.1:8000/api/catalog/fuel-types"
 );
 
 const headers = {
@@ -1274,7 +2514,7 @@ access-control-allow-origin: *
     &quot;data&quot;: [
         {
             &quot;id&quot;: 1,
-            &quot;name&quot;: &quot;Gasoline&quot;
+            &quot;name&quot;: &quot;Petrol&quot;
         },
         {
             &quot;id&quot;: 2,
@@ -1368,7 +2608,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-catalog-car-types">GET api/catalog/car-types</h2>
+                    <h2 id="catalogue-GETapi-catalog-car-types">GET api/catalog/car-types</h2>
 
 <p>
 </p>
@@ -1381,14 +2621,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/catalog/car-types" \
+    --get "http://127.0.0.1:8000/api/catalog/car-types" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/catalog/car-types"
+    "http://127.0.0.1:8000/api/catalog/car-types"
 );
 
 const headers = {
@@ -1421,43 +2661,23 @@ access-control-allow-origin: *
     &quot;data&quot;: [
         {
             &quot;id&quot;: 1,
-            &quot;name&quot;: &quot;Sedan&quot;
+            &quot;name&quot;: &quot;Car&quot;
         },
         {
             &quot;id&quot;: 2,
-            &quot;name&quot;: &quot;Hatchback&quot;
-        },
-        {
-            &quot;id&quot;: 3,
             &quot;name&quot;: &quot;SUV&quot;
         },
         {
+            &quot;id&quot;: 3,
+            &quot;name&quot;: &quot;Van&quot;
+        },
+        {
             &quot;id&quot;: 4,
-            &quot;name&quot;: &quot;Pickup Truck&quot;
-        },
-        {
-            &quot;id&quot;: 5,
-            &quot;name&quot;: &quot;Minivan&quot;
-        },
-        {
-            &quot;id&quot;: 6,
-            &quot;name&quot;: &quot;Jeep&quot;
-        },
-        {
-            &quot;id&quot;: 7,
-            &quot;name&quot;: &quot;Coupe&quot;
-        },
-        {
-            &quot;id&quot;: 8,
-            &quot;name&quot;: &quot;Crossover&quot;
-        },
-        {
-            &quot;id&quot;: 9,
-            &quot;name&quot;: &quot;Sports Car&quot;
+            &quot;name&quot;: &quot;Motorbike&quot;
         }
     ],
     &quot;meta&quot;: {
-        &quot;total&quot;: 9
+        &quot;total&quot;: 4
     }
 }</code>
  </pre>
@@ -1535,27 +2755,31 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-admin-users">GET api/admin/users</h2>
+                <h1 id="branches">Branches</h1>
+
+    <p>Active branches (public). Admin manages everything; a branch manager only edits contact details and opening hours of their own branch.</p>
+
+                                <h2 id="branches-GETapi-branches">GET api/branches</h2>
 
 <p>
 </p>
 
 
 
-<span id="example-requests-GETapi-admin-users">
+<span id="example-requests-GETapi-branches">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/admin/users" \
+    --get "http://127.0.0.1:8000/api/branches" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/admin/users"
+    "http://127.0.0.1:8000/api/branches"
 );
 
 const headers = {
@@ -1571,9 +2795,9 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-admin-users">
+<span id="example-responses-GETapi-branches">
             <blockquote>
-            <p>Example response (401):</p>
+            <p>Example response (200):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -1585,47 +2809,111 @@ access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated.&quot;
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 2,
+            &quot;code&quot;: &quot;VLC02&quot;,
+            &quot;name&quot;: &quot;Segunda Marcha Aeropuerto de Valencia&quot;,
+            &quot;city&quot;: &quot;Valencia&quot;,
+            &quot;address&quot;: &quot;Carretera del Aeropuerto s/n, Manises&quot;,
+            &quot;phone&quot;: &quot;963000102&quot;,
+            &quot;email&quot;: &quot;vlc02@segundamarcha.test&quot;,
+            &quot;opens_at&quot;: &quot;09:00&quot;,
+            &quot;closes_at&quot;: &quot;20:00&quot;,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 3,
+            &quot;code&quot;: &quot;ALC01&quot;,
+            &quot;name&quot;: &quot;Segunda Marcha Alicante Estaci&oacute;n&quot;,
+            &quot;city&quot;: &quot;Alicante&quot;,
+            &quot;address&quot;: &quot;Avenida de Salamanca 2&quot;,
+            &quot;phone&quot;: &quot;965000201&quot;,
+            &quot;email&quot;: &quot;alc01@segundamarcha.test&quot;,
+            &quot;opens_at&quot;: &quot;09:00&quot;,
+            &quot;closes_at&quot;: &quot;20:00&quot;,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 5,
+            &quot;code&quot;: &quot;BCN01&quot;,
+            &quot;name&quot;: &quot;Segunda Marcha Barcelona Sants&quot;,
+            &quot;city&quot;: &quot;Barcelona&quot;,
+            &quot;address&quot;: &quot;Pla&ccedil;a dels Pa&iuml;sos Catalans 1&quot;,
+            &quot;phone&quot;: &quot;930000401&quot;,
+            &quot;email&quot;: &quot;bcn01@segundamarcha.test&quot;,
+            &quot;opens_at&quot;: &quot;09:00&quot;,
+            &quot;closes_at&quot;: &quot;20:00&quot;,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 4,
+            &quot;code&quot;: &quot;MAD01&quot;,
+            &quot;name&quot;: &quot;Segunda Marcha Madrid Atocha&quot;,
+            &quot;city&quot;: &quot;Madrid&quot;,
+            &quot;address&quot;: &quot;Plaza del Emperador Carlos V 5&quot;,
+            &quot;phone&quot;: &quot;910000301&quot;,
+            &quot;email&quot;: &quot;mad01@segundamarcha.test&quot;,
+            &quot;opens_at&quot;: &quot;09:00&quot;,
+            &quot;closes_at&quot;: &quot;20:00&quot;,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 1,
+            &quot;code&quot;: &quot;VLC01&quot;,
+            &quot;name&quot;: &quot;Segunda Marcha Valencia Centro&quot;,
+            &quot;city&quot;: &quot;Valencia&quot;,
+            &quot;address&quot;: &quot;Calle de Col&oacute;n 20&quot;,
+            &quot;phone&quot;: &quot;963000101&quot;,
+            &quot;email&quot;: &quot;vlc01@segundamarcha.test&quot;,
+            &quot;opens_at&quot;: &quot;09:00&quot;,
+            &quot;closes_at&quot;: &quot;20:00&quot;,
+            &quot;is_active&quot;: true
+        }
+    ],
+    &quot;meta&quot;: {
+        &quot;total&quot;: 5
+    }
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-admin-users" hidden>
+<span id="execution-results-GETapi-branches" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-admin-users"></span>:
+                id="execution-response-status-GETapi-branches"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-admin-users"
+    <pre class="json"><code id="execution-response-content-GETapi-branches"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-admin-users" hidden>
+<span id="execution-error-GETapi-branches" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-admin-users">
+    <pre><code id="execution-error-message-GETapi-branches">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-admin-users" data-method="GET"
-      data-path="api/admin/users"
+<form id="form-GETapi-branches" data-method="GET"
+      data-path="api/branches"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-users', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-branches', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-admin-users"
-                    onclick="tryItOut('GETapi-admin-users');">Try it out ⚡
+                    id="btn-tryout-GETapi-branches"
+                    onclick="tryItOut('GETapi-branches');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-admin-users"
-                    onclick="cancelTryOut('GETapi-admin-users');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-branches"
+                    onclick="cancelTryOut('GETapi-branches');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-admin-users"
+                    id="btn-executetryout-GETapi-branches"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1633,7 +2921,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/admin/users</code></b>
+            <b><code>api/branches</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1642,7 +2930,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-admin-users"
+                              name="Content-Type"                data-endpoint="GETapi-branches"
                value="application/json"
                data-component="header">
     <br>
@@ -1654,7 +2942,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-admin-users"
+                              name="Accept"                data-endpoint="GETapi-branches"
                value="application/json"
                data-component="header">
     <br>
@@ -1662,601 +2950,260 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-POSTapi-auth-logout">POST api/auth/logout</h2>
+                    <h2 id="branches-GETapi-branches--branch_id-">GET api/branches/{branch_id}</h2>
 
 <p>
 </p>
 
 
 
-<span id="example-requests-POSTapi-auth-logout">
+<span id="example-requests-GETapi-branches--branch_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/branches/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/branches/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-branches--branch_id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;code&quot;: &quot;VLC01&quot;,
+        &quot;name&quot;: &quot;Segunda Marcha Valencia Centro&quot;,
+        &quot;city&quot;: &quot;Valencia&quot;,
+        &quot;address&quot;: &quot;Calle de Col&oacute;n 20&quot;,
+        &quot;phone&quot;: &quot;963000101&quot;,
+        &quot;email&quot;: &quot;vlc01@segundamarcha.test&quot;,
+        &quot;opens_at&quot;: &quot;09:00&quot;,
+        &quot;closes_at&quot;: &quot;20:00&quot;,
+        &quot;is_active&quot;: true
+    },
+    &quot;meta&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-branches--branch_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-branches--branch_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-branches--branch_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-branches--branch_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-branches--branch_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-branches--branch_id-" data-method="GET"
+      data-path="api/branches/{branch_id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-branches--branch_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-branches--branch_id-"
+                    onclick="tryItOut('GETapi-branches--branch_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-branches--branch_id-"
+                    onclick="cancelTryOut('GETapi-branches--branch_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-branches--branch_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/branches/{branch_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-branches--branch_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-branches--branch_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>branch_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="branch_id"                data-endpoint="GETapi-branches--branch_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the branch. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="branches-POSTapi-branches">POST api/branches</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-branches">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/auth/logout" \
+    "http://127.0.0.1:8000/api/branches" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/auth/logout"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-
-fetch(url, {
-    method: "POST",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-POSTapi-auth-logout">
-</span>
-<span id="execution-results-POSTapi-auth-logout" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-POSTapi-auth-logout"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-auth-logout"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-POSTapi-auth-logout" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-auth-logout">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-POSTapi-auth-logout" data-method="POST"
-      data-path="api/auth/logout"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-auth-logout', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-auth-logout"
-                    onclick="tryItOut('POSTapi-auth-logout');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-auth-logout"
-                    onclick="cancelTryOut('POSTapi-auth-logout');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-auth-logout"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-black">POST</small>
-            <b><code>api/auth/logout</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-auth-logout"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-auth-logout"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        </form>
-
-                    <h2 id="endpoints-GETapi-auth-me">GET api/auth/me</h2>
-
-<p>
-</p>
-
-
-
-<span id="example-requests-GETapi-auth-me">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/auth/me" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/auth/me"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-auth-me">
-            <blockquote>
-            <p>Example response (401):</p>
-        </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/json
-access-control-allow-origin: *
- </code></pre></details>         <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated.&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-auth-me" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-auth-me"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-auth-me"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-auth-me" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-auth-me">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-auth-me" data-method="GET"
-      data-path="api/auth/me"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-auth-me', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-auth-me"
-                    onclick="tryItOut('GETapi-auth-me');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-auth-me"
-                    onclick="cancelTryOut('GETapi-auth-me');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-auth-me"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/auth/me</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-auth-me"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-auth-me"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        </form>
-
-                    <h2 id="endpoints-GETapi-user-me">GET api/user/me</h2>
-
-<p>
-</p>
-
-
-
-<span id="example-requests-GETapi-user-me">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/user/me" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/me"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-user-me">
-            <blockquote>
-            <p>Example response (401):</p>
-        </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/json
-access-control-allow-origin: *
- </code></pre></details>         <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated.&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-user-me" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-user-me"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-user-me"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-user-me" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-user-me">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-user-me" data-method="GET"
-      data-path="api/user/me"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-user-me', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-user-me"
-                    onclick="tryItOut('GETapi-user-me');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-user-me"
-                    onclick="cancelTryOut('GETapi-user-me');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-user-me"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/user/me</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-user-me"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-user-me"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        </form>
-
-                    <h2 id="endpoints-GETapi-user-favourites">GET api/user/favourites</h2>
-
-<p>
-</p>
-
-
-
-<span id="example-requests-GETapi-user-favourites">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/user/favourites" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/user/favourites"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-user-favourites">
-            <blockquote>
-            <p>Example response (401):</p>
-        </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/json
-access-control-allow-origin: *
- </code></pre></details>         <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated.&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-user-favourites" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-user-favourites"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-user-favourites"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-user-favourites" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-user-favourites">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-user-favourites" data-method="GET"
-      data-path="api/user/favourites"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-user-favourites', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-user-favourites"
-                    onclick="tryItOut('GETapi-user-favourites');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-user-favourites"
-                    onclick="cancelTryOut('GETapi-user-favourites');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-user-favourites"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/user/favourites</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-user-favourites"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-user-favourites"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        </form>
-
-                    <h2 id="endpoints-POSTapi-cars">POST api/cars</h2>
-
-<p>
-</p>
-
-
-
-<span id="example-requests-POSTapi-cars">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/cars" \
-    --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "maker_id=1"\
-    --form "model_id=1"\
-    --form "city_id=1"\
-    --form "car_type_id=1"\
-    --form "fuel_type_id=1"\
-    --form "year=2020"\
-    --form "price=15000"\
-    --form "mileage=80000"\
-    --form "vin=WVWZZZ1KZAW000001"\
-    --form "phone=600123456"\
-    --form "address=Calle Mayor 1"\
-    --form "description=Coche en perfecto estado, único dueño."\
-    --form "images[]=@C:\Users\TORTOSA\AppData\Local\Temp\php7C4A.tmp" </code></pre></div>
+    --data "{
+    \"code\": \"VLC2\",
+    \"name\": \"Valencia Port\",
+    \"city_id\": 1,
+    \"address\": \"Av. del Puerto 12\",
+    \"phone\": \"963000000\",
+    \"email\": \"port@segundamarcha.test\",
+    \"opens_at\": \"09:00\",
+    \"closes_at\": \"20:00\",
+    \"is_active\": true
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/cars"
+    "http://127.0.0.1:8000/api/branches"
 );
 
 const headers = {
-    "Content-Type": "multipart/form-data",
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
     "Accept": "application/json",
 };
 
-const body = new FormData();
-body.append('maker_id', '1');
-body.append('model_id', '1');
-body.append('city_id', '1');
-body.append('car_type_id', '1');
-body.append('fuel_type_id', '1');
-body.append('year', '2020');
-body.append('price', '15000');
-body.append('mileage', '80000');
-body.append('vin', 'WVWZZZ1KZAW000001');
-body.append('phone', '600123456');
-body.append('address', 'Calle Mayor 1');
-body.append('description', 'Coche en perfecto estado, único dueño.');
-body.append('images[]', document.querySelector('input[name="images[]"]').files[0]);
+let body = {
+    "code": "VLC2",
+    "name": "Valencia Port",
+    "city_id": 1,
+    "address": "Av. del Puerto 12",
+    "phone": "963000000",
+    "email": "port@segundamarcha.test",
+    "opens_at": "09:00",
+    "closes_at": "20:00",
+    "is_active": true
+};
 
 fetch(url, {
     method: "POST",
     headers,
-    body,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
 
-<span id="example-responses-POSTapi-cars">
+<span id="example-responses-POSTapi-branches">
 </span>
-<span id="execution-results-POSTapi-cars" hidden>
+<span id="execution-results-POSTapi-branches" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-POSTapi-cars"></span>:
+                id="execution-response-status-POSTapi-branches"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-cars"
+    <pre class="json"><code id="execution-response-content-POSTapi-branches"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-POSTapi-cars" hidden>
+<span id="execution-error-POSTapi-branches" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-cars">
+    <pre><code id="execution-error-message-POSTapi-branches">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-POSTapi-cars" data-method="POST"
-      data-path="api/cars"
-      data-authed="0"
-      data-hasfiles="1"
+<form id="form-POSTapi-branches" data-method="POST"
+      data-path="api/branches"
+      data-authed="1"
+      data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-cars', this);">
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-branches', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-cars"
-                    onclick="tryItOut('POSTapi-cars');">Try it out ⚡
+                    id="btn-tryout-POSTapi-branches"
+                    onclick="tryItOut('POSTapi-branches');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-cars"
-                    onclick="cancelTryOut('POSTapi-cars');" hidden>Cancel 🛑
+                    id="btn-canceltryout-POSTapi-branches"
+                    onclick="cancelTryOut('POSTapi-branches');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-cars"
+                    id="btn-executetryout-POSTapi-branches"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -2264,20 +3211,32 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-black">POST</small>
-            <b><code>api/cars</code></b>
+            <b><code>api/branches</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-branches"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-cars"
-               value="multipart/form-data"
+                              name="Content-Type"                data-endpoint="POSTapi-branches"
+               value="application/json"
                data-component="header">
     <br>
-<p>Example: <code>multipart/form-data</code></p>
+<p>Example: <code>application/json</code></p>
             </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
@@ -2285,7 +3244,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-cars"
+                              name="Accept"                data-endpoint="POSTapi-branches"
                value="application/json"
                data-component="header">
     <br>
@@ -2293,124 +3252,40 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                                 <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>maker_id</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>code</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="maker_id"                data-endpoint="POSTapi-cars"
-               value="1"
+                              name="code"                data-endpoint="POSTapi-branches"
+               value="VLC2"
                data-component="body">
     <br>
-<p>ID de la marca del coche. Must match an existing stored value. Example: <code>1</code></p>
+<p>Unique alphanumeric code (stored in upper case). Must contain only letters and numbers. Must not be greater than 10 characters. Example: <code>VLC2</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>model_id</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="model_id"                data-endpoint="POSTapi-cars"
-               value="1"
+                              name="name"                data-endpoint="POSTapi-branches"
+               value="Valencia Port"
                data-component="body">
     <br>
-<p>ID del modelo del coche. Must match an existing stored value. Example: <code>1</code></p>
+<p>Branch name. Must not be greater than 255 characters. Example: <code>Valencia Port</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>city_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="city_id"                data-endpoint="POSTapi-cars"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID de la ciudad donde se ubica el coche. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>car_type_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="car_type_id"                data-endpoint="POSTapi-cars"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID del tipo de carrocería. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>fuel_type_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="fuel_type_id"                data-endpoint="POSTapi-cars"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID del tipo de combustible. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>year</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="year"                data-endpoint="POSTapi-cars"
-               value="2020"
+               step="any"               name="city_id"                data-endpoint="POSTapi-branches"
+               value="1"
                data-component="body">
     <br>
-<p>Año de fabricación. Must be at least 1900. Must not be greater than 2027. Example: <code>2020</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>price</code></b>&nbsp;&nbsp;
-<small>number</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="price"                data-endpoint="POSTapi-cars"
-               value="15000"
-               data-component="body">
-    <br>
-<p>Precio del coche en euros. Must be at least 0. Example: <code>15000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>mileage</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="mileage"                data-endpoint="POSTapi-cars"
-               value="80000"
-               data-component="body">
-    <br>
-<p>Kilometraje del coche. Must be at least 0. Example: <code>80000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>vin</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="vin"                data-endpoint="POSTapi-cars"
-               value="WVWZZZ1KZAW000001"
-               data-component="body">
-    <br>
-<p>Número de bastidor (VIN). Must not be greater than 255 characters. Example: <code>WVWZZZ1KZAW000001</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>phone</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="phone"                data-endpoint="POSTapi-cars"
-               value="600123456"
-               data-component="body">
-    <br>
-<p>Teléfono de contacto del anuncio. Must not be greater than 45 characters. Example: <code>600123456</code></p>
+<p>City ID (see the cities table). Must match an existing stored value. Example: <code>1</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>address</code></b>&nbsp;&nbsp;
@@ -2418,96 +3293,137 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="address"                data-endpoint="POSTapi-cars"
-               value="Calle Mayor 1"
+                              name="address"                data-endpoint="POSTapi-branches"
+               value="Av. del Puerto 12"
                data-component="body">
     <br>
-<p>Dirección donde se puede ver el coche. Must not be greater than 255 characters. Example: <code>Calle Mayor 1</code></p>
+<p>Street address. Must not be greater than 255 characters. Example: <code>Av. del Puerto 12</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>phone</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="phone"                data-endpoint="POSTapi-branches"
+               value="963000000"
+               data-component="body">
+    <br>
+<p>Contact phone. Must not be greater than 45 characters. Example: <code>963000000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="description"                data-endpoint="POSTapi-cars"
-               value="Coche en perfecto estado, único dueño."
+                              name="email"                data-endpoint="POSTapi-branches"
+               value="port@segundamarcha.test"
                data-component="body">
     <br>
-<p>Descripción libre del anuncio. Example: <code>Coche en perfecto estado, único dueño.</code></p>
+<p>Contact email. Must be a valid email address. Must not be greater than 255 characters. Example: <code>port@segundamarcha.test</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>images</code></b>&nbsp;&nbsp;
-<small>file[]</small>&nbsp;
-<i>optional</i> &nbsp;
+            <b style="line-height: 2;"><code>opens_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
  &nbsp;
-                <input type="file" style="display: none"
-                              name="images[0]"                data-endpoint="POSTapi-cars"
-               data-component="body">
-        <input type="file" style="display: none"
-               name="images[1]"                data-endpoint="POSTapi-cars"
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="opens_at"                data-endpoint="POSTapi-branches"
+               value="09:00"
                data-component="body">
     <br>
-<p>Cada imagen: jpg, jpeg, png, gif o webp (máx. 5 MB). Must be an image. Must not be greater than 5120 kilobytes.</p>
+<p>Opening time (HH:MM). Must be a valid date in the format <code>H:i</code>. Example: <code>09:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>closes_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="closes_at"                data-endpoint="POSTapi-branches"
+               value="20:00"
+               data-component="body">
+    <br>
+<p>Closing time (HH:MM), after the opening time. Must be a valid date in the format <code>H:i</code>. Must be a date after <code>opens_at</code>. Example: <code>20:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-branches" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="POSTapi-branches"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-branches" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="POSTapi-branches"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether the branch is open for rentals. Admin only. Example: <code>true</code></p>
         </div>
         </form>
 
-                    <h2 id="endpoints-PUTapi-cars--car_id-">PUT api/cars/{car_id}</h2>
+                    <h2 id="branches-PUTapi-branches--branch_id-">PUT api/branches/{branch_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
 
-<span id="example-requests-PUTapi-cars--car_id-">
+<span id="example-requests-PUTapi-branches--branch_id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/cars/1" \
+    "http://127.0.0.1:8000/api/branches/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"maker_id\": 1,
-    \"model_id\": 1,
+    \"code\": \"VLC2\",
+    \"name\": \"Valencia Port\",
     \"city_id\": 1,
-    \"car_type_id\": 1,
-    \"fuel_type_id\": 1,
-    \"year\": 2020,
-    \"price\": 15000,
-    \"mileage\": 80000,
-    \"vin\": \"WVWZZZ1KZAW000001\",
-    \"phone\": \"600123456\",
-    \"address\": \"Calle Mayor 1\",
-    \"description\": \"Coche en perfecto estado, único dueño.\"
+    \"address\": \"Av. del Puerto 12\",
+    \"phone\": \"963000000\",
+    \"email\": \"port@segundamarcha.test\",
+    \"opens_at\": \"09:00\",
+    \"closes_at\": \"20:00\",
+    \"is_active\": true
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/cars/1"
+    "http://127.0.0.1:8000/api/branches/1"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
 
 let body = {
-    "maker_id": 1,
-    "model_id": 1,
+    "code": "VLC2",
+    "name": "Valencia Port",
     "city_id": 1,
-    "car_type_id": 1,
-    "fuel_type_id": 1,
-    "year": 2020,
-    "price": 15000,
-    "mileage": 80000,
-    "vin": "WVWZZZ1KZAW000001",
-    "phone": "600123456",
-    "address": "Calle Mayor 1",
-    "description": "Coche en perfecto estado, único dueño."
+    "address": "Av. del Puerto 12",
+    "phone": "963000000",
+    "email": "port@segundamarcha.test",
+    "opens_at": "09:00",
+    "closes_at": "20:00",
+    "is_active": true
 };
 
 fetch(url, {
@@ -2518,45 +3434,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-PUTapi-cars--car_id-">
+<span id="example-responses-PUTapi-branches--branch_id-">
 </span>
-<span id="execution-results-PUTapi-cars--car_id-" hidden>
+<span id="execution-results-PUTapi-branches--branch_id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-PUTapi-cars--car_id-"></span>:
+                id="execution-response-status-PUTapi-branches--branch_id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-PUTapi-cars--car_id-"
+    <pre class="json"><code id="execution-response-content-PUTapi-branches--branch_id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-PUTapi-cars--car_id-" hidden>
+<span id="execution-error-PUTapi-branches--branch_id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-PUTapi-cars--car_id-">
+    <pre><code id="execution-error-message-PUTapi-branches--branch_id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-PUTapi-cars--car_id-" data-method="PUT"
-      data-path="api/cars/{car_id}"
-      data-authed="0"
+<form id="form-PUTapi-branches--branch_id-" data-method="PUT"
+      data-path="api/branches/{branch_id}"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('PUTapi-cars--car_id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-branches--branch_id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-PUTapi-cars--car_id-"
-                    onclick="tryItOut('PUTapi-cars--car_id-');">Try it out ⚡
+                    id="btn-tryout-PUTapi-branches--branch_id-"
+                    onclick="tryItOut('PUTapi-branches--branch_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-PUTapi-cars--car_id-"
-                    onclick="cancelTryOut('PUTapi-cars--car_id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-PUTapi-branches--branch_id-"
+                    onclick="cancelTryOut('PUTapi-branches--branch_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-PUTapi-cars--car_id-"
+                    id="btn-executetryout-PUTapi-branches--branch_id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -2564,16 +3480,28 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-darkblue">PUT</small>
-            <b><code>api/cars/{car_id}</code></b>
+            <b><code>api/branches/{branch_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-branches--branch_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="PUTapi-cars--car_id-"
+                              name="Content-Type"                data-endpoint="PUTapi-branches--branch_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -2585,7 +3513,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="PUTapi-cars--car_id-"
+                              name="Accept"                data-endpoint="PUTapi-branches--branch_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -2593,188 +3521,165 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>car_id</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>branch_id</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="car_id"                data-endpoint="PUTapi-cars--car_id-"
+               step="any"               name="branch_id"                data-endpoint="PUTapi-branches--branch_id-"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the car. Example: <code>1</code></p>
+<p>The ID of the branch. Example: <code>1</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>maker_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="maker_id"                data-endpoint="PUTapi-cars--car_id-"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID de la marca del coche. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>model_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="model_id"                data-endpoint="PUTapi-cars--car_id-"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID del modelo del coche. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>city_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="city_id"                data-endpoint="PUTapi-cars--car_id-"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID de la ciudad donde se ubica el coche. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>car_type_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="car_type_id"                data-endpoint="PUTapi-cars--car_id-"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID del tipo de carrocería. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>fuel_type_id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="fuel_type_id"                data-endpoint="PUTapi-cars--car_id-"
-               value="1"
-               data-component="body">
-    <br>
-<p>ID del tipo de combustible. Must match an existing stored value. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>year</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="year"                data-endpoint="PUTapi-cars--car_id-"
-               value="2020"
-               data-component="body">
-    <br>
-<p>Año de fabricación. Must be at least 1900. Must not be greater than 2027. Example: <code>2020</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>price</code></b>&nbsp;&nbsp;
-<small>number</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="price"                data-endpoint="PUTapi-cars--car_id-"
-               value="15000"
-               data-component="body">
-    <br>
-<p>Precio del coche en euros. Must be at least 0. Example: <code>15000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>mileage</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="mileage"                data-endpoint="PUTapi-cars--car_id-"
-               value="80000"
-               data-component="body">
-    <br>
-<p>Kilometraje del coche. Must be at least 0. Example: <code>80000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>vin</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="vin"                data-endpoint="PUTapi-cars--car_id-"
-               value="WVWZZZ1KZAW000001"
-               data-component="body">
-    <br>
-<p>Número de bastidor (VIN). Must not be greater than 255 characters. Example: <code>WVWZZZ1KZAW000001</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>phone</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="phone"                data-endpoint="PUTapi-cars--car_id-"
-               value="600123456"
-               data-component="body">
-    <br>
-<p>Teléfono de contacto del anuncio. Must not be greater than 45 characters. Example: <code>600123456</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>address</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="address"                data-endpoint="PUTapi-cars--car_id-"
-               value="Calle Mayor 1"
-               data-component="body">
-    <br>
-<p>Dirección donde se puede ver el coche. Must not be greater than 255 characters. Example: <code>Calle Mayor 1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>code</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="description"                data-endpoint="PUTapi-cars--car_id-"
-               value="Coche en perfecto estado, único dueño."
+                              name="code"                data-endpoint="PUTapi-branches--branch_id-"
+               value="VLC2"
                data-component="body">
     <br>
-<p>Descripción libre del anuncio. Example: <code>Coche en perfecto estado, único dueño.</code></p>
+<p>Unique alphanumeric code (stored in upper case). Must contain only letters and numbers. Must not be greater than 10 characters. Example: <code>VLC2</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="PUTapi-branches--branch_id-"
+               value="Valencia Port"
+               data-component="body">
+    <br>
+<p>Branch name. Must not be greater than 255 characters. Example: <code>Valencia Port</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>city_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="city_id"                data-endpoint="PUTapi-branches--branch_id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>City ID (see the cities table). Must match an existing stored value. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>address</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="address"                data-endpoint="PUTapi-branches--branch_id-"
+               value="Av. del Puerto 12"
+               data-component="body">
+    <br>
+<p>Street address. Must not be greater than 255 characters. Example: <code>Av. del Puerto 12</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>phone</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="phone"                data-endpoint="PUTapi-branches--branch_id-"
+               value="963000000"
+               data-component="body">
+    <br>
+<p>Contact phone. Must not be greater than 45 characters. Example: <code>963000000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email"                data-endpoint="PUTapi-branches--branch_id-"
+               value="port@segundamarcha.test"
+               data-component="body">
+    <br>
+<p>Contact email. Must be a valid email address. Must not be greater than 255 characters. Example: <code>port@segundamarcha.test</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>opens_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="opens_at"                data-endpoint="PUTapi-branches--branch_id-"
+               value="09:00"
+               data-component="body">
+    <br>
+<p>Opening time (HH:MM). Must be a valid date in the format <code>H:i</code>. Example: <code>09:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>closes_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="closes_at"                data-endpoint="PUTapi-branches--branch_id-"
+               value="20:00"
+               data-component="body">
+    <br>
+<p>Closing time (HH:MM), after the opening time. Must be a valid date in the format <code>H:i</code>. Must be a date after <code>opens_at</code>. Example: <code>20:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-branches--branch_id-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="PUTapi-branches--branch_id-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-branches--branch_id-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="PUTapi-branches--branch_id-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether the branch is open for rentals. Admin only. Example: <code>true</code></p>
         </div>
         </form>
 
-                    <h2 id="endpoints-DELETEapi-cars--car_id-">DELETE api/cars/{car_id}</h2>
+                    <h2 id="branches-DELETEapi-branches--branch_id-">DELETE api/branches/{branch_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
 
-<span id="example-requests-DELETEapi-cars--car_id-">
+<span id="example-requests-DELETEapi-branches--branch_id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost/api/cars/1" \
+    "http://127.0.0.1:8000/api/branches/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/cars/1"
+    "http://127.0.0.1:8000/api/branches/1"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -2787,45 +3692,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-DELETEapi-cars--car_id-">
+<span id="example-responses-DELETEapi-branches--branch_id-">
 </span>
-<span id="execution-results-DELETEapi-cars--car_id-" hidden>
+<span id="execution-results-DELETEapi-branches--branch_id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-DELETEapi-cars--car_id-"></span>:
+                id="execution-response-status-DELETEapi-branches--branch_id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-DELETEapi-cars--car_id-"
+    <pre class="json"><code id="execution-response-content-DELETEapi-branches--branch_id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-DELETEapi-cars--car_id-" hidden>
+<span id="execution-error-DELETEapi-branches--branch_id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-DELETEapi-cars--car_id-">
+    <pre><code id="execution-error-message-DELETEapi-branches--branch_id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-DELETEapi-cars--car_id-" data-method="DELETE"
-      data-path="api/cars/{car_id}"
-      data-authed="0"
+<form id="form-DELETEapi-branches--branch_id-" data-method="DELETE"
+      data-path="api/branches/{branch_id}"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-cars--car_id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-branches--branch_id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-DELETEapi-cars--car_id-"
-                    onclick="tryItOut('DELETEapi-cars--car_id-');">Try it out ⚡
+                    id="btn-tryout-DELETEapi-branches--branch_id-"
+                    onclick="tryItOut('DELETEapi-branches--branch_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-DELETEapi-cars--car_id-"
-                    onclick="cancelTryOut('DELETEapi-cars--car_id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-DELETEapi-branches--branch_id-"
+                    onclick="cancelTryOut('DELETEapi-branches--branch_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-DELETEapi-cars--car_id-"
+                    id="btn-executetryout-DELETEapi-branches--branch_id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -2833,16 +3738,28 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-red">DELETE</small>
-            <b><code>api/cars/{car_id}</code></b>
+            <b><code>api/branches/{branch_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-branches--branch_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="DELETEapi-cars--car_id-"
+                              name="Content-Type"                data-endpoint="DELETEapi-branches--branch_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -2854,7 +3771,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="DELETEapi-cars--car_id-"
+                              name="Accept"                data-endpoint="DELETEapi-branches--branch_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -2862,22 +3779,1934 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>car_id</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>branch_id</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="car_id"                data-endpoint="DELETEapi-cars--car_id-"
+               step="any"               name="branch_id"                data-endpoint="DELETEapi-branches--branch_id-"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the car. Example: <code>1</code></p>
+<p>The ID of the branch. Example: <code>1</code></p>
             </div>
                     </form>
 
-                    <h2 id="endpoints-POSTapi-cars--car_id--favourite">POST api/cars/{car_id}/favourite</h2>
+                <h1 id="extras">Extras</h1>
+
+    <p>Add-ons customers can book with a rental (public list). Writing requires an admin token.</p>
+
+                                <h2 id="extras-GETapi-extras">GET api/extras</h2>
 
 <p>
+</p>
+
+
+
+<span id="example-requests-GETapi-extras">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/extras" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/extras"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-extras">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 3,
+            &quot;code&quot;: &quot;EXTRA_DRIVER&quot;,
+            &quot;name&quot;: &quot;Additional driver&quot;,
+            &quot;description&quot;: null,
+            &quot;pricing_type&quot;: &quot;per_day&quot;,
+            &quot;pricing_label&quot;: &quot;Per day&quot;,
+            &quot;price&quot;: 8,
+            &quot;max_quantity&quot;: 2,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 2,
+            &quot;code&quot;: &quot;CHILD_SEAT&quot;,
+            &quot;name&quot;: &quot;Child seat&quot;,
+            &quot;description&quot;: null,
+            &quot;pricing_type&quot;: &quot;per_day&quot;,
+            &quot;pricing_label&quot;: &quot;Per day&quot;,
+            &quot;price&quot;: 6,
+            &quot;max_quantity&quot;: 2,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 6,
+            &quot;code&quot;: &quot;HELMET&quot;,
+            &quot;name&quot;: &quot;Extra helmet (motorbikes)&quot;,
+            &quot;description&quot;: null,
+            &quot;pricing_type&quot;: &quot;per_rental&quot;,
+            &quot;pricing_label&quot;: &quot;Per rental&quot;,
+            &quot;price&quot;: 10,
+            &quot;max_quantity&quot;: 1,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 1,
+            &quot;code&quot;: &quot;GPS&quot;,
+            &quot;name&quot;: &quot;GPS navigator&quot;,
+            &quot;description&quot;: null,
+            &quot;pricing_type&quot;: &quot;per_day&quot;,
+            &quot;pricing_label&quot;: &quot;Per day&quot;,
+            &quot;price&quot;: 5,
+            &quot;max_quantity&quot;: 1,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 5,
+            &quot;code&quot;: &quot;WIFI&quot;,
+            &quot;name&quot;: &quot;Portable wifi router&quot;,
+            &quot;description&quot;: null,
+            &quot;pricing_type&quot;: &quot;per_day&quot;,
+            &quot;pricing_label&quot;: &quot;Per day&quot;,
+            &quot;price&quot;: 4,
+            &quot;max_quantity&quot;: 1,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 4,
+            &quot;code&quot;: &quot;SNOW_CHAINS&quot;,
+            &quot;name&quot;: &quot;Snow chains&quot;,
+            &quot;description&quot;: null,
+            &quot;pricing_type&quot;: &quot;per_rental&quot;,
+            &quot;pricing_label&quot;: &quot;Per rental&quot;,
+            &quot;price&quot;: 15,
+            &quot;max_quantity&quot;: 1,
+            &quot;is_active&quot;: true
+        }
+    ],
+    &quot;meta&quot;: {
+        &quot;total&quot;: 6
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-extras" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-extras"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-extras"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-extras" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-extras">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-extras" data-method="GET"
+      data-path="api/extras"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-extras', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-extras"
+                    onclick="tryItOut('GETapi-extras');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-extras"
+                    onclick="cancelTryOut('GETapi-extras');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-extras"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/extras</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-extras"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-extras"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="extras-GETapi-extras--extra_id-">GET api/extras/{extra_id}</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-extras--extra_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/extras/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/extras/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-extras--extra_id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;code&quot;: &quot;GPS&quot;,
+        &quot;name&quot;: &quot;GPS navigator&quot;,
+        &quot;description&quot;: null,
+        &quot;pricing_type&quot;: &quot;per_day&quot;,
+        &quot;pricing_label&quot;: &quot;Per day&quot;,
+        &quot;price&quot;: 5,
+        &quot;max_quantity&quot;: 1,
+        &quot;is_active&quot;: true
+    },
+    &quot;meta&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-extras--extra_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-extras--extra_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-extras--extra_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-extras--extra_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-extras--extra_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-extras--extra_id-" data-method="GET"
+      data-path="api/extras/{extra_id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-extras--extra_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-extras--extra_id-"
+                    onclick="tryItOut('GETapi-extras--extra_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-extras--extra_id-"
+                    onclick="cancelTryOut('GETapi-extras--extra_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-extras--extra_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/extras/{extra_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-extras--extra_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-extras--extra_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>extra_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="extra_id"                data-endpoint="GETapi-extras--extra_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the extra. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="extras-POSTapi-extras">POST api/extras</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-extras">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://127.0.0.1:8000/api/extras" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"code\": \"roof_box\",
+    \"name\": \"Roof box\",
+    \"description\": \"Extra luggage space.\",
+    \"pricing_type\": \"per_day\",
+    \"price\": 8.5,
+    \"max_quantity\": 1,
+    \"is_active\": true
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/extras"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "code": "roof_box",
+    "name": "Roof box",
+    "description": "Extra luggage space.",
+    "pricing_type": "per_day",
+    "price": 8.5,
+    "max_quantity": 1,
+    "is_active": true
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-extras">
+</span>
+<span id="execution-results-POSTapi-extras" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-extras"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-extras"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-extras" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-extras">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-extras" data-method="POST"
+      data-path="api/extras"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-extras', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-extras"
+                    onclick="tryItOut('POSTapi-extras');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-extras"
+                    onclick="cancelTryOut('POSTapi-extras');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-extras"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/extras</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-extras"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-extras"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-extras"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>code</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="code"                data-endpoint="POSTapi-extras"
+               value="roof_box"
+               data-component="body">
+    <br>
+<p>Unique code. Must contain only letters, numbers, dashes and underscores. Must not be greater than 30 characters. Example: <code>roof_box</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="POSTapi-extras"
+               value="Roof box"
+               data-component="body">
+    <br>
+<p>Name shown to customers. Must not be greater than 255 characters. Example: <code>Roof box</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="POSTapi-extras"
+               value="Extra luggage space."
+               data-component="body">
+    <br>
+<p>Short description. Must not be greater than 2000 characters. Example: <code>Extra luggage space.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>pricing_type</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="pricing_type"                data-endpoint="POSTapi-extras"
+               value="per_day"
+               data-component="body">
+    <br>
+<p>per_day or per_rental. Example: <code>per_day</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>per_day</code></li> <li><code>per_rental</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>price</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="price"                data-endpoint="POSTapi-extras"
+               value="8.5"
+               data-component="body">
+    <br>
+<p>Catalogue price in euros. Must be at least 0. Must not be greater than 99999999. Example: <code>8.5</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>max_quantity</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="max_quantity"                data-endpoint="POSTapi-extras"
+               value="1"
+               data-component="body">
+    <br>
+<p>Maximum units per rental. Must be at least 1. Must not be greater than 255. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-extras" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="POSTapi-extras"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-extras" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="POSTapi-extras"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether customers can book it. Example: <code>true</code></p>
+        </div>
+        </form>
+
+                    <h2 id="extras-PUTapi-extras--extra_id-">PUT api/extras/{extra_id}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-extras--extra_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://127.0.0.1:8000/api/extras/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"code\": \"roof_box\",
+    \"name\": \"Roof box\",
+    \"description\": \"Extra luggage space.\",
+    \"pricing_type\": \"per_day\",
+    \"price\": 8.5,
+    \"max_quantity\": 1,
+    \"is_active\": true
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/extras/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "code": "roof_box",
+    "name": "Roof box",
+    "description": "Extra luggage space.",
+    "pricing_type": "per_day",
+    "price": 8.5,
+    "max_quantity": 1,
+    "is_active": true
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-extras--extra_id-">
+</span>
+<span id="execution-results-PUTapi-extras--extra_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-extras--extra_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-extras--extra_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-extras--extra_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-extras--extra_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-extras--extra_id-" data-method="PUT"
+      data-path="api/extras/{extra_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-extras--extra_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-extras--extra_id-"
+                    onclick="tryItOut('PUTapi-extras--extra_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-extras--extra_id-"
+                    onclick="cancelTryOut('PUTapi-extras--extra_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-extras--extra_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/extras/{extra_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-extras--extra_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-extras--extra_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-extras--extra_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>extra_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="extra_id"                data-endpoint="PUTapi-extras--extra_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the extra. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>code</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="code"                data-endpoint="PUTapi-extras--extra_id-"
+               value="roof_box"
+               data-component="body">
+    <br>
+<p>Unique code. Must contain only letters, numbers, dashes and underscores. Must not be greater than 30 characters. Example: <code>roof_box</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="PUTapi-extras--extra_id-"
+               value="Roof box"
+               data-component="body">
+    <br>
+<p>Name shown to customers. Must not be greater than 255 characters. Example: <code>Roof box</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PUTapi-extras--extra_id-"
+               value="Extra luggage space."
+               data-component="body">
+    <br>
+<p>Short description. Must not be greater than 2000 characters. Example: <code>Extra luggage space.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>pricing_type</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="pricing_type"                data-endpoint="PUTapi-extras--extra_id-"
+               value="per_day"
+               data-component="body">
+    <br>
+<p>per_day or per_rental. Example: <code>per_day</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>per_day</code></li> <li><code>per_rental</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>price</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="price"                data-endpoint="PUTapi-extras--extra_id-"
+               value="8.5"
+               data-component="body">
+    <br>
+<p>Catalogue price in euros. Must be at least 0. Must not be greater than 99999999. Example: <code>8.5</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>max_quantity</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="max_quantity"                data-endpoint="PUTapi-extras--extra_id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>Maximum units per rental. Must be at least 1. Must not be greater than 255. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-extras--extra_id-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="PUTapi-extras--extra_id-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-extras--extra_id-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="PUTapi-extras--extra_id-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether customers can book it. Example: <code>true</code></p>
+        </div>
+        </form>
+
+                    <h2 id="extras-DELETEapi-extras--extra_id-">DELETE api/extras/{extra_id}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-DELETEapi-extras--extra_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://127.0.0.1:8000/api/extras/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/extras/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-extras--extra_id-">
+</span>
+<span id="execution-results-DELETEapi-extras--extra_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-extras--extra_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-extras--extra_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-extras--extra_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-extras--extra_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-extras--extra_id-" data-method="DELETE"
+      data-path="api/extras/{extra_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-extras--extra_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-extras--extra_id-"
+                    onclick="tryItOut('DELETEapi-extras--extra_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-extras--extra_id-"
+                    onclick="cancelTryOut('DELETEapi-extras--extra_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-extras--extra_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/extras/{extra_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-extras--extra_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-extras--extra_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-extras--extra_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>extra_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="extra_id"                data-endpoint="DELETEapi-extras--extra_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the extra. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                <h1 id="insurances">Insurances</h1>
+
+    <p>Insurance covers (public list). Writing requires an admin token.</p>
+
+                                <h2 id="insurances-GETapi-insurances">GET api/insurances</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-insurances">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/insurances" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/insurances"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-insurances">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;code&quot;: &quot;BASIC&quot;,
+            &quot;name&quot;: &quot;Basic&quot;,
+            &quot;description&quot;: &quot;Compulsory third-party liability.&quot;,
+            &quot;daily_price&quot;: 0,
+            &quot;deductible&quot;: 1000,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 2,
+            &quot;code&quot;: &quot;PLUS&quot;,
+            &quot;name&quot;: &quot;Plus&quot;,
+            &quot;description&quot;: &quot;Own damage with reduced excess.&quot;,
+            &quot;daily_price&quot;: 12,
+            &quot;deductible&quot;: 400,
+            &quot;is_active&quot;: true
+        },
+        {
+            &quot;id&quot;: 3,
+            &quot;code&quot;: &quot;PREMIUM&quot;,
+            &quot;name&quot;: &quot;Premium&quot;,
+            &quot;description&quot;: &quot;Full cover with no excess, glass and tyres included.&quot;,
+            &quot;daily_price&quot;: 22,
+            &quot;deductible&quot;: 0,
+            &quot;is_active&quot;: true
+        }
+    ],
+    &quot;meta&quot;: {
+        &quot;total&quot;: 3
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-insurances" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-insurances"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-insurances"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-insurances" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-insurances">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-insurances" data-method="GET"
+      data-path="api/insurances"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-insurances', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-insurances"
+                    onclick="tryItOut('GETapi-insurances');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-insurances"
+                    onclick="cancelTryOut('GETapi-insurances');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-insurances"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/insurances</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-insurances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-insurances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="insurances-GETapi-insurances--insurance_id-">GET api/insurances/{insurance_id}</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-insurances--insurance_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/insurances/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/insurances/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-insurances--insurance_id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;code&quot;: &quot;BASIC&quot;,
+        &quot;name&quot;: &quot;Basic&quot;,
+        &quot;description&quot;: &quot;Compulsory third-party liability.&quot;,
+        &quot;daily_price&quot;: 0,
+        &quot;deductible&quot;: 1000,
+        &quot;is_active&quot;: true
+    },
+    &quot;meta&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-insurances--insurance_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-insurances--insurance_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-insurances--insurance_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-insurances--insurance_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-insurances--insurance_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-insurances--insurance_id-" data-method="GET"
+      data-path="api/insurances/{insurance_id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-insurances--insurance_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-insurances--insurance_id-"
+                    onclick="tryItOut('GETapi-insurances--insurance_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-insurances--insurance_id-"
+                    onclick="cancelTryOut('GETapi-insurances--insurance_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-insurances--insurance_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/insurances/{insurance_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-insurances--insurance_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-insurances--insurance_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>insurance_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="insurance_id"                data-endpoint="GETapi-insurances--insurance_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the insurance. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="insurances-POSTapi-insurances">POST api/insurances</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-insurances">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://127.0.0.1:8000/api/insurances" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"code\": \"premium\",
+    \"name\": \"Premium\",
+    \"description\": \"Zero excess.\",
+    \"daily_price\": 18,
+    \"deductible\": 0,
+    \"is_active\": true
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/insurances"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "code": "premium",
+    "name": "Premium",
+    "description": "Zero excess.",
+    "daily_price": 18,
+    "deductible": 0,
+    "is_active": true
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-insurances">
+</span>
+<span id="execution-results-POSTapi-insurances" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-insurances"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-insurances"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-insurances" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-insurances">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-insurances" data-method="POST"
+      data-path="api/insurances"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-insurances', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-insurances"
+                    onclick="tryItOut('POSTapi-insurances');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-insurances"
+                    onclick="cancelTryOut('POSTapi-insurances');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-insurances"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/insurances</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-insurances"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-insurances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-insurances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>code</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="code"                data-endpoint="POSTapi-insurances"
+               value="premium"
+               data-component="body">
+    <br>
+<p>Unique code. Must contain only letters, numbers, dashes and underscores. Must not be greater than 30 characters. Example: <code>premium</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="POSTapi-insurances"
+               value="Premium"
+               data-component="body">
+    <br>
+<p>Name shown to customers. Must not be greater than 255 characters. Example: <code>Premium</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="POSTapi-insurances"
+               value="Zero excess."
+               data-component="body">
+    <br>
+<p>What the cover includes. Must not be greater than 2000 characters. Example: <code>Zero excess.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>daily_price</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="daily_price"                data-endpoint="POSTapi-insurances"
+               value="18"
+               data-component="body">
+    <br>
+<p>Price per day in euros. Must be at least 0. Must not be greater than 99999999. Example: <code>18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>deductible</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="deductible"                data-endpoint="POSTapi-insurances"
+               value="0"
+               data-component="body">
+    <br>
+<p>Excess paid by the customer in euros. Must be at least 0. Must not be greater than 99999999. Example: <code>0</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-insurances" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="POSTapi-insurances"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-insurances" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="POSTapi-insurances"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether customers can choose it. Example: <code>true</code></p>
+        </div>
+        </form>
+
+                    <h2 id="insurances-PUTapi-insurances--insurance_id-">PUT api/insurances/{insurance_id}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-insurances--insurance_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://127.0.0.1:8000/api/insurances/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"code\": \"premium\",
+    \"name\": \"Premium\",
+    \"description\": \"Zero excess.\",
+    \"daily_price\": 18,
+    \"deductible\": 0,
+    \"is_active\": true
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/insurances/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "code": "premium",
+    "name": "Premium",
+    "description": "Zero excess.",
+    "daily_price": 18,
+    "deductible": 0,
+    "is_active": true
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-insurances--insurance_id-">
+</span>
+<span id="execution-results-PUTapi-insurances--insurance_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-insurances--insurance_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-insurances--insurance_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-insurances--insurance_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-insurances--insurance_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-insurances--insurance_id-" data-method="PUT"
+      data-path="api/insurances/{insurance_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-insurances--insurance_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-insurances--insurance_id-"
+                    onclick="tryItOut('PUTapi-insurances--insurance_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-insurances--insurance_id-"
+                    onclick="cancelTryOut('PUTapi-insurances--insurance_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-insurances--insurance_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/insurances/{insurance_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-insurances--insurance_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>insurance_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="insurance_id"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the insurance. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>code</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="code"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="premium"
+               data-component="body">
+    <br>
+<p>Unique code. Must contain only letters, numbers, dashes and underscores. Must not be greater than 30 characters. Example: <code>premium</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="Premium"
+               data-component="body">
+    <br>
+<p>Name shown to customers. Must not be greater than 255 characters. Example: <code>Premium</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="Zero excess."
+               data-component="body">
+    <br>
+<p>What the cover includes. Must not be greater than 2000 characters. Example: <code>Zero excess.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>daily_price</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="daily_price"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="18"
+               data-component="body">
+    <br>
+<p>Price per day in euros. Must be at least 0. Must not be greater than 99999999. Example: <code>18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>deductible</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="deductible"                data-endpoint="PUTapi-insurances--insurance_id-"
+               value="0"
+               data-component="body">
+    <br>
+<p>Excess paid by the customer in euros. Must be at least 0. Must not be greater than 99999999. Example: <code>0</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-insurances--insurance_id-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="PUTapi-insurances--insurance_id-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-insurances--insurance_id-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="PUTapi-insurances--insurance_id-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Whether customers can choose it. Example: <code>true</code></p>
+        </div>
+        </form>
+
+                    <h2 id="insurances-DELETEapi-insurances--insurance_id-">DELETE api/insurances/{insurance_id}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-DELETEapi-insurances--insurance_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://127.0.0.1:8000/api/insurances/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/insurances/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-insurances--insurance_id-">
+</span>
+<span id="execution-results-DELETEapi-insurances--insurance_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-insurances--insurance_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-insurances--insurance_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-insurances--insurance_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-insurances--insurance_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-insurances--insurance_id-" data-method="DELETE"
+      data-path="api/insurances/{insurance_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-insurances--insurance_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-insurances--insurance_id-"
+                    onclick="tryItOut('DELETEapi-insurances--insurance_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-insurances--insurance_id-"
+                    onclick="cancelTryOut('DELETEapi-insurances--insurance_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-insurances--insurance_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/insurances/{insurance_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-insurances--insurance_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-insurances--insurance_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-insurances--insurance_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>insurance_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="insurance_id"                data-endpoint="DELETEapi-insurances--insurance_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the insurance. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                <h1 id="favourites">Favourites</h1>
+
+    <p>Authenticated user's favourite vehicles (pivot with personal notes).</p>
+
+                                <h2 id="favourites-POSTapi-cars--car_id--favourite">POST api/cars/{car_id}/favourite</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -2888,17 +5717,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/cars/1/favourite" \
+    "http://127.0.0.1:8000/api/cars/1/favourite" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/cars/1/favourite"
+    "http://127.0.0.1:8000/api/cars/1/favourite"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -2930,7 +5761,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-cars--car_id--favourite" data-method="POST"
       data-path="api/cars/{car_id}/favourite"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -2960,6 +5791,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/cars/{car_id}/favourite</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-cars--car_id--favourite"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -2999,9 +5842,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
-                    <h2 id="endpoints-GETapi-favourites">GET api/favourites</h2>
+                    <h2 id="favourites-GETapi-favourites">GET api/favourites</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -3012,17 +5856,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/favourites" \
+    --get "http://127.0.0.1:8000/api/favourites" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/favourites"
+    "http://127.0.0.1:8000/api/favourites"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3070,7 +5916,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-favourites" data-method="GET"
       data-path="api/favourites"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3101,6 +5947,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-favourites"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
@@ -3126,9 +5984,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-favourites--car_id-">GET api/favourites/{car_id}</h2>
+                    <h2 id="favourites-GETapi-favourites--car_id-">GET api/favourites/{car_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -3139,17 +5998,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/favourites/1" \
+    --get "http://127.0.0.1:8000/api/favourites/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/favourites/1"
+    "http://127.0.0.1:8000/api/favourites/1"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3197,7 +6058,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-favourites--car_id-" data-method="GET"
       data-path="api/favourites/{car_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3227,6 +6088,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/favourites/{car_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-favourites--car_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -3266,9 +6139,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
-                    <h2 id="endpoints-POSTapi-favourites--car_id-">POST api/favourites/{car_id}</h2>
+                    <h2 id="favourites-POSTapi-favourites--car_id-">POST api/favourites/{car_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -3279,7 +6153,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/favourites/1" \
+    "http://127.0.0.1:8000/api/favourites/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -3290,10 +6165,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/favourites/1"
+    "http://127.0.0.1:8000/api/favourites/1"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3329,7 +6205,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-favourites--car_id-" data-method="POST"
       data-path="api/favourites/{car_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3359,6 +6235,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/favourites/{car_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-favourites--car_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -3411,9 +6299,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="endpoints-PUTapi-favourites--car_id-">PUT api/favourites/{car_id}</h2>
+                    <h2 id="favourites-PUTapi-favourites--car_id-">PUT api/favourites/{car_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -3424,7 +6313,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/favourites/1" \
+    "http://127.0.0.1:8000/api/favourites/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -3435,10 +6325,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/favourites/1"
+    "http://127.0.0.1:8000/api/favourites/1"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3474,7 +6365,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PUTapi-favourites--car_id-" data-method="PUT"
       data-path="api/favourites/{car_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3504,6 +6395,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/favourites/{car_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-favourites--car_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -3556,9 +6459,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="endpoints-DELETEapi-favourites--car_id-">DELETE api/favourites/{car_id}</h2>
+                    <h2 id="favourites-DELETEapi-favourites--car_id-">DELETE api/favourites/{car_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -3569,17 +6473,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost/api/favourites/1" \
+    "http://127.0.0.1:8000/api/favourites/1" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/favourites/1"
+    "http://127.0.0.1:8000/api/favourites/1"
 );
 
 const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3611,7 +6517,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-DELETEapi-favourites--car_id-" data-method="DELETE"
       data-path="api/favourites/{car_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3641,6 +6547,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/favourites/{car_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-favourites--car_id-"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -3679,6 +6597,436 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>The ID of the car. Example: <code>1</code></p>
             </div>
                     </form>
+
+                <h1 id="users">Users</h1>
+
+    <p>Profile of the authenticated user and user list for admins.</p>
+
+                                <h2 id="users-GETapi-admin-users">GET api/admin/users</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-admin-users">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/admin/users" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/admin/users"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-admin-users">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-admin-users" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-admin-users"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-admin-users"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-admin-users" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-admin-users">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-admin-users" data-method="GET"
+      data-path="api/admin/users"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-users', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-admin-users"
+                    onclick="tryItOut('GETapi-admin-users');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-admin-users"
+                    onclick="cancelTryOut('GETapi-admin-users');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-admin-users"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/admin/users</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-admin-users"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-admin-users"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-admin-users"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="users-GETapi-user-me">GET api/user/me</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-user-me">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/user/me" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/user/me"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-user-me">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-user-me" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-user-me"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-user-me"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-user-me" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-user-me">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-user-me" data-method="GET"
+      data-path="api/user/me"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-user-me', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-user-me"
+                    onclick="tryItOut('GETapi-user-me');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-user-me"
+                    onclick="cancelTryOut('GETapi-user-me');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-user-me"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/user/me</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user-me"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-user-me"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-user-me"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="users-GETapi-user-favourites">GET api/user/favourites</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-user-favourites">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://127.0.0.1:8000/api/user/favourites" \
+    --header "Authorization: Bearer {YOUR_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://127.0.0.1:8000/api/user/favourites"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-user-favourites">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-user-favourites" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-user-favourites"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-user-favourites"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-user-favourites" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-user-favourites">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-user-favourites" data-method="GET"
+      data-path="api/user/favourites"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-user-favourites', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-user-favourites"
+                    onclick="tryItOut('GETapi-user-favourites');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-user-favourites"
+                    onclick="cancelTryOut('GETapi-user-favourites');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-user-favourites"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/user/favourites</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user-favourites"
+               value="Bearer {YOUR_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-user-favourites"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-user-favourites"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
 
             
 

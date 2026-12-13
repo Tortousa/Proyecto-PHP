@@ -38,7 +38,7 @@
         @endcan
     </div>
 @else
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+    <div class="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
         @foreach($cars as $car)
             <x-car-card :car="$car" :manage="true" />
         @endforeach

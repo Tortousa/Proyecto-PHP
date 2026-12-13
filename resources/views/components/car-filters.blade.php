@@ -1,8 +1,34 @@
 @props([])
 
-<form method="GET" action="{{ url()->current() }}"
+@php
+    // Filtros aplicados ahora mismo (para el punto amarillo del botón en móvil)
+    $activeFilters = collect(['maker', 'min_price', 'max_price', 'fuel_type'])->filter(fn ($f) => filled(request($f)))->count();
+@endphp
+
+{{-- En pantallas pequeñas los filtros se pliegan tras el botón "Filtros"; desde md siempre visibles --}}
+<form method="GET" action="{{ url()->current() }}" x-data="{ open: false }"
       class="mb-6 p-4 bg-white border border-gray-200 rounded-2xl shadow-sm">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+    <button type="button" @click="open = !open" :aria-expanded="open"
+            class="md:hidden w-full flex items-center justify-between text-sm font-semibold text-gray-700">
+        <span class="flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/>
+            </svg>
+            {{ __('Filters') }}
+            @if($activeFilters)
+                <span class="px-1.5 rounded-full bg-yellow-400 text-gray-900 text-xs font-bold tabular-nums">{{ $activeFilters }}</span>
+            @endif
+        </span>
+        <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" :class="open && 'rotate-180'"
+             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+    </button>
+
+    <div :class="{ 'hidden': !open, 'mt-4 md:mt-0': open }" class="hidden md:block">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         <div>
             <label for="maker" class="block text-xs font-semibold text-gray-600 mb-1.5">{{ __('Make') }}</label>
             <input type="text" name="maker" id="maker" value="{{ request('maker') }}"
@@ -53,5 +79,6 @@
         <a href="{{ url()->current() }}" class="text-xs text-gray-400 hover:text-gray-600 transition-colors duration-150">
             {{ __('Clear filters') }}
         </a>
+    </div>
     </div>
 </form>

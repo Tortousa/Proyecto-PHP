@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BranchController;
 use App\Http\Controllers\Api\CarController;
 use App\Http\Controllers\Api\CatalogController;
+use App\Http\Controllers\Api\ExtraController;
 use App\Http\Controllers\Api\FavouriteController;
+use App\Http\Controllers\Api\InsuranceController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +31,14 @@ Route::prefix('auth')->group(function () {
 Route::get('/cars',       [CarController::class, 'index']); // Listado público
 Route::get('/cars/{car}', [CarController::class, 'show']);  // Detalle público
 
+// Sucursales, extras y seguros: lectura pública (solo lo activo)
+Route::get('/branches',               [BranchController::class, 'index']);
+Route::get('/branches/{branch}',      [BranchController::class, 'show']);
+Route::get('/extras',                 [ExtraController::class, 'index']);
+Route::get('/extras/{extra}',         [ExtraController::class, 'show']);
+Route::get('/insurances',             [InsuranceController::class, 'index']);
+Route::get('/insurances/{insurance}', [InsuranceController::class, 'show']);
+
 Route::prefix('catalog')->group(function () {
     Route::get('/makers',     [CatalogController::class, 'makers']);     // GET /api/catalog/makers
     Route::get('/fuel-types', [CatalogController::class, 'fuelTypes']); // GET /api/catalog/fuel-types
@@ -46,6 +57,17 @@ Route::prefix('catalog')->group(function () {
 
 Route::middleware(['auth:sanctum', 'rol:admin'])->prefix('admin')->group(function () {
     Route::get('/users', [UserController::class, 'index']); // GET /api/admin/users
+});
+
+// ── Extras y seguros (CRUD) — escritura solo admin ──────────────
+// POST/PUT/DELETE /api/extras[/{extra}] y /api/insurances[/{insurance}]
+Route::middleware(['auth:sanctum', 'rol:admin'])->group(function () {
+    Route::post('/extras',                   [ExtraController::class, 'store']);
+    Route::put('/extras/{extra}',            [ExtraController::class, 'update']);
+    Route::delete('/extras/{extra}',         [ExtraController::class, 'destroy']);
+    Route::post('/insurances',               [InsuranceController::class, 'store']);
+    Route::put('/insurances/{insurance}',    [InsuranceController::class, 'update']);
+    Route::delete('/insurances/{insurance}', [InsuranceController::class, 'destroy']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -71,6 +93,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/cars/{car}',            [CarController::class, 'update']);
     Route::delete('/cars/{car}',         [CarController::class, 'destroy']);
     Route::post('/cars/{car}/favourite', [FavouriteController::class, 'toggle']);
+
+    // ── Sucursales (CRUD) — permisos en BranchPolicy ─────────────
+    // POST   /api/branches           → alta (admin)
+    // PUT    /api/branches/{branch}  → edición (admin todo; gerente contacto y horario de la suya)
+    // DELETE /api/branches/{branch}  → baja (admin, solo si está vacía)
+    Route::post('/branches',            [BranchController::class, 'store']);
+    Route::put('/branches/{branch}',    [BranchController::class, 'update']);
+    Route::delete('/branches/{branch}', [BranchController::class, 'destroy']);
 
     // ── Favoritos (CRUD completo) ────────────────────────────────
     // GET    /api/favourites          → lista todos los favoritos del usuario

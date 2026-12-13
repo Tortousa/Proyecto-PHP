@@ -1,0 +1,123 @@
+name: Catalogue
+description: 'Reference lists used by the filters: makers, fuel types and vehicle types.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/catalog/makers
+    metadata:
+      custom: []
+      groupName: Catalogue
+      groupDescription: 'Reference lists used by the filters: makers, fuel types and vehicle types.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":[{"id":5,"name":"Ford"},{"id":7,"name":"Honda"},{"id":3,"name":"Renault"},{"id":1,"name":"Seat"},{"id":2,"name":"Toyota"},{"id":4,"name":"Volkswagen"},{"id":6,"name":"Yamaha"}],"meta":{"total":7}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/catalog/fuel-types
+    metadata:
+      custom: []
+      groupName: Catalogue
+      groupDescription: 'Reference lists used by the filters: makers, fuel types and vehicle types.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":[{"id":1,"name":"Petrol"},{"id":2,"name":"Diesel"},{"id":3,"name":"Electric"},{"id":4,"name":"Hybrid"}],"meta":{"total":4}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/catalog/car-types
+    metadata:
+      custom: []
+      groupName: Catalogue
+      groupDescription: 'Reference lists used by the filters: makers, fuel types and vehicle types.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":[{"id":1,"name":"Car"},{"id":2,"name":"SUV"},{"id":3,"name":"Van"},{"id":4,"name":"Motorbike"}],"meta":{"total":4}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

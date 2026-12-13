@@ -1,7 +1,48 @@
 {{-- Vista del componente FavouritesList.
      wire:click llama al método PHP del componente sin recargar la página.
      wire:model vincula el textarea con la propiedad $editingNote en tiempo real. --}}
-<div>
+<div class="space-y-4">
+    {{-- Alta: buscar un coche del catálogo y añadirlo con una nota --}}
+    @if($adding)
+        <div class="border border-yellow-200 bg-yellow-50/40 rounded-xl p-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <x-form-input name="addSearch" id="fav_add_search" :label="__('Search the catalogue')"
+                              :placeholder="__('Make or model, e.g. Seat')" wire:model.live.debounce.300ms="addSearch" />
+                <x-form-input name="addNote" id="fav_add_note" :label="__('Note (optional)')"
+                              :placeholder="__('Your personal note about this vehicle...')" maxlength="255" wire:model.blur="addNote" />
+            </div>
+
+            @if(mb_strlen(trim($addSearch)) >= 2)
+                @forelse($candidates as $candidate)
+                    <div class="flex items-center justify-between gap-3 bg-white border border-gray-100 rounded-lg px-3 py-2" wire:key="fav-candidate-{{ $candidate->id }}">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-gray-900 text-sm truncate">{{ $candidate->maker->name }} {{ $candidate->model->name }}</p>
+                            <p class="text-xs text-gray-400">{{ number_format($candidate->daily_rate, 0, ',', '.') }} €/{{ __('day') }} · {{ $candidate->branch->name }}</p>
+                        </div>
+                        <button type="button" wire:click="add({{ $candidate->id }})"
+                                class="px-3 py-1 bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-xs font-bold rounded-lg transition shrink-0">
+                            {{ __('Add') }}
+                        </button>
+                    </div>
+                @empty
+                    <p class="text-sm text-gray-400">{{ __('No vehicles found that are not already in your favourites.') }}</p>
+                @endforelse
+            @else
+                <p class="text-xs text-gray-400">{{ __('Type at least 2 characters.') }}</p>
+            @endif
+
+            <button type="button" wire:click="cancelAdd" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-semibold rounded-lg transition">
+                {{ __('Cancel') }}
+            </button>
+        </div>
+    @else
+        <div class="flex justify-end">
+            <button type="button" wire:click="startAdd" class="text-sm font-semibold text-yellow-600 hover:text-yellow-700">
+                {{ __('+ Add a car') }}
+            </button>
+        </div>
+    @endif
+
     @if($favourites->isEmpty())
         <div class="text-center py-12 text-gray-400">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-3 text-gray-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -52,6 +93,7 @@
                                     placeholder="{{ __('Your personal note about this vehicle...') }}"
                                     class="w-full text-sm px-3 py-2 border border-yellow-300 rounded-lg focus:ring-2 focus:ring-yellow-400 outline-none resize-none">
                                 </textarea>
+                                @error('editingNote') <p class="text-red-500 text-xs">{{ $message }}</p> @enderror
                                 <div class="flex gap-2 mt-1.5">
                                     <button wire:click="saveNote"
                                             class="px-3 py-1 bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-xs font-bold rounded-lg transition">

@@ -3,7 +3,7 @@
 <article class="card-hover group overflow-hidden flex flex-col relative">
 
     {{-- Favourite --}}
-    <div class="absolute top-3 right-3 z-10">
+    <div class="absolute top-2 right-2 sm:top-3 sm:right-3 z-10">
         <livewire:favourite-button :car-id="$car->id" :key="'card-fav-'.$car->id" />
     </div>
 
@@ -33,7 +33,7 @@
         </div>
 
         {{-- Info --}}
-        <div class="p-4">
+        <div class="p-3 sm:p-4">
             <h4 class="font-bold text-gray-900 text-sm truncate leading-snug">
                 {{ $car->maker->name }} {{ $car->model->name }}
             </h4>
@@ -47,11 +47,11 @@
                 @endif
             </p>
             <div class="flex items-center justify-between mt-3.5 pt-3.5 border-t border-gray-100">
-                <span class="price-tag text-xl">
+                <span class="price-tag text-base sm:text-xl">
                     {{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}
                 </span>
                 <span class="text-xs text-gray-400 group-hover:text-yellow-500
-                             transition-colors duration-150 font-medium flex items-center gap-0.5">
+                             transition-colors duration-150 font-medium hidden sm:flex items-center gap-0.5">
                     {{ __('View') }}
                     <svg class="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5"
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,7 +63,7 @@
     </a>
 
     @if($manage)
-        <div class="px-4 pb-4 flex gap-2">
+        <div class="px-3 pb-3 sm:px-4 sm:pb-4 flex flex-col sm:flex-row gap-2">
             @can('update', $car)
                 <a href="{{ route('cars.edit', $car) }}"
                    class="flex-1 btn-secondary-sm text-xs font-semibold text-center justify-center">

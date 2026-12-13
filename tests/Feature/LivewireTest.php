@@ -65,16 +65,16 @@ test('AdminUsers carga los datos del usuario al editar', function () {
         ->test(AdminUsers::class)
         ->call('edit', $this->user->id)
         ->assertSet('editingId', $this->user->id)
-        ->assertSet('editName', $this->user->name);
+        ->assertSet('form.name', $this->user->name);
 });
 
 test('AdminUsers guarda los cambios del usuario', function () {
     Livewire::actingAs($this->admin)
         ->test(AdminUsers::class)
         ->call('edit', $this->user->id)
-        ->set('editName', 'Nombre Cambiado')
-        ->set('editEmail', $this->user->email)
-        ->set('editRol', 'user')
+        ->set('form.name', 'Nombre Cambiado')
+        ->set('form.email', $this->user->email)
+        ->set('form.rol', 'user')
         ->call('save')
         ->assertSet('editingId', null);
 
@@ -273,7 +273,7 @@ test('CarImages sube una imagen y la asocia al coche', function () {
     $before = $this->car->images()->count();
     $file   = UploadedFile::fake()->image('test.jpg');
 
-    Livewire::actingAs($this->user)
+    Livewire::actingAs($this->admin)
         ->test(CarImages::class, ['car' => $this->car])
         ->set('newImage', $file)
         ->call('uploadImage');
@@ -288,7 +288,7 @@ test('CarImages elimina una imagen del coche', function () {
     $image  = $this->car->images()->create(['image_path' => $path, 'position' => 1]);
     $before = $this->car->images()->count();
 
-    Livewire::actingAs($this->user)
+    Livewire::actingAs($this->admin)
         ->test(CarImages::class, ['car' => $this->car])
         ->call('delete', $image->id);
 

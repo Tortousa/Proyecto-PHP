@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Concerns\ApiResponses;
+use App\Http\Controllers\Controller;
 use App\Models\Car;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\Authenticated;
+use Knuckles\Scribe\Attributes\Group;
 
 // CRUD de favoritos del usuario autenticado.
 // Usa la tabla pivote favourite_cars con columnas especiales:
 //   - notes:    nota personal del usuario sobre ese coche
 //   - added_at: fecha en que lo marcó como favorito
+#[Group('Favourites', 'Authenticated user\'s favourite vehicles (pivot with personal notes).')]
+#[Authenticated]
 class FavouriteController extends Controller
 {
     use ApiResponses;

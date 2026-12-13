@@ -5,7 +5,7 @@
         </h2>
 
         <p class="mt-1 text-sm text-gray-600">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+            {{ __('Your personal data will be deleted and you will not be able to log in again. Pending requests and bookings are cancelled. If you have rented with us, your rentals and invoices are kept without your personal data, as the law requires.') }}
         </p>
     </header>
 
@@ -24,7 +24,7 @@
             </h2>
 
             <p class="mt-1 text-sm text-gray-600">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
+                {{ __('Your personal data will be deleted and you will not be able to log in again. Please enter your password to confirm.') }}
             </p>
 
             <div class="mt-6">

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Events\UserRegistered;
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Concerns\ApiResponses;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\LoginRequest;
 use App\Http\Requests\Api\RegisterRequest;
 use App\Http\Resources\UserResource;
@@ -12,9 +12,12 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Knuckles\Scribe\Attributes\Authenticated;
+use Knuckles\Scribe\Attributes\Group;
 
 // Controlador de autenticación para la API.
 // Gestiona registro (con email de bienvenida vía evento), login, logout y datos del usuario actual.
+#[Group('Auth', 'Register, log in and get a Sanctum token. Send it as `Authorization: Bearer <token>`.')]
 class AuthController extends Controller
 {
     // Importa el método $this->success() que envuelve toda respuesta en {data, meta}
@@ -60,6 +63,7 @@ class AuthController extends Controller
         return $this->success(['user' => new UserResource($user), 'token' => $token]);
     }
 
+    #[Authenticated]
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
@@ -68,6 +72,7 @@ class AuthController extends Controller
         return $this->success(null, ['message' => __('Logged out successfully.')]);
     }
 
+    #[Authenticated]
     public function user(Request $request): JsonResponse
     {
         // data → usuario autenticado transformado por UserResource (oculta password, etc.)

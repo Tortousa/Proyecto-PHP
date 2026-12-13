@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Events\CarPublished;
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Concerns\ApiResponses;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Car\StoreCarRequest;
 use App\Http\Requests\Car\UpdateCarRequest;
 use App\Http\Resources\CarResource;
@@ -13,8 +13,11 @@ use App\Models\Car;
 use App\Services\CarImageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\Authenticated;
+use Knuckles\Scribe\Attributes\Group;
 
 // API de la flota: catálogo público con filtros y detalle; alta/edición/baja protegidas con Sanctum + CarPolicy.
+#[Group('Cars', 'Fleet catalogue (public) and vehicle management (staff, token required).')]
 class CarController extends Controller
 {
     // Importa el método $this->success() que envuelve toda respuesta en {data, meta}
@@ -74,6 +77,7 @@ class CarController extends Controller
         return $this->success(new CarResource($car));
     }
 
+    #[Authenticated]
     public function store(StoreCarRequest $request): JsonResponse
     {
         $this->authorize('create', Car::class);
@@ -99,6 +103,7 @@ class CarController extends Controller
         return $this->success(new CarResource($car), ['message' => __('Vehicle added to the fleet')], 201);
     }
 
+    #[Authenticated]
     public function update(UpdateCarRequest $request, Car $car): JsonResponse
     {
         $this->authorize('update', $car);
@@ -125,6 +130,7 @@ class CarController extends Controller
         return $this->success(new CarResource($car));
     }
 
+    #[Authenticated]
     public function destroy(Car $car): JsonResponse
     {
         $this->authorize('delete', $car);

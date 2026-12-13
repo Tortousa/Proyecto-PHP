@@ -36,6 +36,9 @@ class User extends Authenticatable implements MustVerifyEmail
     // Roles que trabajan en una sucursal concreta (branch_id obligatorio)
     public const BRANCH_ROLES = [self::MANAGER, self::AGENT, self::MECHANIC];
 
+    // Roles que el admin puede dar de alta desde el panel (los clientes se registran solos)
+    public const STAFF_ROLES = [self::ADMIN, self::MANAGER, self::AGENT, self::MECHANIC];
+
     protected $fillable = [
         'name',
         'email',
@@ -57,6 +60,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'anonymized_at'     => 'datetime',
             'password'          => 'hashed',
         ];
     }
@@ -92,6 +96,12 @@ class User extends Authenticatable implements MustVerifyEmail
         $branchId = $branch instanceof Branch ? $branch->id : $branch;
 
         return $this->branch_id !== null && $branchId !== null && $this->branch_id === $branchId;
+    }
+
+    // Cuenta cerrada con historial (ver AccountService)
+    public function isAnonymized(): bool
+    {
+        return $this->anonymized_at !== null;
     }
 
     public function roleLabel(): string

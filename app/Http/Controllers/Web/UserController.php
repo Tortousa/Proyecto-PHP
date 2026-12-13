@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\User\UserUpdateRequest;
 use App\Models\User;
 use App\Models\Branch;
+use App\Services\AccountService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -64,11 +65,12 @@ class UserController extends Controller
     }
 
     // Elimina el usuario
-    public function destroy(User $user): RedirectResponse
+    // Se borra o se anonimiza según tenga historial (AccountService)
+    public function destroy(User $user, AccountService $accounts): RedirectResponse
     {
-        $this->authorize('delete', $user);
+        $this->authorize('remove', $user);
 
-        $user->delete();
+        $accounts->close($user);
 
         return redirect()->route('admin.users.index')->with('status', 'user-deleted');
     }
