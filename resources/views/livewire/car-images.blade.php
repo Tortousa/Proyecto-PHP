@@ -53,84 +53,46 @@
     @else
         <p class="text-sm text-gray-400">{{ __('No images yet.') }}</p>
     @endif
-    {{-- Dropzone: arrastra o haz clic para seleccionar una imagen --}}
-    <div id="lw-dropzone"
-         class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-indigo-400 hover:bg-indigo-50 transition"
-         onclick="document.getElementById('lw-input').click()">
+    {{-- Dropzone: al elegir o soltar una imagen se guarda directamente (CarImages::updatedNewImage) --}}
+    <label for="lw-input" id="lw-dropzone"
+           class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-gray-900 hover:bg-gray-50 transition">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-300 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
         </svg>
-        <span id="lw-dropzone-label" class="text-xs text-gray-400">{{ __('Drag an image here or click') }}</span>
-    </div>
+        <span wire:loading.remove wire:target="newImage" class="text-xs text-gray-400">{{ __('Drag an image here or click') }}</span>
+        <span wire:loading wire:target="newImage" class="text-xs font-semibold text-gray-900">{{ __('Uploading...') }}</span>
+    </label>
 
-    {{-- Input real vinculado a Livewire — oculto, se activa desde el dropzone --}}
+    {{-- Input real vinculado a Livewire — oculto, lo abre el dropzone (label) --}}
     <input type="file" id="lw-input" wire:model="newImage" accept="image/*" class="hidden">
-
-    {{-- Preview de la imagen seleccionada antes de pulsar Subir --}}
-    <div id="lw-preview" class="hidden mt-2">
-        <img id="lw-preview-img" src="" class="w-full h-24 object-cover rounded-lg border border-gray-200">
-    </div>
-
-    <button type="button" wire:click="uploadImage"
-            class="w-full mt-2 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition">
-        {{ __('Upload image') }}
-    </button>
 
     @error('newImage')
         <p class="text-red-500 text-xs">{{ $message }}</p>
     @enderror
 
-    <div wire:loading wire:target="uploadImage, newImage" class="text-sm text-gray-400 text-center">{{ __('Uploading...') }}</div>
-
     <script>
         (function () {
             const dropzone = document.getElementById('lw-dropzone');
             const input    = document.getElementById('lw-input');
-            const label    = document.getElementById('lw-dropzone-label');
-            const preview  = document.getElementById('lw-preview');
-            const prevImg  = document.getElementById('lw-preview-img');
-
-            // Muestra miniatura y nombre del archivo seleccionado
-            function showPreview(file) {
-                if (!file) return;
-                label.textContent = file.name;
-                const reader = new FileReader();
-                reader.onload = e => {
-                    prevImg.src = e.target.result;
-                    preview.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            }
-
-            // Cuando Livewire termina de procesar el upload, limpia el preview
-            document.addEventListener('livewire:update', () => {
-                preview.classList.add('hidden');
-                label.textContent = @js(__('Drag an image here or click'));
-            });
-
-            // Selección mediante explorador de archivos
-            input.addEventListener('change', () => showPreview(input.files[0]));
+            const active   = ['border-gray-900', 'bg-gray-50'];
 
             // Resalta el área mientras se arrastra encima
             dropzone.addEventListener('dragover', e => {
                 e.preventDefault();
-                dropzone.classList.add('border-indigo-400', 'bg-indigo-50');
+                dropzone.classList.add(...active);
             });
 
-            dropzone.addEventListener('dragleave', () => {
-                dropzone.classList.remove('border-indigo-400', 'bg-indigo-50');
-            });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove(...active));
 
-            // Al soltar el archivo: lo asigna al input y dispara el evento change
-            // para que Livewire lo detecte a través de wire:model
+            // Al soltar: se asigna al input y el evento change hace que Livewire lo suba y lo guarde
             dropzone.addEventListener('drop', e => {
                 e.preventDefault();
-                dropzone.classList.remove('border-indigo-400', 'bg-indigo-50');
+                dropzone.classList.remove(...active);
+                if (!e.dataTransfer.files.length) return;
                 const dt = new DataTransfer();
                 dt.items.add(e.dataTransfer.files[0]); // solo la primera imagen
                 input.files = dt.files;
-                input.dispatchEvent(new Event('change')); // Livewire escucha este evento
-                showPreview(input.files[0]);
+                input.dispatchEvent(new Event('change'));
             });
         })();
     </script>

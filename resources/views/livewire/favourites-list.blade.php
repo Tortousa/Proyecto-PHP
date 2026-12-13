@@ -4,13 +4,15 @@
 <div class="space-y-4">
     {{-- Alta: buscar un coche del catálogo y añadirlo con una nota --}}
     @if($adding)
-        <div class="border border-yellow-200 bg-yellow-50/40 rounded-xl p-4 space-y-3">
+        <div class="bg-gray-50 rounded-xl p-4 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <x-form-input name="addSearch" id="fav_add_search" :label="__('Search the catalogue')"
                               :placeholder="__('Make or model, e.g. Seat')" wire:model.live.debounce.300ms="addSearch" />
                 <x-form-input name="addNote" id="fav_add_note" :label="__('Note (optional)')"
                               :placeholder="__('Your personal note about this vehicle...')" maxlength="255" wire:model.blur="addNote" />
             </div>
+
+            <p wire:loading wire:target="addSearch" class="text-xs text-gray-400">{{ __('Searching…') }}</p>
 
             @if(mb_strlen(trim($addSearch)) >= 2)
                 @forelse($candidates as $candidate)
@@ -19,8 +21,8 @@
                             <p class="font-semibold text-gray-900 text-sm truncate">{{ $candidate->maker->name }} {{ $candidate->model->name }}</p>
                             <p class="text-xs text-gray-400">{{ number_format($candidate->daily_rate, 0, ',', '.') }} €/{{ __('day') }} · {{ $candidate->branch->name }}</p>
                         </div>
-                        <button type="button" wire:click="add({{ $candidate->id }})"
-                                class="px-3 py-1 bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-xs font-bold rounded-lg transition shrink-0">
+                        <button type="button" wire:click="add({{ $candidate->id }})" wire:loading.attr="disabled" wire:target="add"
+                                class="px-3 py-1 bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-xs font-bold rounded-lg transition shrink-0 disabled:opacity-50">
                             {{ __('Add') }}
                         </button>
                     </div>
@@ -56,7 +58,7 @@
     @else
         <ul class="divide-y divide-gray-100">
             @foreach($favourites as $car)
-                <li class="flex items-start gap-4 py-4">
+                <li class="flex items-start gap-4 py-4" wire:key="fav-{{ $car->id }}" wire:loading.class="opacity-40" wire:target="remove({{ $car->id }})">
 
                     {{-- Miniatura --}}
                     <a href="{{ route('cars.show', $car) }}" class="shrink-0">
@@ -95,7 +97,7 @@
                                 </textarea>
                                 @error('editingNote') <p class="text-red-500 text-xs">{{ $message }}</p> @enderror
                                 <div class="flex gap-2 mt-1.5">
-                                    <button wire:click="saveNote"
+                                    <button wire:click="saveNote" wire:loading.attr="disabled" wire:target="saveNote"
                                             class="px-3 py-1 bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-xs font-bold rounded-lg transition">
                                         {{ __('Save') }}
                                     </button>
@@ -125,7 +127,7 @@
                             </button>
                         @endunless
 
-                        <button wire:click="remove({{ $car->id }})"
+                        <button wire:click="remove({{ $car->id }})" wire:loading.attr="disabled" wire:target="remove({{ $car->id }})"
                                 wire:confirm="{{ __('Remove this vehicle from favourites?') }}"
                                 title="{{ __('Remove favourite') }}"
                                 class="p-1.5 text-gray-400 hover:text-red-500 transition">

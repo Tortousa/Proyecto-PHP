@@ -238,3 +238,26 @@ test('la plantilla del contrato incluye partes, condiciones, extras y firmas', f
         ->toContain('Ana Pérez')
         ->toContain('350 km');
 });
+
+test('los PDF se descargan con nombre en inglés y en español según el idioma', function () {
+    $query = ['branch' => $this->branch->id, 'from' => '2027-03-01', 'to' => '2027-03-10'];
+
+    $this->actingAs($this->admin)->get(route('reports.branch.pdf', $query))
+        ->assertHeader('content-disposition', 'attachment; filename=branch-report-VLC01-2027-03-01_2027-03-10.pdf');
+    $this->actingAs($this->admin)->get(route('reports.branch.pdf', ['from' => '2027-03-01', 'to' => '2027-03-10']))
+        ->assertHeader('content-disposition', 'attachment; filename=branch-report-all-2027-03-01_2027-03-10.pdf');
+    $this->actingAs($this->admin)->get(route('admin.cars.report.pdf'))
+        ->assertHeader('content-disposition', 'attachment; filename=fleet-report.pdf');
+
+    $this->get(route('lang.switch', 'es'));
+    $this->actingAs($this->admin)->get(route('reports.branch.pdf', $query))
+        ->assertHeader('content-disposition', 'attachment; filename=informe-de-sucursal-VLC01-2027-03-01_2027-03-10.pdf');
+    $this->actingAs($this->admin)->get(route('admin.cars.report.pdf'))
+        ->assertHeader('content-disposition', 'attachment; filename=informe-de-la-flota.pdf');
+});
+
+test('el informe PDF valida sus campos con BranchReportRequest', function () {
+    $this->actingAs($this->admin)
+        ->get(route('reports.branch.pdf', ['branch' => 999999]))
+        ->assertSessionHasErrors(['branch', 'from', 'to']);
+});

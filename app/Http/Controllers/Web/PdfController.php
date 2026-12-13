@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Report\BranchReportRequest;
 use App\Models\Branch;
 use App\Models\Car;
 use App\Models\Rental;
@@ -12,6 +13,7 @@ use App\Services\ReportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 // Controlador encargado de generar y descargar los PDFs de la aplicación.
 // Delega toda la lógica de generación al PdfService — aquí solo preparamos los datos.
@@ -80,7 +82,7 @@ class PdfController extends Controller
 
         $datos = compact('cars', 'totalCoches', 'precioMedio', 'precioMin', 'precioMax', 'porMarca');
 
-        return $this->pdfService->download('pdfs.cars-report', $datos, 'informe-flota.pdf');
+        return $this->pdfService->download('pdfs.cars-report', $datos, Str::slug(__('Fleet report')) . '.pdf'); // fleet-report.pdf / informe-de-flota.pdf
     }
 
     // PDF complejo: contrato de alquiler (partes, vehículo, condiciones, extras del pivote, firmas).
@@ -104,19 +106,16 @@ class PdfController extends Controller
 
     // PDF complejo: informe de actividad de una sucursal (o de todas) en un periodo.
     // Mismas cifras que el panel de informes (ReportService). Permisos en BranchPolicy::viewReports.
-    public function branchReport(Request $request, ReportService $reports)
+    public function branchReport(BranchReportRequest $request, ReportService $reports)
     {
-        $data = $request->validate([
-            'branch' => ['nullable', 'integer', 'exists:branches,id'],
-            'from'   => ['required', 'date'],
-            'to'     => ['required', 'date', 'after_or_equal:from', 'before_or_equal:' . ReportService::maxEndDate($request->input('from'))],
-        ]);
+        $data = $request->validated();
 
         $branch = isset($data['branch']) ? Branch::find($data['branch']) : null;
         $this->authorize('viewReports', [Branch::class, $branch]);
 
         $report = $reports->branchActivity($branch, Carbon::parse($data['from']), Carbon::parse($data['to']));
-        $name   = 'informe-' . ($branch->code ?? 'todas') . '-' . $data['from'] . '_' . $data['to'] . '.pdf';
+        // branch-report-VLC01-2026-12-01_2026-12-31.pdf (en español: informe-de-sucursal-…, «todas» si es global)
+        $name   = Str::slug(__('Branch report')) . '-' . ($branch->code ?? Str::slug(__('all'))) . '-' . $data['from'] . '_' . $data['to'] . '.pdf';
 
         return $this->pdfService->download('pdfs.branch-report', ['report' => $report, 'logoBase64' => $this->pdfService->logo()], $name);
     }

@@ -58,7 +58,7 @@
                     <livewire:car-images :car="$car" />
                 </div>
 
-                <div class="bg-gray-900 rounded-2xl p-6">
+                <div>
                     <button type="submit"
                             class="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-black text-base rounded-xl transition">
                         {{ __('Save changes') }}

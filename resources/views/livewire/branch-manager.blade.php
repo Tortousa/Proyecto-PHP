@@ -21,7 +21,7 @@
 
     {{-- Formulario de alta / edición --}}
     @if($editingId !== null)
-        <form wire:submit="save" class="bg-white border border-yellow-200 rounded-2xl p-5 space-y-4">
+        <form wire:submit="save" class="bg-white border border-gray-200 rounded-2xl p-5 space-y-4">
             <h2 class="font-bold text-gray-900">{{ $editingId ? __('Edit branch') : __('New branch') }}</h2>
 
             @unless($form->coreLocked)

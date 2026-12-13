@@ -2,7 +2,7 @@
      wire:click llama al método toggle() del componente PHP.
      El corazón cambia de color según el estado $isFavourite. --}}
 <div>
-    <button wire:click="toggle"
+    <button wire:click="toggle" wire:loading.attr="disabled" wire:loading.class="opacity-50 animate-pulse" wire:target="toggle"
             title="{{ $isFavourite ? __('Remove from favourites') : __('Add to favourites') }}"
             class="p-1.5 rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:scale-110 transition-transform">
         <svg xmlns="http://www.w3.org/2000/svg"

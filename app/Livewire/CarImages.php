@@ -11,7 +11,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 
 // Componente Livewire — fotos de un coche (CRUD completo), en la edición del vehículo (cars/edit):
-// - Crear: subir una foto nueva (se añade al final).
+// - Crear: subir una foto nueva al elegirla o soltarla (se añade al final).
 // - Leer: galería ordenada por posición (la primera es la principal).
 // - Editar: elegir la principal, mover a izquierda/derecha y sustituir una foto por otra.
 // - Borrar: elimina el registro y el archivo.
@@ -34,6 +34,12 @@ class CarImages extends Component
     public function mount(Car $car): void
     {
         $this->car = $car;
+    }
+
+    // Al elegir o soltar un archivo se guarda directamente, sin botón de "Subir"
+    public function updatedNewImage(): void
+    {
+        $this->uploadImage();
     }
 
     // No llamarlo upload(): $wire.upload() es una función propia de Livewire para subir archivos

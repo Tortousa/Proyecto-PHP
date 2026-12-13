@@ -78,8 +78,8 @@
                 </div>
 
                 {{-- Botón publicar --}}
-                <div class="bg-gray-900 rounded-2xl p-6">
-                    <p class="text-gray-400 text-sm mb-4">{{ __('If marked as visible, it will appear in the public catalogue.') }}</p>
+                <div>
+                    <p class="text-gray-500 text-sm mb-3">{{ __('If marked as visible, it will appear in the public catalogue.') }}</p>
                     <button type="submit"
                             class="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-black text-base rounded-xl transition">
                         {{ __('Add to fleet') }}

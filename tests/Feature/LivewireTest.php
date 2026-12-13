@@ -268,15 +268,15 @@ test('CarImages renderiza las imágenes del coche', function () {
         ->assertOk();
 });
 
-test('CarImages sube una imagen y la asocia al coche', function () {
+test('CarImages guarda la imagen nada más elegirla', function () {
     Storage::fake('public');
     $before = $this->car->images()->count();
     $file   = UploadedFile::fake()->image('test.jpg');
 
     Livewire::actingAs($this->admin)
         ->test(CarImages::class, ['car' => $this->car])
-        ->set('newImage', $file)
-        ->call('uploadImage');
+        ->set('newImage', $file) // se guarda al elegirla, sin pulsar ningún botón
+        ->assertHasNoErrors();
 
     expect($this->car->images()->count())->toBe($before + 1);
 });

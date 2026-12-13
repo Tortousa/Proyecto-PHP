@@ -654,5 +654,8 @@
     "image": "imagen",
     "note": "nota",
     "role": "rol",
-    "you cannot change your own role.": "no puedes cambiar tu propio rol."
+    "you cannot change your own role.": "no puedes cambiar tu propio rol.",
+    "Branch report": "Informe de sucursal",
+    "all": "todas",
+    "Searching…": "Buscando…"
 }
