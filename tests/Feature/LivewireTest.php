@@ -294,3 +294,12 @@ test('CarImages elimina una imagen del coche', function () {
 
     expect($this->car->images()->count())->toBe($before - 1);
 });
+
+test('CarSearch limpia todos los filtros a la vez', function () {
+    Livewire::test(CarSearch::class)
+        ->set('search', 'zzz')->set('fuelType', '1')->set('sortBy', 'price_asc')
+        ->assertSee(__('No results'))
+        ->call('clearFilters')
+        ->assertSet('search', '')->assertSet('fuelType', '')->assertSet('sortBy', 'latest')
+        ->assertDontSee(__('No results'));
+});

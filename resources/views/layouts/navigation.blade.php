@@ -76,8 +76,8 @@
                 </div>
             </div>
 
-            {{-- Right side --}}
-            <div class="hidden lg:flex items-center gap-2 shrink-0">
+            {{-- Right side: idioma, "+ Vehículo" y perfil siempre visibles (en móvil también) --}}
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto lg:ml-0">
 
                 {{-- Language switcher --}}
                 <div class="flex items-center rounded-lg border border-gray-700 overflow-hidden">
@@ -157,7 +157,8 @@
                 @endauth
             </div>
 
-            {{-- Mobile hamburger --}}
+            {{-- Mobile hamburger: solo los enlaces de sección --}}
+            @auth
             <button @click="open = !open"
                     class="lg:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-all">
                 <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
@@ -167,28 +168,12 @@
                           stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
+            @endauth
         </div>
     </div>
 
     {{-- Mobile menu --}}
     <div :class="{'block': open, 'hidden': !open}" class="hidden lg:hidden bg-gray-800 border-t border-gray-700/60">
-        {{-- Idioma y alta de vehículo (en escritorio están a la derecha de la barra) --}}
-        <div class="px-4 pt-3 flex items-center justify-between gap-3">
-            <div class="flex items-center rounded-lg border border-gray-700 overflow-hidden">
-                @foreach(['es' => 'ES', 'en' => 'EN'] as $locale => $label)
-                    <a href="{{ route('lang.switch', $locale) }}"
-                       class="px-3 py-1.5 text-xs font-semibold transition-all duration-150
-                              {{ app()->getLocale() === $locale ? 'bg-yellow-400 text-gray-900' : 'nav-link-idle' }}">
-                        {{ $label }}
-                    </a>
-                @endforeach
-            </div>
-            @auth
-                @can('create', \App\Models\Car::class)
-                    <a href="{{ route('cars.create') }}" class="btn-primary-sm text-xs font-bold px-4 py-2">{{ __('+ Vehicle') }}</a>
-                @endcan
-            @endauth
-        </div>
         @auth
         <div class="px-4 py-3 space-y-1">
             <a href="{{ route('dashboard') }}"
@@ -242,31 +227,6 @@
                     {{ __('Admin') }}
                 </a>
             @endcan
-        </div>
-        <div class="px-4 py-3 border-t border-gray-700 space-y-1">
-            <div class="px-3 py-2">
-                <p class="text-sm font-semibold text-white">{{ Auth::user()->name }}</p>
-                <p class="text-xs text-gray-400">{{ Auth::user()->email }}</p>
-            </div>
-            <a href="{{ route('profile.me') }}" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-gray-700">{{ __('My Profile') }}</a>
-            <a href="{{ route('profile.edit') }}" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-gray-700">{{ __('Settings') }}</a>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-gray-700">
-                    {{ __('Log Out') }}
-                </button>
-            </form>
-        </div>
-        @else
-        <div class="px-4 py-3 space-y-1">
-            <a href="{{ route('login') }}"
-               class="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">
-                {{ __('Log in') }}
-            </a>
-            <a href="{{ route('register') }}"
-               class="block px-3 py-2.5 rounded-lg text-sm font-medium text-yellow-400 hover:text-yellow-300 hover:bg-gray-700">
-                {{ __('Sign up free') }}
-            </a>
         </div>
         @endauth
     </div>

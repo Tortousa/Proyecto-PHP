@@ -657,5 +657,10 @@
     "you cannot change your own role.": "no puedes cambiar tu propio rol.",
     "Branch report": "Informe de sucursal",
     "all": "todas",
-    "Searching…": "Buscando…"
+    "Searching…": "Buscando…",
+    "Showing": "Mostrando",
+    "of": "de",
+    "Go to page :page": "Ir a la página :page",
+    "Pagination Navigation": "Paginación",
+    "Sort by": "Ordenar por"
 }

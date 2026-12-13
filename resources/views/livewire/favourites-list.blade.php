@@ -2,6 +2,13 @@
      wire:click llama al método PHP del componente sin recargar la página.
      wire:model vincula el textarea con la propiedad $editingNote en tiempo real. --}}
 <div class="space-y-4">
+    <h2 class="font-bold text-gray-900 text-base yellow-line">
+        {{ __('My Favourites') }}
+        @if($favourites->total())
+            <span class="text-gray-400 font-medium tabular-nums">({{ $favourites->total() }})</span>
+        @endif
+    </h2>
+
     {{-- Alta: buscar un coche del catálogo y añadirlo con una nota --}}
     @if($adding)
         <div class="bg-gray-50 rounded-xl p-4 space-y-3">
@@ -139,5 +146,9 @@
                 </li>
             @endforeach
         </ul>
+
+        @if($favourites->hasPages())
+            <div>{{ $favourites->links('livewire::tailwind', ['scrollTo' => false]) }}</div>
+        @endif
     @endif
 </div>

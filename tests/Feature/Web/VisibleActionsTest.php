@@ -109,3 +109,11 @@ test('una solicitud de cliente solo la ven y gestionan el personal de su sucursa
 
     expect($rental->fresh()->status)->toBe('requested');
 });
+
+test('los filtros de coches salen plegados y con el número de filtros aplicados', function () {
+    $user = \App\Models\User::factory()->create();
+
+    $this->actingAs($user)->get(route('dashboard', ['maker' => 'Seat', 'fuel_type' => 1]))
+        ->assertOk()
+        ->assertSeeInOrder([__('Filters'), 'tabular-nums">2</span>', 'class="hidden mt-4"', 'name="maker"', 'name="fuel_type"'], false);
+});

@@ -380,3 +380,62 @@ test('FavouritesList valida la longitud de la nota al añadir y al editar', func
         ->call('saveNote')
         ->assertHasErrors(['editingNote']);
 });
+
+// ── FavouritesList: paginación ─────────────────────────────────────────────────
+
+function userWithFavourites(int $count): User
+{
+    $user = User::factory()->create();
+    foreach (range(1, $count) as $i) {
+        // Misma fecha en todos: comprueba también que el desempate no repite coches entre páginas
+        $user->favouriteCars()->attach(Car::factory()->published()->create()->id, ['added_at' => now()->subDay()->startOfDay()]);
+    }
+
+    return $user;
+}
+
+test('FavouritesList pagina de 5 en 5 sin repetir ni perder coches', function () {
+    $user = userWithFavourites(7);
+    $list = Livewire::actingAs($user)->test(FavouritesList::class)->assertSee('(7)');
+
+    $first  = $list->viewData('favourites')->pluck('id');
+    $second = $list->call('nextPage', 'favouritesPage')->viewData('favourites')->pluck('id');
+
+    expect($first)->toHaveCount(5)
+        ->and($second)->toHaveCount(2)
+        ->and($first->merge($second)->sort()->values()->all())
+        ->toBe($user->favouriteCars()->pluck('cars.id')->sort()->values()->all());
+});
+
+test('FavouritesList pasa a la página anterior al quitar el último coche de una página', function () {
+    $user = userWithFavourites(6);
+    $list = Livewire::actingAs($user)->test(FavouritesList::class)->call('nextPage', 'favouritesPage');
+
+    $list->call('remove', $list->viewData('favourites')->first()->id);
+
+    expect($list->viewData('favourites')->currentPage())->toBe(1)
+        ->and($list->viewData('favourites'))->toHaveCount(5);
+});
+
+test('FavouritesList vuelve a la primera página al añadir y no ofrece favoritos de otras páginas', function () {
+    $user = userWithFavourites(6);
+    $new  = Car::factory()->published()->create();
+    $list = Livewire::actingAs($user)->test(FavouritesList::class)->call('nextPage', 'favouritesPage');
+
+    $onFirstPage = $user->favouriteCars()->orderByDesc('cars.id')->with('maker')->first();
+    $list->call('startAdd')->set('addSearch', $onFirstPage->maker->name);
+    expect($list->viewData('candidates')->pluck('id'))->not->toContain($onFirstPage->id);
+
+    $list->call('add', $new->id)->assertHasNoErrors()->dispatch('favouriteToggled');
+    expect($list->viewData('favourites')->currentPage())->toBe(1)
+        ->and($list->viewData('favourites')->first()->id)->toBe($new->id);
+});
+
+test('la paginación de favoritos sale en español al cambiar de idioma', function () {
+    app()->setLocale('es');
+
+    Livewire::actingAs(userWithFavourites(6))->test(FavouritesList::class)
+        ->assertSee('Mostrando')
+        ->assertSee('Siguiente')
+        ->assertDontSee('Showing');
+});

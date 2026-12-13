@@ -2,13 +2,14 @@
 
 {{-- ── FILTROS ──────────────────────────────────────────────────────────────── --}}
 <section class="bg-white border-b border-gray-200 py-4 sticky top-16 z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ open: false }">
+        @php($activeFilters = (int) ($fuelType !== '') + (int) ($sortBy !== 'latest'))
 
-        {{-- Fila superior: búsqueda + botón filtros (móvil) + contador --}}
-        <div class="flex items-center gap-3">
+        {{-- Fila superior: búsqueda + botón filtros + contador --}}
+        <div class="flex flex-wrap items-center gap-3">
 
             {{-- Search --}}
-            <div class="relative flex-1 sm:flex-none">
+            <div class="relative w-full sm:w-auto">
                 <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -22,52 +23,22 @@
                               transition-all duration-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:bg-white">
             </div>
 
-            {{-- Filtros desktop: siempre visibles --}}
-            <div class="hidden sm:flex items-center gap-3">
-                <select wire:model.live="fuelType"
-                        class="px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 text-gray-900
-                               focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 outline-none
-                               transition-all duration-200 cursor-pointer focus:bg-white">
-                    <option value="">{{ __('All fuel types') }}</option>
-                    @foreach($fuelTypes as $ft)
-                        <option value="{{ $ft->id }}">{{ __($ft->name) }}</option>
-                    @endforeach
-                </select>
-
-                <select wire:model.live="sortBy"
-                        class="px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 text-gray-900
-                               focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 outline-none
-                               transition-all duration-200 cursor-pointer focus:bg-white">
-                    <option value="latest">{{ __('Latest') }}</option>
-                    <option value="price_asc">{{ __('Price: low to high') }}</option>
-                    <option value="price_desc">{{ __('Price: high to low') }}</option>
-                </select>
-
-                @if($search || $fuelType || $sortBy !== 'latest')
-                    <button wire:click="$set('search', ''); $set('fuelType', ''); $set('sortBy', 'latest')"
-                            class="px-3 py-2.5 text-sm text-gray-400 hover:text-gray-700 hover:bg-gray-100
-                                   rounded-xl transition-all duration-150 flex items-center gap-1.5">
-                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                        {{ __('Clear') }}
-                    </button>
-                @endif
-            </div>
-
-            {{-- Botón filtros móvil --}}
-            <button wire:click="$toggle('filtersOpen')"
-                    class="sm:hidden flex items-center gap-1.5 px-3 py-2.5 rounded-xl border text-sm font-medium
-                           transition-all duration-150
-                           {{ $filtersOpen ? 'border-yellow-400 bg-yellow-50 text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-600' }}">
+            {{-- Botón que despliega los filtros --}}
+            <button type="button" @click="open = !open" aria-expanded="false" :aria-expanded="open.toString()"
+                    class="shrink-0 flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50
+                           hover:bg-gray-100 text-sm font-semibold text-gray-700 transition-all duration-150">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/>
                 </svg>
                 {{ __('Filters') }}
-                @if($fuelType || $sortBy !== 'latest')
-                    <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+                @if($activeFilters)
+                    <span class="px-1.5 rounded-full bg-yellow-400 text-gray-900 text-xs font-bold tabular-nums">{{ $activeFilters }}</span>
                 @endif
+                <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" :class="open && 'rotate-180'"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
             </button>
 
             {{-- Loading --}}
@@ -85,36 +56,22 @@
             </div>
         </div>
 
-        {{-- Panel filtros móvil colapsable --}}
-        <div class="sm:hidden mt-3 pt-3 border-t border-gray-100 flex-col gap-2.5
-                    {{ $filtersOpen ? 'flex' : 'hidden' }}">
-            <select wire:model.live="fuelType"
-                    class="px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 text-gray-900
-                           focus:ring-2 focus:ring-yellow-400 outline-none w-full cursor-pointer">
-                <option value="">{{ __('All fuel types') }}</option>
-                @foreach($fuelTypes as $ft)
-                    <option value="{{ $ft->id }}">{{ __($ft->name) }}</option>
-                @endforeach
-            </select>
+        {{-- Panel de filtros desplegable --}}
+        <div class="hidden mt-3 pt-3 border-t border-gray-100" :class="{ 'hidden': !open }">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                <x-form-select name="fuelType" id="home_fuel" :label="__('Fuel type')" :placeholder="__('All fuel types')"
+                               :options="$fuelTypes" :translate="true" wire:model.live="fuelType" />
+                <x-form-select name="sortBy" id="home_sort" :label="__('Sort by')" :placeholder="false"
+                               :options="['latest' => __('Latest'), 'price_asc' => __('Price: low to high'), 'price_desc' => __('Price: high to low')]"
+                               wire:model.live="sortBy" />
 
-            <select wire:model.live="sortBy"
-                    class="px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 text-gray-900
-                           focus:ring-2 focus:ring-yellow-400 outline-none w-full cursor-pointer">
-                <option value="latest">{{ __('Latest') }}</option>
-                <option value="price_asc">{{ __('Price: low to high') }}</option>
-                <option value="price_desc">{{ __('Price: high to low') }}</option>
-            </select>
-
-            @if($search || $fuelType || $sortBy !== 'latest')
-                <button wire:click="$set('search', ''); $set('fuelType', ''); $set('sortBy', 'latest'); $set('filtersOpen', false)"
-                        class="w-full px-3 py-2.5 text-sm text-gray-500 hover:text-gray-700 hover:bg-gray-100
-                               rounded-xl transition-all duration-150 flex items-center justify-center gap-1.5 border border-gray-200">
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                    {{ __('Clear filters') }}
-                </button>
-            @endif
+                @if($search || $activeFilters)
+                    <button type="button" wire:click="clearFilters"
+                            class="justify-self-start py-2 text-sm text-gray-400 hover:text-gray-700 transition-colors duration-150">
+                        {{ __('Clear filters') }}
+                    </button>
+                @endif
+            </div>
         </div>
 
     </div>
@@ -223,7 +180,7 @@
         </div>
 
         {{-- Pagination --}}
-        <div class="mt-10 flex justify-center">
+        <div class="mt-8">
             {{ $cars->links('livewire::tailwind', ['scrollTo' => false]) }}
         </div>
     @endif

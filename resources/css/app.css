@@ -23,6 +23,11 @@
         -moz-osx-font-smoothing: grayscale;
     }
 
+    /* Hueco para la flecha: sin esto, los px-* de cada select lo pisan y el texto largo la tapa */
+    select:not([multiple]) {
+        @apply pr-10 text-ellipsis;
+    }
+
     ::selection {
         background-color: #FACC15;
         color: #111827;

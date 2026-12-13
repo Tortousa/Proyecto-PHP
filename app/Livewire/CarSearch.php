@@ -15,7 +15,6 @@ class CarSearch extends Component
     public string $search       = '';
     public string $fuelType     = '';
     public string $sortBy       = 'latest';
-    public bool   $filtersOpen  = false;
     public array  $favouriteIds = [];
 
     public function mount(): void
@@ -44,6 +43,12 @@ class CarSearch extends Component
         }
 
         $this->loadFavourites();
+    }
+
+    public function clearFilters(): void
+    {
+        $this->reset('search', 'fuelType', 'sortBy');
+        $this->resetPage();
     }
 
     public function updatingSearch(): void   { $this->resetPage(); }

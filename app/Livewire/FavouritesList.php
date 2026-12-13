@@ -5,6 +5,8 @@ namespace App\Livewire;
 use App\Models\Car;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithoutUrlPagination;
+use Livewire\WithPagination;
 
 // Componente Livewire — favoritos del usuario autenticado (CRUD completo sobre el pivote favourite_cars):
 // - Crear: buscador "Add a car" para añadir un coche del catálogo con una nota opcional.
@@ -13,6 +15,13 @@ use Livewire\Component;
 // - Borrar: quitar el coche de favoritos.
 class FavouritesList extends Component
 {
+    use WithPagination, WithoutUrlPagination;
+
+    private const PER_PAGE = 5;
+
+    // Nombre propio: el dashboard ya usa "page" para paginar los coches
+    private const PAGE_NAME = 'favouritesPage';
+
     // Alta
     public bool $adding = false;
     public string $addSearch = '';
@@ -23,7 +32,11 @@ class FavouritesList extends Component
     public string $editingNote = '';
 
     #[On('favouriteToggled')]
-    public function refresh(): void {}
+    public function refresh(): void
+    {
+        // El último añadido sale el primero: se vuelve al principio para que se vea
+        $this->resetPage(self::PAGE_NAME);
+    }
 
     public function startAdd(): void
     {
@@ -104,19 +117,27 @@ class FavouritesList extends Component
     {
         $user = auth()->user();
 
-        // Cargamos los favoritos con los datos del coche y los del pivote (nota + fecha)
-        $favourites = $user->favouriteCars()
+        // Favoritos de la página actual con los datos del coche y del pivote (nota + fecha).
+        // favouriteCars() ya ordena por fecha; el id desempata para no repetir coches entre páginas.
+        $page = fn () => $user->favouriteCars()
             ->with(['maker', 'model', 'primaryImage'])
-            ->withPivot(['notes', 'added_at'])
-            ->orderByPivot('added_at', 'desc')
-            ->get();
+            ->orderByDesc('cars.id')
+            ->paginate(self::PER_PAGE, pageName: self::PAGE_NAME);
+
+        $favourites = $page();
+
+        // Al quitar el último coche de una página, se pasa a la anterior en vez de mostrarla vacía
+        if ($favourites->isEmpty() && $favourites->total() > 0) {
+            $this->setPage($favourites->lastPage(), self::PAGE_NAME);
+            $favourites = $page();
+        }
 
         // Resultados del buscador de alta: coches del catálogo que aún no son favoritos
         $candidates = collect();
         if ($this->adding && mb_strlen(trim($this->addSearch)) >= 2) {
             $term = '%' . trim($this->addSearch) . '%';
             $candidates = Car::published()
-                ->whereNotIn('id', $favourites->pluck('id'))
+                ->whereNotIn('id', $user->favouriteCars()->pluck('cars.id')) // todos, no solo los de esta página
                 ->where(fn ($q) => $q
                     ->whereHas('maker', fn ($m) => $m->where('name', 'like', $term))
                     ->orWhereHas('model', fn ($m) => $m->where('name', 'like', $term)))

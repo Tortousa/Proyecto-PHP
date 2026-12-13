@@ -59,9 +59,6 @@
 {{-- ── FAVORITOS ── --}}
 <div class="mt-12">
     <div class="card p-6">
-        <div class="flex items-center justify-between mb-6">
-            <h2 class="font-bold text-gray-900 text-base yellow-line">{{ __('My Favourites') }}</h2>
-        </div>
         <livewire:favourites-list />
     </div>
 </div>
