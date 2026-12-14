@@ -1,39 +1,55 @@
-<div>
+{{-- Buscador de coches: portada, dashboard y flota (App\Livewire\CarSearch).
+     En la portada la barra ocupa todo el ancho y se queda fija al bajar; en las otras dos es una tarjeta. --}}
+@php
+    $isHome    = $context === \App\Livewire\CarSearch::HOME;
+    $isFleet   = $context === \App\Livewire\CarSearch::FLEET;
+    // Filtros aplicados dentro del panel (la búsqueda y las fechas ya están a la vista)
+    $inPanel   = count(array_diff_key($chips, array_flip(['search', 'dates'])));
+    // Solo estas acciones cambian la lista: el corazón no debe atenuar los coches mientras se guarda
+    $reloads   = 'filters, removeFilter, clearFilters, gotoPage, nextPage, previousPage';
+    $field     = 'text-sm rounded-xl bg-gray-50 focus:bg-white';
+@endphp
+{{-- Portada: al filtrar con la barra fija se vuelve al principio de la lista, para no quedarse mirando
+     un hueco cuando los resultados nuevos ocupan menos. --}}
+<div id="car-search" class="scroll-mt-16" x-data
+     @cars-filtered="$nextTick(() => {
+         const isStuck = getComputedStyle($refs.bar).position === 'sticky' && $el.getBoundingClientRect().top < 64;
+         if (isStuck) $el.scrollIntoView({ behavior: 'instant' });
+     })">
 
 {{-- ── FILTROS ──────────────────────────────────────────────────────────────── --}}
-<section class="bg-white border-b border-gray-200 py-4 sticky top-16 z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ open: false }">
-        @php($activeFilters = (int) ($fuelType !== '') + (int) ($sortBy !== 'latest'))
+<section x-ref="bar" @class([
+    'bg-white border-gray-200 shadow-sm',
+    'border-b py-4 lg:sticky lg:top-16 z-40' => $isHome,
+    'border rounded-2xl p-4' => !$isHome,
+])>
+    <div @class(['max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' => $isHome]) x-data="{ open: false }">
 
-        {{-- Fila superior: búsqueda + botón filtros + contador --}}
-        <div class="flex flex-wrap items-center gap-3">
-
-            {{-- Search --}}
-            <div class="relative w-full sm:w-auto">
-                <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none"
-                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-                <input wire:model.live.debounce.300ms="search"
-                       type="text"
-                       placeholder="{{ __('Search make or model...') }}"
-                       class="pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm w-full sm:w-56
-                              focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 outline-none
-                              transition-all duration-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:bg-white">
+        {{-- Siempre a la vista: búsqueda, fechas, botón de filtros y número de resultados --}}
+        <div class="grid grid-cols-2 lg:flex lg:items-end gap-3">
+            <div class="col-span-2 lg:flex-1">
+                <x-form-input name="filters.search" id="filter_search" :label="__('Search')" :placeholder="__('Search make or model...')"
+                              maxlength="60" autocomplete="off" :class="$field" wire:model.live.debounce.300ms="filters.search" />
+            </div>
+            <div class="lg:w-44">
+                <x-form-date name="filters.from" id="filter_from" :label="__('Pickup date')" :min="today()->toDateString()"
+                             :class="$field" wire:model.live.debounce.500ms="filters.from" />
+            </div>
+            <div class="lg:w-44">
+                <x-form-date name="filters.to" id="filter_to" :label="__('Return date')" :min="$filters->from ?: today()->toDateString()"
+                             :class="$field" wire:model.live.debounce.500ms="filters.to" />
             </div>
 
-            {{-- Botón que despliega los filtros --}}
             <button type="button" @click="open = !open" aria-expanded="false" :aria-expanded="open.toString()"
-                    class="shrink-0 flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50
+                    class="justify-self-start flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-gray-50
                            hover:bg-gray-100 text-sm font-semibold text-gray-700 transition-all duration-150">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/>
                 </svg>
                 {{ __('Filters') }}
-                @if($activeFilters)
-                    <span class="px-1.5 rounded-full bg-yellow-400 text-gray-900 text-xs font-bold tabular-nums">{{ $activeFilters }}</span>
+                @if($inPanel)
+                    <span class="px-1.5 rounded-full bg-yellow-400 text-gray-900 text-xs font-bold tabular-nums">{{ $inPanel }}</span>
                 @endif
                 <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" :class="open && 'rotate-180'"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -41,147 +57,145 @@
                 </svg>
             </button>
 
-            {{-- Loading --}}
-            <div wire:loading class="flex items-center gap-1.5 text-gray-400 text-sm ml-auto">
-                <svg class="animate-spin h-4 w-4 text-yellow-400" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
-                </svg>
-            </div>
-
-            {{-- Contador --}}
-            <div class="ml-auto sm:ml-0 text-sm text-gray-400 font-medium" wire:loading.remove>
+            <p class="justify-self-end self-center lg:self-end lg:py-2 lg:w-28 lg:text-right text-sm text-gray-500" aria-live="polite"
+               wire:loading.class="animate-pulse" wire:target="{{ $reloads }}">
                 <span class="tabular-nums font-semibold text-gray-900">{{ $cars->total() }}</span>
                 {{ $cars->total() === 1 ? __('result') : __('results') }}
-            </div>
+            </p>
         </div>
 
-        {{-- Panel de filtros desplegable --}}
-        <div class="hidden mt-3 pt-3 border-t border-gray-100" :class="{ 'hidden': !open }">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
-                <x-form-select name="fuelType" id="home_fuel" :label="__('Fuel type')" :placeholder="__('All fuel types')"
-                               :options="$fuelTypes" :translate="true" wire:model.live="fuelType" />
-                <x-form-select name="sortBy" id="home_sort" :label="__('Sort by')" :placeholder="false"
-                               :options="['latest' => __('Latest'), 'price_asc' => __('Price: low to high'), 'price_desc' => __('Price: high to low')]"
-                               wire:model.live="sortBy" />
+        @if($hint = $filters->datesHint())
+            <p class="mt-2 text-xs text-amber-700">{{ $hint }}</p>
+        @endif
 
-                @if($search || $activeFilters)
-                    <button type="button" wire:click="clearFilters"
-                            class="justify-self-start py-2 text-sm text-gray-400 hover:text-gray-700 transition-colors duration-150">
-                        {{ __('Clear filters') }}
+        {{-- Filtros aplicados: cada uno se quita con su ✕ --}}
+        @if($chips)
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+                @foreach($chips as $key => $text)
+                    <button type="button" wire:key="chip-{{ $key }}" wire:click="removeFilter('{{ $key }}')"
+                            aria-label="{{ __('Remove filter: :filter', ['filter' => $text]) }}"
+                            class="flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-full bg-gray-900 text-white text-xs font-medium
+                                   hover:bg-gray-700 transition-colors duration-150">
+                        <span class="truncate">{{ $text }}</span>
+                        <span class="text-yellow-400" aria-hidden="true">✕</span>
                     </button>
-                @endif
+                @endforeach
+                <button type="button" wire:click="clearFilters"
+                        class="px-1 text-xs text-gray-500 hover:text-gray-900 underline transition-colors duration-150">
+                    {{ __('Clear filters') }}
+                </button>
             </div>
-        </div>
+        @endif
 
+        {{-- Panel desplegable. "hidden" va en el HTML para que no parpadee abierto antes de cargar Alpine.
+             En la portada tiene su propio scroll: la barra es fija y el panel podría no caber en la pantalla. --}}
+        <div @class(['hidden mt-4 pt-4 border-t border-gray-100 space-y-5', 'lg:max-h-[60vh] lg:overflow-y-auto' => $isHome])
+             :class="{ 'hidden': !open }">
+
+            <fieldset>
+                <legend class="mb-2 text-sm font-bold text-gray-900">{{ __('Car details') }}</legend>
+                <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
+                    <x-form-select name="filters.make" id="filter_make" :label="__('Make')" :placeholder="__('All makes')"
+                                   :options="$options['makers']" :class="$field" wire:model.live="filters.make" />
+                    {{-- wire:key: al cambiar de marca se crea de nuevo con sus modelos --}}
+                    <div wire:key="models-{{ $filters->make }}">
+                        <x-form-select name="filters.model" id="filter_model" :label="__('Model')"
+                                       :placeholder="$filters->make === '' ? __('Pick a make') : __('All models')"
+                                       :options="$options['models']" :disabled="$filters->make === ''"
+                                       :class="$field . ' disabled:opacity-60'" wire:model.live="filters.model" />
+                    </div>
+                    <x-form-select name="filters.type" id="filter_type" :label="__('Vehicle type')" :placeholder="__('All types')"
+                                   :options="$options['types']" :translate="true" :class="$field" wire:model.live="filters.type" />
+                    <x-form-select name="filters.fuel" id="filter_fuel" :label="__('Fuel type')" :placeholder="__('All fuel types')"
+                                   :options="$options['fuels']" :translate="true" :class="$field" wire:model.live="filters.fuel" />
+                    <x-form-input name="filters.minYear" id="filter_year" type="number" :label="__('Year from')" min="1990" :max="date('Y')"
+                                  placeholder="2020" :class="$field" wire:model.live.debounce.500ms="filters.minYear" />
+                    <x-form-input name="filters.maxMileage" id="filter_km" type="number" :label="__('Max. km')" min="0" step="1000"
+                                  placeholder="80000" :class="$field" wire:model.live.debounce.500ms="filters.maxMileage" />
+                </div>
+            </fieldset>
+
+            <x-collapsible :title="__('Equipment')" :count="count($filters->featureIds())">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    @foreach(\App\Models\Feature::CATEGORIES as $category => $categoryName)
+                        @continue(!$options['features']->has($category))
+                        <fieldset class="space-y-2">
+                            <legend class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __($categoryName) }}</legend>
+                            @foreach($options['features'][$category] as $feature)
+                                <x-form-checkbox name="filters.features" :id="'filter_feature_' . $feature->id" :label="__($feature->name)"
+                                                 :value="$feature->id" wire:model.live="filters.features" />
+                            @endforeach
+                        </fieldset>
+                    @endforeach
+                </div>
+            </x-collapsible>
+
+            <fieldset>
+                <legend class="mb-2 text-sm font-bold text-gray-900">{{ __('Rental') }}</legend>
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                    @if($options['branches']->isNotEmpty())
+                        <x-form-select name="filters.branch" id="filter_branch" :label="__('Branch')" :placeholder="__('All branches')"
+                                       :options="$options['branches']" :class="$field" wire:model.live="filters.branch" />
+                    @endif
+                    <x-form-input name="filters.minPrice" id="filter_min" type="number" :label="__('Min. €/day')" min="0"
+                                  placeholder="0" :class="$field" wire:model.live.debounce.500ms="filters.minPrice" />
+                    <x-form-input name="filters.maxPrice" id="filter_max" type="number" :label="__('Max. €/day')" min="0"
+                                  placeholder="100" :class="$field" wire:model.live.debounce.500ms="filters.maxPrice" />
+                    @if($isFleet)
+                        <x-form-select name="filters.status" id="filter_status" :label="__('Status')" :placeholder="__('Any status')"
+                                       :options="['published' => __('Published'), 'unpublished' => __('Unpublished')]"
+                                       :class="$field" wire:model.live="filters.status" />
+                    @endif
+                    <x-form-select name="filters.sort" id="filter_sort" :label="__('Sort by')" :placeholder="false"
+                                   :options="['latest' => __('Latest'), 'price_asc' => __('Price: low to high'), 'price_desc' => __('Price: high to low')]"
+                                   :class="$field" wire:model.live="filters.sort" />
+                </div>
+            </fieldset>
+        </div>
     </div>
 </section>
 
-{{-- ── GRID DE COCHES ───────────────────────────────────────────────────────── --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-
+{{-- ── COCHES ───────────────────────────────────────────────────────────────── --}}
+<section id="car-results" @class([
+    'scroll-mt-24',
+    'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10' => $isHome,
+    'pt-6' => !$isHome,
+])>
     @if($cars->isEmpty())
-        <div class="text-center py-24">
+        @php($filtered = $filters->isFiltering())
+        <div class="text-center py-20">
             <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
                 <svg class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                           d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
             </div>
-            <p class="text-xl font-bold text-gray-900">{{ __('No results') }}</p>
-            <p class="text-gray-400 text-sm mt-1">{{ __('Try a different search or change the filters') }}</p>
-            <button wire:click="$set('search', '')"
-                    class="mt-5 btn-primary-sm font-semibold">
-                {{ __('See all cars') }}
-            </button>
+            @if($filtered)
+                <p class="text-xl font-bold text-gray-900">{{ __('No results') }}</p>
+                <p class="text-gray-500 text-sm mt-1">{{ __('Try a different search or change the filters') }}</p>
+                <button type="button" wire:click="clearFilters" class="mt-5 btn-primary-sm font-semibold">{{ __('See all cars') }}</button>
+            @elseif($isFleet)
+                <p class="text-xl font-bold text-gray-900">{{ __('No vehicles in the fleet') }}</p>
+                <p class="text-gray-500 text-sm mt-1">{{ __('Add a vehicle to start renting it') }}</p>
+                @can('create', \App\Models\Car::class)
+                    <a href="{{ route('cars.create') }}" class="mt-5 inline-flex btn-primary-sm font-bold">{{ __('Add to fleet') }}</a>
+                @endcan
+            @else
+                <p class="text-xl font-bold text-gray-900">{{ __('No cars available') }}</p>
+                <p class="text-gray-500 text-sm mt-1">{{ __('Check back soon.') }}</p>
+            @endif
         </div>
     @else
-        <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
-             wire:loading.class="opacity-50 pointer-events-none">
-
+        <div @class(['grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5', 'xl:grid-cols-4' => !$isFleet])
+             wire:loading.class="opacity-50" wire:target="{{ $reloads }}">
             @foreach($cars as $car)
-            <article class="card-hover group overflow-hidden flex flex-col relative">
-
-                {{-- Favourite --}}
-                @auth
-                <div class="absolute top-2 right-2 sm:top-3 sm:right-3 z-10">
-                    <button wire:click="toggleFavourite({{ $car->id }})"
-                            class="w-8 h-8 rounded-full glass flex items-center justify-center
-                                   hover:scale-110 transition-transform duration-150 shadow-sm">
-                        <svg class="h-4 w-4 transition-colors duration-150
-                                    {{ in_array($car->id, $favouriteIds, true)
-                                       ? 'text-red-500 fill-red-500' : 'text-gray-400 hover:text-red-400' }}"
-                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                        </svg>
-                    </button>
-                </div>
-                @endauth
-
-                <a href="{{ route('cars.show', $car) }}" class="block flex-1">
-
-                    {{-- Image --}}
-                    <div class="aspect-video overflow-hidden bg-gray-100 relative">
-                        @if($car->primaryImage)
-                            <img src="{{ $car->primaryImage->url }}"
-                                 alt="{{ $car->maker->name ?? '' }} {{ $car->model->name ?? '' }}"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                 loading="lazy">
-                        @else
-                            <div class="w-full h-full flex items-center justify-center bg-gray-100">
-                                <svg class="h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                            </div>
-                        @endif
-
-                        {{-- Fuel badge --}}
-                        @if($car->fuelType)
-                            <span class="absolute bottom-2 left-2 badge-dark text-xs">
-                                {{ __($car->fuelType->name) }}
-                            </span>
-                        @endif
-                    </div>
-
-                    {{-- Info --}}
-                    <div class="p-3 sm:p-4">
-                        <h3 class="font-bold text-gray-900 text-sm truncate leading-snug">
-                            {{ $car->maker->name ?? '—' }} {{ $car->model->name ?? '—' }}
-                        </h3>
-                        <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-1.5">
-                            <span>{{ $car->year }}</span>
-                            <span class="w-0.5 h-0.5 rounded-full bg-gray-300"></span>
-                            <span>{{ number_format($car->mileage) }} km</span>
-                            @if($car->city)
-                                <span class="w-0.5 h-0.5 rounded-full bg-gray-300"></span>
-                                <span class="truncate">{{ $car->city->name }}</span>
-                            @endif
-                        </p>
-                        <div class="flex items-center justify-between mt-3.5 pt-3.5 border-t border-gray-50">
-                            <span class="price-tag text-base sm:text-xl">
-                                {{ number_format($car->daily_rate, 0, ',', '.') }} €/{{ __('day') }}
-                            </span>
-                            <span class="text-xs text-gray-400 group-hover:text-yellow-500
-                                         transition-colors duration-150 font-medium hidden sm:flex items-center gap-0.5">
-                                {{ __('View') }}
-                                <svg class="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5"
-                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M9 5l7 7-7 7"/>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-            </article>
+                <x-car-card wire:key="car-{{ $car->id }}" :car="$car" :manage="$isFleet"
+                            :favourite="in_array($car->id, $favouriteIds)" />
             @endforeach
         </div>
 
-        {{-- Pagination --}}
         <div class="mt-8">
-            {{ $cars->links('livewire::tailwind', ['scrollTo' => false]) }}
+            {{ $cars->links('livewire::tailwind', ['scrollTo' => $isHome ? '#car-search' : '#car-results']) }}
         </div>
     @endif
 </section>

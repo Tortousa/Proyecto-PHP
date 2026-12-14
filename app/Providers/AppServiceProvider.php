@@ -17,7 +17,6 @@ use App\Listeners\SendStaffInvitation;
 use App\Listeners\SendWelcomeMail;
 use App\Models\Branch;
 use App\Models\Car;
-use App\Models\FuelType;
 use App\Models\Rental;
 use App\Models\User;
 use App\Models\WorkOrder;
@@ -28,7 +27,6 @@ use App\Policies\UserPolicy;
 use App\Policies\WorkOrderPolicy;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -52,10 +50,5 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Rental::class, RentalPolicy::class);
         Gate::policy(WorkOrder::class, WorkOrderPolicy::class);
         Gate::policy(Branch::class, BranchPolicy::class);
-
-        // Inyecta $fuelTypes automáticamente solo en el componente de filtros
-        View::composer('components.car-filters', function ($view) {
-            $view->with('fuelTypes', FuelType::all());
-        });
     }
 }

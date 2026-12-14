@@ -94,10 +94,10 @@
                             @csrf
                             <button class="btn-secondary-sm font-semibold text-xs">{{ __('Retry') }}</button>
                         </form>
-                        <form action="{{ route('admin.failed-jobs.forget', $failed->uuid) }}" method="POST"
-                              onsubmit="return confirm(@js(__('Discard this delivery? It will not be retried.')))">
+                        <form action="{{ route('admin.failed-jobs.forget', $failed->uuid) }}" method="POST">
                             @csrf @method('DELETE')
-                            <button class="text-xs font-semibold text-red-600 hover:text-red-800 px-2">{{ __('Discard') }}</button>
+                            <button data-confirm="{{ __('Discard this delivery? It will not be retried.') }}"
+                                    class="text-xs font-semibold text-red-600 hover:text-red-800 px-2">{{ __('Discard') }}</button>
                         </form>
                     </div>
                 </div>

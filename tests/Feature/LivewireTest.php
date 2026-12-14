@@ -110,28 +110,28 @@ test('CarSearch renderiza los coches publicados', function () {
 test('CarSearch filtra coches por texto de búsqueda', function () {
     Livewire::actingAs($this->user)
         ->test(CarSearch::class)
-        ->set('search', 'MarcaInexistente123')
+        ->set('filters.search', 'MarcaInexistente123')
         ->assertOk();
 });
 
 test('CarSearch filtra coches por tipo de combustible', function () {
     Livewire::actingAs($this->user)
         ->test(CarSearch::class)
-        ->set('fuelType', (string) $this->ref['fuelType']->id)
+        ->set('filters.fuel', (string) $this->ref['fuelType']->id)
         ->assertOk();
 });
 
 test('CarSearch ordena coches por precio ascendente', function () {
     Livewire::actingAs($this->user)
         ->test(CarSearch::class)
-        ->set('sortBy', 'price_asc')
+        ->set('filters.sort', 'price_asc')
         ->assertOk();
 });
 
 test('CarSearch ordena coches por precio descendente', function () {
     Livewire::actingAs($this->user)
         ->test(CarSearch::class)
-        ->set('sortBy', 'price_desc')
+        ->set('filters.sort', 'price_desc')
         ->assertOk();
 });
 
@@ -297,9 +297,9 @@ test('CarImages elimina una imagen del coche', function () {
 
 test('CarSearch limpia todos los filtros a la vez', function () {
     Livewire::test(CarSearch::class)
-        ->set('search', 'zzz')->set('fuelType', '1')->set('sortBy', 'price_asc')
+        ->set('filters.search', 'zzz')->set('filters.fuel', '1')->set('filters.sort', 'price_asc')
         ->assertSee(__('No results'))
         ->call('clearFilters')
-        ->assertSet('search', '')->assertSet('fuelType', '')->assertSet('sortBy', 'latest')
+        ->assertSet('filters.search', '')->assertSet('filters.fuel', '')->assertSet('filters.sort', 'latest')
         ->assertDontSee(__('No results'));
 });

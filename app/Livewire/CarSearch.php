@@ -2,107 +2,185 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Forms\CarFilters;
+use App\Models\Branch;
 use App\Models\Car;
+use App\Models\CarModel;
+use App\Models\CarType;
+use App\Models\Feature;
 use App\Models\FuelType;
-use Illuminate\Support\Facades\Cache;
+use App\Models\Maker;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Number;
+use Livewire\Attributes\Locked;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+// Buscador de coches en tiempo real. Es el mismo en tres páginas:
+// - home y dashboard: coches del catálogo (publicados y de una sucursal activa).
+// - fleet: coches que gestiona el personal (CarPolicy::viewAny), con sus botones de editar y retirar;
+//   el admin ve todas las sucursales y el resto solo la suya.
 class CarSearch extends Component
 {
     use WithPagination;
 
-    public string $search       = '';
-    public string $fuelType     = '';
-    public string $sortBy       = 'latest';
-    public array  $favouriteIds = [];
+    public const HOME = 'home';
+    public const DASHBOARD = 'dashboard';
+    public const FLEET = 'fleet';
 
-    public function mount(): void
+    private const PER_PAGE = 12;
+
+    // Locked: el navegador no puede cambiar de catálogo a flota
+    #[Locked]
+    public string $context = self::HOME;
+
+    public CarFilters $filters;
+
+    public function mount(string $context = self::HOME): void
     {
-        $this->loadFavourites();
+        $this->context = $context;
     }
 
-    private function loadFavourites(): void
+    // Al cambiar cualquier filtro se vuelve a la primera página
+    public function updated(string $property): void
     {
-        $this->favouriteIds = auth()->check()
-            ? auth()->user()->favouriteCars()->pluck('car_id')->map(fn($id) => (int) $id)->toArray()
-            : [];
+        if (str_starts_with($property, 'filters.')) {
+            $this->backToStart();
+        }
+        if ($property === 'filters.make') {
+            $this->filters->reset('model');
+        }
+    }
+
+    public function removeFilter(string $key): void
+    {
+        $this->filters->remove($key);
+        $this->backToStart();
+    }
+
+    public function clearFilters(): void
+    {
+        $this->filters->reset();
+        $this->backToStart();
+    }
+
+    private function backToStart(): void
+    {
+        $this->resetPage();
+        $this->dispatch('cars-filtered')->self(); // la vista sube al principio de la lista si hace falta
     }
 
     public function toggleFavourite(int $carId): void
     {
         if (!auth()->check()) {
             $this->redirectRoute('login');
+
             return;
         }
 
-        // El estado real sale de la BD (no de $favouriteIds, que viene del navegador)
-        // y el coche se revalida: si no existe o no se puede ver, no se hace nada
+        // El estado real sale de la BD y el coche se revalida: si no existe o no se puede ver, no se hace nada
         if (auth()->user()->toggleFavourite($carId) !== null) {
             $this->dispatch('favouriteToggled');
         }
-
-        $this->loadFavourites();
     }
 
-    public function clearFilters(): void
-    {
-        $this->reset('search', 'fuelType', 'sortBy');
-        $this->resetPage();
-    }
-
-    public function updatingSearch(): void   { $this->resetPage(); }
-    public function updatingFuelType(): void { $this->resetPage(); }
-    public function updatingSortBy(): void   { $this->resetPage(); }
+    // La lista de favoritos del dashboard ha cambiado: se repintan los corazones
+    #[On('favouritesChanged')]
+    public function refreshFavourites(): void {}
 
     public function render()
     {
-        $fuelTypes = Cache::remember('fuel_types', 3600, fn() => FuelType::all());
-
-        $hasFilters = $this->search !== '' || $this->fuelType !== '' || $this->sortBy !== 'latest';
-
-        if (!$hasFilters) {
-            // Vista por defecto: cacheada 60s por página
-            $page = $this->getPage();
-            $cars = Cache::remember("cars_default_p{$page}", 60, function () {
-                return Car::published()
-                    ->with(['maker', 'model', 'primaryImage', 'branch.city', 'fuelType'])
-                    ->latest()
-                    ->paginate(12);
-            });
-        } else {
-            // Con filtros: JOIN directo más eficiente que whereHas
-            $query = Car::published()
-                ->with(['maker', 'model', 'primaryImage', 'branch.city', 'fuelType'])
-                ->join('makers',     'cars.maker_id', '=', 'makers.id')
-                ->join('models', 'cars.model_id', '=', 'models.id')
-                ->select('cars.*');
-
-            if ($this->search !== '') {
-                $term = "%{$this->search}%";
-                $query->where(function ($q) use ($term) {
-                    $q->where('makers.name',     'like', $term)
-                      ->orWhere('models.name', 'like', $term);
-                });
-            }
-
-            if ($this->fuelType !== '') {
-                $query->ofFuelType($this->fuelType);
-            }
-
-            match ($this->sortBy) {
-                'price_asc'  => $query->orderBy('cars.daily_rate'),
-                'price_desc' => $query->orderByDesc('cars.daily_rate'),
-                default      => $query->orderByDesc('cars.created_at'),
-            };
-
-            $cars = $query->paginate(12);
-        }
+        $options = $this->options();
 
         return view('livewire.car-search', [
-            'cars'         => $cars,
-            'fuelTypes'    => $fuelTypes,
-            'favouriteIds' => $this->favouriteIds,
+            'cars' => $this->filters->apply($this->baseQuery())
+                ->with(['maker', 'model', 'primaryImage', 'city', 'fuelType'])
+                ->paginate(self::PER_PAGE),
+            'options'      => $options,
+            'chips'        => $this->chips($options),
+            'favouriteIds' => auth()->user()?->favouriteCars()->pluck('cars.id')->all() ?? [],
         ]);
+    }
+
+    private function baseQuery(): Builder
+    {
+        if ($this->context !== self::FLEET) {
+            return Car::published();
+        }
+
+        $this->authorize('viewAny', Car::class);
+        $user = auth()->user();
+
+        return Car::query()
+            ->when(!$user->isAdmin(), fn (Builder $q) => $q->atBranch($user->branch_id))
+            ->when($this->filters->status === 'published', fn (Builder $q) => $q->whereNotNull('cars.published_at'))
+            ->when($this->filters->status === 'unpublished', fn (Builder $q) => $q->whereNull('cars.published_at'));
+    }
+
+    // Opciones de los desplegables. Solo marcas y modelos que tienen algún coche.
+    private function options(): array
+    {
+        return [
+            'makers'   => Maker::has('cars')->orderBy('name')->get(),
+            'models'   => $this->filters->make === '' ? collect()
+                : CarModel::has('cars')->where('maker_id', (int) $this->filters->make)->orderBy('name')->get(),
+            'types'    => CarType::orderBy('id')->get(),
+            'fuels'    => FuelType::orderBy('id')->get(),
+            'features' => Feature::orderBy('name')->get()->groupBy('category'),
+            'branches' => $this->branchOptions(),
+        ];
+    }
+
+    private function branchOptions(): Collection
+    {
+        if ($this->context !== self::FLEET) {
+            return Branch::active()->orderBy('name')->get();
+        }
+
+        // Quien solo ve su sucursal no tiene nada que elegir
+        return auth()->user()?->isAdmin() ? Branch::orderBy('name')->get() : collect();
+    }
+
+    // Etiquetas de los filtros aplicados: clave (para removeFilter) => texto
+    private function chips(array $options): array
+    {
+        $f      = $this->filters;
+        $name   = fn (string $list, string $id) => $options[$list]->firstWhere('id', (int) $id)?->name;
+        $number = fn (string $value) => ($n = $f->number($value)) === null ? null : Number::format($n, locale: app()->getLocale());
+        $text   = fn (string $key, string $param, ?string $value) => $value === null ? null : __($key, [$param => $value]);
+        $date   = fn (string $value) => Carbon::parse($value)->format('d/m/Y');
+        $dates  = $f->dates();
+
+        $chips = [
+            'search'     => trim($f->search) !== '' ? '"' . trim($f->search) . '"' : null,
+            'dates'      => $dates ? $date($dates[0]) . ' – ' . $date($dates[1]) : null,
+            'make'       => $name('makers', $f->make),
+            'model'      => $name('models', $f->model),
+            'type'       => ($v = $name('types', $f->type)) ? __($v) : null,
+            'fuel'       => ($v = $name('fuels', $f->fuel)) ? __($v) : null,
+            'minYear'    => $f->number($f->minYear) === null ? null : __('From :year', ['year' => (int) $f->minYear]),
+            'maxMileage' => $text('Up to :km km', 'km', $number($f->maxMileage)),
+        ];
+
+        foreach ($f->featureIds() as $id) {
+            $chips["features.$id"] = ($v = $options['features']->flatten()->firstWhere('id', $id)?->name) ? __($v) : null;
+        }
+
+        $chips += [
+            'branch'   => $name('branches', $f->branch),
+            'minPrice' => $text('From :price €/day', 'price', $number($f->minPrice)),
+            'maxPrice' => $text('Up to :price €/day', 'price', $number($f->maxPrice)),
+            'status'   => $this->context !== self::FLEET ? null : match ($f->status) {
+                'published' => __('Published'), 'unpublished' => __('Unpublished'), default => null,
+            },
+            'sort'     => match ($f->sort) {
+                'price_asc' => __('Price: low to high'), 'price_desc' => __('Price: high to low'), default => null,
+            },
+        ];
+
+        return array_filter($chips);
     }
 }

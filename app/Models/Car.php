@@ -161,10 +161,19 @@ class Car extends Model
         return $query->whereHas('branch.city', fn ($q) => $q->where('state_id', $stateId));
     }
 
-    // Rango de tarifa diaria
+    // Rango de tarifa diaria. Cada límite es opcional: null = sin límite por ese lado
     public function scopePriceBetween(Builder $query, $minPrice, $maxPrice): Builder
     {
-        return $query->whereBetween('daily_rate', [$minPrice, $maxPrice]);
+        return $query
+            ->when($minPrice !== null, fn (Builder $q) => $q->where('daily_rate', '>=', $minPrice))
+            ->when($maxPrice !== null, fn (Builder $q) => $q->where('daily_rate', '<=', $maxPrice));
+    }
+
+    // Coches que tienen TODO el equipamiento indicado (relación n:m con features)
+    public function scopeWithFeatures(Builder $query, array $featureIds): Builder
+    {
+        return $query->when($featureIds, fn (Builder $q) => $q
+            ->whereHas('features', fn (Builder $f) => $f->whereIn('features.id', $featureIds), '=', count($featureIds)));
     }
 
     // Libres en todo el intervalo [start, end]: sin reservas que bloqueen esas fechas

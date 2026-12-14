@@ -1,10 +1,29 @@
-@props(['car', 'manage' => false])
+{{-- Tarjeta de un coche.
+     - manage: botones de editar y retirar (flota), según la policy.
+     - favourite: true/false cuando la tarjeta está dentro de CarSearch, que ya sabe cuáles son favoritos;
+       null (por defecto) en el resto de páginas: el corazón es su propio componente Livewire. --}}
+@props(['car', 'manage' => false, 'favourite' => null])
 
-<article class="card-hover group overflow-hidden flex flex-col relative">
+<article {{ $attributes->merge(['class' => 'card-hover group overflow-hidden flex flex-col relative']) }}>
 
     {{-- Favourite --}}
     <div class="absolute top-2 right-2 sm:top-3 sm:right-3 z-10">
-        <livewire:favourite-button :car-id="$car->id" :key="'card-fav-'.$car->id" />
+        @if(is_null($favourite))
+            <livewire:favourite-button :car-id="$car->id" :key="'card-fav-'.$car->id" />
+        @else
+            @auth
+                <button type="button" wire:click="toggleFavourite({{ $car->id }})"
+                        wire:loading.class="animate-pulse" wire:loading.attr="disabled" wire:target="toggleFavourite({{ $car->id }})"
+                        title="{{ $favourite ? __('Remove from favourites') : __('Add to favourites') }}"
+                        class="p-1.5 rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:scale-110 transition-transform">
+                    <svg class="h-5 w-5 transition-colors {{ $favourite ? 'text-red-500 fill-red-500' : 'text-gray-400' }}"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                </button>
+            @endauth
+        @endif
     </div>
 
     <a href="{{ route('cars.show', $car) }}" class="block flex-1">
@@ -29,6 +48,10 @@
                 <span class="absolute bottom-2 left-2 badge-dark text-xs">
                     {{ __($car->fuelType->name) }}
                 </span>
+            @endif
+
+            @if($manage && !$car->published_at)
+                <span class="absolute top-2 left-2 badge-yellow text-xs">{{ __('Unpublished') }}</span>
             @endif
         </div>
 
@@ -74,7 +97,7 @@
                 <form action="{{ route('cars.destroy', $car) }}" method="POST" class="flex-1">
                     @csrf @method('DELETE')
                     <button type="submit"
-                            onclick="return confirm('{{ __('Remove this vehicle from the fleet?') }}')"
+                            data-confirm="{{ __('Remove this vehicle from the fleet?') }}"
                             class="w-full btn-danger text-xs font-semibold">
                         {{ __('Remove from fleet') }}
                     </button>

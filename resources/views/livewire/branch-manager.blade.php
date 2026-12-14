@@ -113,13 +113,14 @@
                             @endcan
                             @can('updateCore', $branch)
                                 <button type="button" wire:click="toggleActive({{ $branch->id }})"
-                                        wire:confirm="{{ $branch->is_active ? __('Deactivate? Its vehicles will leave the catalogue and cannot be booked.') : __('Activate the branch?') }}"
+                                        @if(!$branch->is_active) data-confirm-safe @endif
+                                        data-confirm="{{ $branch->is_active ? __('Deactivate? Its vehicles will leave the catalogue and cannot be booked.') : __('Activate the branch?') }}"
                                         class="text-xs font-semibold text-gray-600 hover:text-gray-900">
                                     {{ $branch->is_active ? __('Deactivate') : __('Activate') }}
                                 </button>
                             @endcan
                             @can('delete', $branch)
-                                <button type="button" wire:click="delete({{ $branch->id }})" wire:confirm="{{ __('Delete branch :code?', ['code' => $branch->code]) }}"
+                                <button type="button" wire:click="delete({{ $branch->id }})" data-confirm="{{ __('Delete branch :code?', ['code' => $branch->code]) }}"
                                         class="text-xs font-semibold text-red-600 hover:text-red-800">{{ __('Delete') }}</button>
                             @endcan
                         </td>

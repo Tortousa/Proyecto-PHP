@@ -139,10 +139,10 @@
                         {{ __('Edit vehicle') }}
                     </a>
                     @can('delete', $car)
-                        <form action="{{ route('cars.destroy', $car) }}" method="POST"
-                              onsubmit="return confirm('{{ __('Remove this vehicle from the fleet?') }}')">
+                        <form action="{{ route('cars.destroy', $car) }}" method="POST">
                             @csrf @method('DELETE')
-                            <button type="submit" class="btn-danger w-full py-2.5 text-sm font-semibold">
+                            <button type="submit" data-confirm="{{ __('Remove this vehicle from the fleet?') }}"
+                                    class="btn-danger w-full py-2.5 text-sm font-semibold">
                                 {{ __('Remove from fleet') }}
                             </button>
                         </form>

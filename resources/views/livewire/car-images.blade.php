@@ -22,7 +22,7 @@
                             @else
                                 <span></span>
                             @endunless
-                            <button type="button" wire:click="delete({{ $image->id }})" wire:confirm="{{ __('Delete this image?') }}"
+                            <button type="button" wire:click="delete({{ $image->id }})" data-confirm="{{ __('Delete this image?') }}"
                                     title="{{ __('Delete') }}"
                                     class="bg-red-600 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">✕</button>
                         </div>

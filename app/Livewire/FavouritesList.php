@@ -74,6 +74,7 @@ class FavouritesList extends Component
 
         $this->cancelAdd();
         $this->dispatch('favouriteToggled');
+        $this->refreshHearts();
     }
 
     // Abre el modo edición para un coche concreto y carga la nota actual
@@ -111,6 +112,13 @@ class FavouritesList extends Component
     public function remove(int $carId): void
     {
         auth()->user()->favouriteCars()->detach($carId);
+        $this->refreshHearts();
+    }
+
+    // Avisa al buscador de coches de la misma página para que repinte los corazones
+    private function refreshHearts(): void
+    {
+        $this->dispatch('favouritesChanged')->to(CarSearch::class);
     }
 
     public function render()

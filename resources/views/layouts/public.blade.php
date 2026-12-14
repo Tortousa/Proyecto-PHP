@@ -23,6 +23,7 @@
     </main>
 
     @include('layouts.partials.footer')
+    <x-confirm-dialog />
 
     @livewireScripts
     @stack('scripts')

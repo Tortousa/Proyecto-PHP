@@ -23,26 +23,12 @@ class CarController extends Controller
 {
     public function __construct(private CarImageService $imageService) {}
 
-    public function index(Request $request)
+    // El listado y los filtros los lleva el componente Livewire CarSearch (contexto "fleet")
+    public function index()
     {
         $this->authorize('viewAny', Car::class);
-        $user = $request->user();
 
-        $query = Car::query()
-            ->when(!$user->isAdmin(), fn ($q) => $q->atBranch($user->branch_id))
-            ->when($request->filled('maker'), fn ($q) => $q->byMaker($request->maker))
-            ->when($request->filled('fuel_type'), fn ($q) => $q->ofFuelType($request->fuel_type))
-            ->when(
-                $request->filled('min_price') && $request->filled('max_price'),
-                fn ($q) => $q->priceBetween($request->min_price, $request->max_price)
-            );
-
-        $cars = $query->with(['maker', 'model', 'primaryImage', 'branch'])
-            ->latest()
-            ->paginate(15)
-            ->withQueryString();
-
-        return view('cars.index', compact('cars'));
+        return view('cars.index');
     }
 
     public function create(Request $request)

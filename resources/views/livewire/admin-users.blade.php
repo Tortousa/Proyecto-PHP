@@ -110,7 +110,7 @@
                                 @endcan
                                 @can('remove', $user)
                                     <button wire:click="delete({{ $user->id }})"
-                                            wire:confirm="{{ $user->rentals_count ? __('This user has rentals: their personal data will be removed and the history kept. Continue?') : __('Delete this user?') }}"
+                                            data-confirm="{{ $user->rentals_count ? __('This user has rentals: their personal data will be removed and the history kept. Continue?') : __('Delete this user?') }}"
                                             class="px-3 py-1 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs font-semibold hover:bg-red-100">{{ __('Delete') }}</button>
                                 @endcan
                             </td>

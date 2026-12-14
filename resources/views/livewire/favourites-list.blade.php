@@ -135,7 +135,7 @@
                         @endunless
 
                         <button wire:click="remove({{ $car->id }})" wire:loading.attr="disabled" wire:target="remove({{ $car->id }})"
-                                wire:confirm="{{ __('Remove this vehicle from favourites?') }}"
+                                data-confirm="{{ __('Remove this vehicle from favourites?') }}"
                                 title="{{ __('Remove favourite') }}"
                                 class="p-1.5 text-gray-400 hover:text-red-500 transition">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

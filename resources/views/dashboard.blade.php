@@ -24,37 +24,7 @@
 
 @section('content')
 
-{{-- ── FILTROS ── --}}
-<x-car-filters />
-
-{{-- ── GRID O EMPTY STATE ── --}}
-@if($featuredCars->isEmpty())
-    <div class="text-center py-24">
-        <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-            <svg class="h-10 w-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                      d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-            </svg>
-        </div>
-        <p class="text-xl font-bold text-gray-700">{{ __('No cars available') }}</p>
-        <p class="text-gray-400 text-sm mt-1">{{ __('Check back soon or try other filters.') }}</p>
-        @can('create', \App\Models\Car::class)
-            <a href="{{ route('cars.create') }}"
-               class="mt-5 inline-flex btn-primary-sm font-bold">
-                {{ __('Add to fleet') }}
-            </a>
-        @endcan
-    </div>
-@else
-    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-        @foreach($featuredCars as $car)
-            <x-car-card :car="$car" />
-        @endforeach
-    </div>
-    <div class="mt-8">
-        {{ $featuredCars->appends(request()->query())->links() }}
-    </div>
-@endif
+<livewire:car-search context="dashboard" />
 
 {{-- ── FAVORITOS ── --}}
 <div class="mt-12">

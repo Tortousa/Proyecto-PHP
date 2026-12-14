@@ -4,6 +4,7 @@
 // Los coches pertenecen a una sucursal: el admin gestiona toda la flota,
 // gerente y agente la de su sucursal, y el cliente solo ve el catálogo público.
 
+use App\Livewire\CarSearch;
 use App\Models\Branch;
 use App\Models\Car;
 use App\Models\CarModel;
@@ -16,6 +17,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Livewire\Livewire;
 
 beforeEach(function () {
     Event::fake();
@@ -61,18 +63,18 @@ function webCarPayload(array $ref, array $overrides = []): array
 test('el gerente ve la flota de su sucursal y no la de otras', function () {
     $otherCar = Car::factory()->create(['branch_id' => Branch::factory()->create()->id]);
 
-    $this->actingAs($this->manager)
-        ->get(route('cars.index'))
-        ->assertOk()
+    $this->actingAs($this->manager);
+
+    Livewire::test(CarSearch::class, ['context' => CarSearch::FLEET])
         ->assertViewHas('cars', fn ($cars) => $cars->contains($this->car) && !$cars->contains($otherCar));
 });
 
 test('el admin ve los vehículos de todas las sucursales', function () {
     $otherCar = Car::factory()->create(['branch_id' => Branch::factory()->create()->id]);
 
-    $this->actingAs($this->admin)
-        ->get(route('cars.index'))
-        ->assertOk()
+    $this->actingAs($this->admin);
+
+    Livewire::test(CarSearch::class, ['context' => CarSearch::FLEET])
         ->assertViewHas('cars', fn ($cars) => $cars->contains($this->car) && $cars->contains($otherCar));
 });
 
@@ -83,18 +85,6 @@ test('un cliente no puede entrar en la gestión de flota (403)', function () {
 
 test('sin autenticación, la gestión de flota redirige al login', function () {
     $this->get(route('cars.index'))->assertRedirect('/login');
-});
-
-test('el índice de flota acepta filtros de marca, tarifa y combustible', function () {
-    $this->actingAs($this->manager)
-        ->get(route('cars.index', [
-            'maker'     => $this->car->maker->name,
-            'min_price' => 1,
-            'max_price' => 999,
-            'fuel_type' => $this->car->fuel_type_id,
-        ]))
-        ->assertOk()
-        ->assertViewHas('cars', fn ($cars) => $cars->contains($this->car));
 });
 
 // ── CREATE / STORE ─────────────────────────────────────────────────────────────

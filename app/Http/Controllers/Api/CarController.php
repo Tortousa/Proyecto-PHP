@@ -39,9 +39,8 @@ class CarController extends Controller
             $query->ofFuelType($request->input('fuel_type'));
         }
 
-        if ($request->input('min_price') && $request->input('max_price')) {
-            $query->priceBetween($request->input('min_price'), $request->input('max_price'));
-        }
+        // Se puede mandar solo uno de los dos límites
+        $query->priceBetween($request->input('min_price'), $request->input('max_price'));
 
         if ($request->input('state')) {
             $query->inState($request->input('state'));

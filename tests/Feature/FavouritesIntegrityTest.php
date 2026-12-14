@@ -57,14 +57,14 @@ test('desde el buscador no se puede añadir un coche inexistente ni uno fuera de
     expect($this->user->favouriteCars()->count())->toBe(0);
 });
 
-test('desde el buscador, el estado manipulado tampoco engaña', function () {
+test('desde el buscador, un coche que ya es favorito se quita y no se duplica', function () {
     $this->user->favouriteCars()->attach($this->car->id, ['added_at' => now()]);
 
     Livewire::actingAs($this->user)->test(CarSearch::class)
-        ->set('favouriteIds', [])                    // el navegador dice que no hay favoritos
-        ->call('toggleFavourite', $this->car->id)    // se quita (estaba), no se intenta duplicar
+        ->assertViewHas('favouriteIds', [$this->car->id])
+        ->call('toggleFavourite', $this->car->id)
         ->assertDispatched('favouriteToggled')
-        ->assertSet('favouriteIds', []);
+        ->assertViewHas('favouriteIds', []);
 
     expect($this->user->favouriteCars()->count())->toBe(0);
 });
