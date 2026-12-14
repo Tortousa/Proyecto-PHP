@@ -52,6 +52,16 @@ return [
             'report' => false,
         ],
 
+        // Fotos genéricas por modelo y por tipo (app:fetch-car-photos). Van en el repositorio
+        'car_photos' => [
+            'driver' => 'local',
+            'root' => public_path('images/cars'),
+            'visibility' => 'public',
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

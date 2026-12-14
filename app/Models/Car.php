@@ -85,14 +85,15 @@ class Car extends Model
         return $this->belongsToMany(Feature::class);
     }
 
+    // chaperone: la imagen ya sabe cuál es su coche, sin otra consulta (lo necesita CarImages::url)
     public function primaryImage(): HasOne
     {
-        return $this->hasOne(CarImages::class)->oldestOfMany('position');
+        return $this->hasOne(CarImages::class)->oldestOfMany('position')->chaperone('car');
     }
 
     public function images(): HasMany
     {
-        return $this->hasMany(CarImages::class);
+        return $this->hasMany(CarImages::class)->chaperone('car');
     }
 
     // Clientes que han guardado el vehículo en su lista (pivote con notes y added_at)

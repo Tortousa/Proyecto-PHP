@@ -14,6 +14,12 @@ return [
     |
     */
 
+    // Fotos de los modelos (app:fetch-car-photos). API pública, sin clave
+    'wikimedia' => [
+        'endpoint'   => 'https://commons.wikimedia.org/w/api.php',
+        'user_agent' => 'CarPhotoFetcher/1.0',
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

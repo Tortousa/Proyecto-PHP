@@ -272,6 +272,7 @@ Comandos propios (`php artisan list app`):
 | `app:overdue-work-orders` | Lista las órdenes de taller retrasadas | A mano |
 | `app:resend-invoice {number}` | Reenvía una factura con su PDF | A mano |
 | `app:fleet-availability {start} {end}` | Coches libres por sucursal entre dos fechas | A mano |
+| `app:fetch-car-photos {--only=} {--file=} {--force}` | Descarga de Wikimedia Commons una foto por modelo a `public/images/cars` | Al añadir modelos |
 
 ---
 
@@ -367,12 +368,6 @@ curl http://localhost:8000/api/user/favourites \
 ## 🔧 Comandos Artisan
 
 ```bash
-# Publicar coches en estado borrador
-php artisan app:publish-pending-cars
-
-# Eliminar borradores antiguos sin publicar (por defecto: >30 días)
-php artisan app:clean-old-drafts
-
 # Ver estadísticas del sistema y enviar informe al admin
 php artisan app:cars-stats
 ```

@@ -221,3 +221,14 @@ test('la API acepta un solo límite de precio', function () {
     $this->getJson('/api/cars?max_price=40')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $this->ibiza->id);
     $this->getJson('/api/cars?min_price=40')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $this->focus->id);
 });
+
+test('la paginación marca la página actual y comparte diseño en Livewire y en las páginas normales', function () {
+    Car::factory()->published()->count(13)->create(['branch_id' => $this->branch->id]);
+    $mark = fn (int $page) => '/aria-current="page" class="[^"]*bg-yellow-400[^"]*">' . $page . '</';
+
+    $html = Livewire::test(CarSearch::class)->call('nextPage')->assertSet('paginators.page', 2)->html();
+    expect($html)->toMatch($mark(2))->toContain("gotoPage(1, 'page')");
+
+    $links = (string) Car::paginate(5, page: 2)->links('pagination::tailwind');
+    expect($links)->toMatch($mark(2))->toContain('page=1')->toContain('page=3')->not->toContain('wire:click');
+});

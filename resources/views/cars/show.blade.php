@@ -61,6 +61,9 @@
                 </div>
             @endif
         </div>
+        @if($car->primaryImage?->isPlaceholder())
+            <p class="!mt-2 text-xs text-gray-500">{{ __('Reference photo: the actual vehicle may differ in colour or version.') }}</p>
+        @endif
 
         {{-- Ficha técnica --}}
         <div class="card p-6">

@@ -108,6 +108,7 @@ test('CarImages url accessor devuelve la URL externa tal cual', function () {
 });
 
 test('CarImages placeholder apunta a la imagen generada y la ruta devuelve un JPEG', function () {
+    \Illuminate\Support\Facades\Storage::fake('car_photos'); // sin fotos de modelos
     $image = $this->car->images()->create(['image_path' => \App\Services\CarImageService::PLACEHOLDER, 'position' => 9]);
 
     expect($image->isPlaceholder())->toBeTrue()

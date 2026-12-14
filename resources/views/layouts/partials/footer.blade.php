@@ -74,6 +74,7 @@
         <div class="border-t border-gray-800 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p class="text-xs text-gray-600">
                 &copy; {{ date('Y') }} Segunda Marcha. {{ __('All rights reserved.') }}
+                · <a href="{{ route('photo-credits') }}" class="hover:text-gray-400 underline">{{ __('Photo credits') }}</a>
             </p>
             <p class="text-xs text-gray-600">
                 {{ __('Developed by') }} <span class="text-gray-400 font-medium">Daniel Tortosa Burtseva</span>

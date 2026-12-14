@@ -17,13 +17,13 @@ class CarImages extends Model
     protected $fillable = ['image_path', 'position'];
 
     // Accessor: devuelve la URL pública de la imagen.
-    // - "placeholder": imagen generada al vuelo para vehículos sin foto (CarImageService::render).
+    // - "placeholder": vehículo sin foto propia; foto de su modelo o de su tipo (CarImageService::genericUrl).
     // - Empieza por "http": URL externa, se usa tal cual.
     // - En otro caso: archivo subido al disco public (servido en /storage/...).
     public function getUrlAttribute(): string
     {
         if ($this->isPlaceholder()) {
-            return route('cars.placeholder', $this->car_id);
+            return app(CarImageService::class)->genericUrl($this->car);
         }
 
         return str_starts_with($this->image_path, 'http')

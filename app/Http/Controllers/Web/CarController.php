@@ -51,7 +51,7 @@ class CarController extends Controller
     // Imagen genérica (marca, modelo y tipo) para vehículos sin foto propia
     public function placeholder(Car $car)
     {
-        return response($this->imageService->render($car), 200, [
+        return response($this->imageService->genericImage($car), 200, [
             'Content-Type'  => 'image/jpeg',
             'Cache-Control' => 'public, max-age=604800',
         ]);

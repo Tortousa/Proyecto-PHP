@@ -22,12 +22,14 @@ use Illuminate\Support\Facades\Route;
 // 1. ZONA PÚBLICA — sin autenticación
 // GET  /                          → home con el catálogo de vehículos publicados
 // GET  /lang/{locale}             → cambia el idioma de la sesión (es / en)
+// GET  /photo-credits             → autores y licencias de las fotos de los modelos
 // GET  /cars/{car}                → ficha pública del vehículo
 // GET  /cars/{car}/pdf            → ficha del vehículo en PDF
-// GET  /cars/{car}/placeholder.jpg→ imagen generada para vehículos sin foto
+// GET  /cars/{car}/placeholder.jpg→ imagen genérica para vehículos sin foto
 // ═══════════════════════════════════════════════════════════════
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/photo-credits', [HomeController::class, 'photoCredits'])->name('photo-credits');
 Route::get('lang/{locale}', [LocaleController::class, 'switch'])->name('lang.switch');
 
 Route::get('/cars/{car}', [CarController::class, 'show'])->name('cars.show')->whereNumber('car');

@@ -27,7 +27,7 @@ beforeEach(function () {
 
 test('la zona pública se ve sin autenticación', function (string $route) {
     $this->get(route($route, ['car' => $this->car]))->assertOk();
-})->with(['home', 'cars.show', 'login', 'register', 'password.request']);
+})->with(['home', 'photo-credits', 'cars.show', 'login', 'register', 'password.request']);
 
 test('un usuario autenticado no vuelve a ver login ni registro', function (string $route) {
     $this->actingAs($this->users['customer'])->get(route($route))->assertRedirect();

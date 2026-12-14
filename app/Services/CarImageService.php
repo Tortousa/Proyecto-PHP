@@ -4,12 +4,14 @@ namespace App\Services;
 
 use App\Models\Car;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 // Servicio centralizado para todo lo relacionado con imágenes de vehículos.
 // Cualquier parte del proyecto que necesite guardar o generar imágenes pasa por aquí.
 class CarImageService
 {
-    // Valor de image_path para los vehículos sin foto: la imagen se genera al vuelo (ver render()).
+    // Valor de image_path para los vehículos sin foto propia: se usa una genérica (ver genericPhoto() y render()).
     public const PLACEHOLDER = 'placeholder';
 
     // Color de fondo según el tipo de vehículo [R, G, B]
@@ -43,6 +45,54 @@ class CarImageService
     public function placeholder(Car $_car): string
     {
         return self::PLACEHOLDER;
+    }
+
+    // Nombre de la foto de un modelo ("seat-leon") y de un tipo de vehículo ("type-suv")
+    public static function modelSlug(string $maker, string $model): string
+    {
+        return Str::slug("$maker $model");
+    }
+
+    public static function typeSlug(string $type): string
+    {
+        return 'type-' . Str::slug($type);
+    }
+
+    // Archivo de la foto genérica en el disco car_photos: la del modelo o, si no hay, la de su tipo.
+    // null si no hay ninguna de las dos (entonces se dibuja el cartel de render()).
+    public function genericPhoto(Car $car): ?string
+    {
+        $disk = Storage::disk(CarPhotoFetcher::DISK);
+
+        if ($car->maker && $car->model) {
+            $photo = self::modelSlug($car->maker->name, $car->model->name) . '.jpg';
+            if ($disk->exists($photo)) {
+                return $photo;
+            }
+        }
+
+        $photo = self::typeSlug($car->carType->name ?? '') . '.jpg';
+
+        return $disk->exists($photo) ? $photo : null;
+    }
+
+    // URL de la imagen de un vehículo sin foto propia
+    public function genericUrl(Car $car): string
+    {
+        $photo = $this->genericPhoto($car);
+
+        // ?v= cambia al sustituir la foto, para que el navegador no siga enseñando la anterior
+        return $photo
+            ? asset("images/cars/$photo") . '?v=' . Storage::disk(CarPhotoFetcher::DISK)->lastModified($photo)
+            : route('cars.placeholder', $car);
+    }
+
+    // Contenido JPEG de esa misma imagen (para los PDF y la ruta cars.placeholder)
+    public function genericImage(Car $car): string
+    {
+        $photo = $this->genericPhoto($car);
+
+        return ($photo ? Storage::disk(CarPhotoFetcher::DISK)->get($photo) : null) ?? $this->render($car);
     }
 
     // Genera un JPEG 800×600 con la marca, el modelo y el tipo del vehículo.
@@ -115,6 +165,6 @@ class CarImageService
     // La fuente interna de GD solo tiene ASCII: León → Leon
     private function ascii(string $text): string
     {
-        return \Illuminate\Support\Str::ascii($text);
+        return Str::ascii($text);
     }
 }

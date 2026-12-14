@@ -677,5 +677,14 @@
     "Remove filter: :filter": "Quitar el filtro: :filter",
     "Check back soon.": "Vuelve pronto.",
     "Choose both dates to see which vehicles are free.": "Elige las dos fechas para ver qué vehículos están libres.",
-    "The return date must be on or after the pickup date, and neither can be in the past.": "La devolución no puede ser anterior a la recogida, y ninguna puede ser una fecha pasada."
+    "The return date must be on or after the pickup date, and neither can be in the past.": "La devolución no puede ser anterior a la recogida, y ninguna puede ser una fecha pasada.",
+    "Photo credits": "Créditos de las fotos",
+    "Reference photos of the models, from Wikimedia Commons. They may be shown cropped.": "Fotos orientativas de los modelos, de Wikimedia Commons. Pueden mostrarse recortadas.",
+    "Author": "Autor",
+    "License": "Licencia",
+    "Reference photo: the actual vehicle may differ in colour or version.": "Foto orientativa: el vehículo real puede variar en color o versión.",
+    "There is no photo called :name.": "No hay ninguna foto llamada :name.",
+    "Use --file together with --only.": "Usa --file junto con --only.",
+    "No photo found for :name.": "No se ha encontrado foto para :name.",
+    "Photos saved in public/images/cars. Check them and replace any wrong one with --only and --file.": "Fotos guardadas en public/images/cars. Revísalas y cambia las que no valgan con --only y --file."
 }

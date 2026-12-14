@@ -34,7 +34,7 @@ class PdfController extends Controller
             $path = $car->primaryImage->image_path;
             try {
                 $bytes = match (true) {
-                    $car->primaryImage->isPlaceholder() => app(CarImageService::class)->render($car),
+                    $car->primaryImage->isPlaceholder() => app(CarImageService::class)->genericImage($car),
                     str_starts_with($path, 'http')      => file_get_contents($path),
                     default                             => Storage::disk('public')->get($path) ?? Storage::get($path),
                 };
