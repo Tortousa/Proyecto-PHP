@@ -13,7 +13,6 @@ use App\Models\Maker;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Number;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -149,7 +148,10 @@ class CarSearch extends Component
     {
         $f      = $this->filters;
         $name   = fn (string $list, string $id) => $options[$list]->firstWhere('id', (int) $id)?->name;
-        $number = fn (string $value) => ($n = $f->number($value)) === null ? null : Number::format($n, locale: app()->getLocale());
+        // number_format y no Number::format: este necesita la extensión intl, que no está en el servidor (Dockerfile)
+        [$decimal, $thousands] = app()->getLocale() === 'es' ? [',', '.'] : ['.', ','];
+        $number = fn (string $value) => ($n = $f->number($value)) === null ? null
+            : number_format($n, floor($n) === $n ? 0 : 2, $decimal, $thousands);
         $text   = fn (string $key, string $param, ?string $value) => $value === null ? null : __($key, [$param => $value]);
         $date   = fn (string $value) => Carbon::parse($value)->format('d/m/Y');
         $dates  = $f->dates();

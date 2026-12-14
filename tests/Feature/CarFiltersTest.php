@@ -232,3 +232,15 @@ test('la paginación marca la página actual y comparte diseño en Livewire y en
     $links = (string) Car::paginate(5, page: 2)->links('pagination::tailwind');
     expect($links)->toMatch($mark(2))->toContain('page=1')->toContain('page=3')->not->toContain('wire:click');
 });
+
+test('las etiquetas de precio y km usan el formato de cada idioma', function (string $locale, array $chips) {
+    app()->setLocale($locale);
+
+    Livewire::test(CarSearch::class)
+        ->set('filters.maxMileage', '80000')
+        ->set('filters.maxPrice', '49.5')
+        ->assertViewHas('chips', $chips);
+})->with([
+    'inglés'  => ['en', ['maxMileage' => 'Up to 80,000 km', 'maxPrice' => 'Up to 49.50 €/day']],
+    'español' => ['es', ['maxMileage' => 'Hasta 80.000 km', 'maxPrice' => 'Hasta 49,50 €/día']],
+]);
